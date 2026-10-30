@@ -10,8 +10,8 @@ export default function AIMatchPanel({
   onClaimSuccess 
 }) {
   const [answer, setAnswer] = useState('');
-  const [claimantName, setClaimantName] = useState('Tawhid Hasan');
-  const [claimantEmail, setClaimantEmail] = useState('tawhid@university.edu');
+  const [claimantName, _setClaimantName] = useState('Tawhid Hasan');
+  const [claimantEmail, _setClaimantEmail] = useState('tawhid@university.edu');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null);
 

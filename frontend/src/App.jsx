@@ -5,7 +5,7 @@ import AIMatchPanel from './components/AIMatchPanel';
 import ReportModal from './components/ReportModal';
 import TeammateDetailsModal from './components/TeammateDetailsModal';
 import { fetchItems, fetchFeaturedMatch, fetchItemMatches } from './services/api';
-import { Search, Filter, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { Search, RefreshCw } from 'lucide-react';
 import './App.css';
 
 export default function App() {
