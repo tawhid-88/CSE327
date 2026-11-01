@@ -13,3 +13,6 @@ CALENDAR_DEMO_MODE = True
 EML_MAX_BYTES = 50_000  # small so tests can exercise "too large" cheaply
 ANNOUNCEMENT_IMAGE_MAX_BYTES = 100_000
 REST_FRAMEWORK = {**REST_FRAMEWORK, "DEFAULT_THROTTLE_RATES": {"ai_extraction": "1000/hour"}}  # noqa: F405
+MIDDLEWARE = [
+    item for item in MIDDLEWARE if item != "whitenoise.middleware.WhiteNoiseMiddleware"
+]  # noqa: F405

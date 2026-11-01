@@ -49,6 +49,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -76,7 +77,16 @@ TEMPLATES = [
 ]
 
 # ---------------------------------------------------------------- Database
-if os.environ.get("DB_ENGINE", "sqlite").lower() == "mysql":
+if os.environ.get("DATABASE_URL"):
+    import dj_database_url
+
+    DATABASES = {
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
+    }
+elif os.environ.get("DB_ENGINE", "sqlite").lower() == "mysql":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
@@ -100,6 +110,13 @@ TIME_ZONE = CALENDAR_TIME_ZONE
 USE_TZ = True  # datetimes are stored in UTC and converted on the way in/out
 USE_I18N = False
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+if not DEBUG:
+    STORAGES = {
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        }
+    }
 
 # ---------------------------------------------------- REST framework / JWT
 REST_FRAMEWORK = {
@@ -117,6 +134,7 @@ SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(hours=1), "REFRESH_TOKEN_LIFETI
 
 # ------------------------------------------------------------------ CORS
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
+CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 
 # ------------------------------------------------- CALENDAR MODULE settings
 CALENDAR_DEMO_MODE = env_bool("CALENDAR_DEMO_MODE", False)
