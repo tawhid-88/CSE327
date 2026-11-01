@@ -454,20 +454,6 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
             <button type="button" className="btn-secondary" onClick={onClose}>
               Close Details
             </button>
-            {hasSecretQuestion && activeTab === 'info' && (
-              <button 
-                type="button" 
-                className="btn-primary-action" 
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setActiveTab('claim');
-                }}
-              >
-                <KeyRound size={15} />
-                <span>Claim Ownership</span>
-              </button>
-            )}
           </div>
         </div>
       </div>
