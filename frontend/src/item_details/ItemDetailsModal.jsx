@@ -325,7 +325,7 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
                         </h3>
                         <span className="verdict-claim-tag">
                           {verdict.is_correct 
-                            ? `Claim Ticket #${verdict.claim_id || 'LF-101'} · Status: Pending Collection` 
+                            ? 'Status: Pending Collection' 
                             : 'Verification Failed · Access Denied'}
                         </span>
                       </div>
