@@ -75,7 +75,7 @@ WSGI_APPLICATION = 'campusconnect_backend.wsgi.application'
 
 # Database Configuration
 # Supports MySQL (as specified in project architecture) with SQLite local development fallback.
-USE_MYSQL = os.environ.get('USE_MYSQL', 'False').lower() in ('true', '1', 'yes')
+USE_MYSQL = os.environ.get('USE_MYSQL', 'True').lower() in ('true', '1', 'yes')
 
 if USE_MYSQL:
     DATABASES = {
