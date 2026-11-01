@@ -1,27 +1,48 @@
 import React, { useState } from 'react';
-import { X, Upload, CheckCircle2, AlertCircle } from 'lucide-react';
+import { X, Upload, AlertCircle } from 'lucide-react';
 import { createItem } from '../services/api';
 
 export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onItemCreated }) {
-  if (!isOpen) return null;
+  const getCategoryQuestionTemplate = (cat) => {
+    switch (cat) {
+      case 'WALLET':
+        return 'What cards or specific items are stored inside the wallet?';
+      case 'ID_CARD':
+        return 'What is the full student ID number or name printed on the card?';
+      case 'ELECTRONICS':
+        return 'What color and model series or distinctive marks does it have?';
+      case 'BOTTLE':
+        return 'What brand, stickers, or distinctive marks are on the bottle?';
+      case 'BAG':
+        return 'What specific items or distinctive markings are in or on the bag?';
+      case 'KEYS':
+        return 'What keychain, trinket, or specific key is on the ring?';
+      case 'BOOKS':
+        return 'What course code, author, or student name is written inside?';
+      case 'CLOTHING':
+        return 'What brand, size, or items in the pockets?';
+      default:
+        return 'What specific contents or identifiable marks distinguish this item?';
+    }
+  };
 
   const [itemType, setItemType] = useState(initialType);
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('WALLET');
   const [location, setLocation] = useState('');
-  const [dateLostOrFound, setDateLostOrFound] = useState(new Date().toISOString().split('T')[0]);
+  const [dateLostOrFound, setDateLostOrFound] = useState(() => new Date().toISOString().split('T')[0]);
   const [description, setDescription] = useState('');
   const [color, setColor] = useState('');
-  const [verificationQuestion, setVerificationQuestion] = useState(
-    initialType === 'FOUND' 
-      ? 'what card is in the front pocket?' 
-      : 'What is inside the item?'
-  );
+
+  const [hasCustomQuestion, setHasCustomQuestion] = useState(false);
+  const [verificationQuestion, setVerificationQuestion] = useState(() => getCategoryQuestionTemplate(initialType === 'FOUND' ? 'WALLET' : 'OTHER'));
   const [verificationAnswer, setVerificationAnswer] = useState('');
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
+
+  if (!isOpen) return null;
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
@@ -93,7 +114,9 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
               className={`type-toggle-btn ${itemType === 'LOST' ? 'active-lost' : ''}`}
               onClick={() => {
                 setItemType('LOST');
-                setVerificationQuestion('What identifiable marks or contents are inside?');
+                if (!hasCustomQuestion) {
+                  setVerificationQuestion(getCategoryQuestionTemplate(category));
+                }
               }}
             >
               Report Lost Item
@@ -103,7 +126,9 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
               className={`type-toggle-btn ${itemType === 'FOUND' ? 'active-found' : ''}`}
               onClick={() => {
                 setItemType('FOUND');
-                setVerificationQuestion('what card is in the front pocket?');
+                if (!hasCustomQuestion) {
+                  setVerificationQuestion(getCategoryQuestionTemplate(category));
+                }
               }}
             >
               Report Found Item
@@ -124,7 +149,16 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
 
             <div className="form-group">
               <label>Category</label>
-              <select value={category} onChange={(e) => setCategory(e.target.value)}>
+              <select 
+                value={category} 
+                onChange={(e) => {
+                  const newCat = e.target.value;
+                  setCategory(newCat);
+                  if (!hasCustomQuestion) {
+                    setVerificationQuestion(getCategoryQuestionTemplate(newCat));
+                  }
+                }}
+              >
                 <option value="WALLET">Wallet & Purse</option>
                 <option value="ID_CARD">ID & Cards</option>
                 <option value="ELECTRONICS">Electronics & Accessories</option>
@@ -153,6 +187,16 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
                 type="date"
                 value={dateLostOrFound}
                 onChange={(e) => setDateLostOrFound(e.target.value)}
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Color (Optional)</label>
+              <input
+                type="text"
+                placeholder="e.g. Black / Navy Blue"
+                value={color}
+                onChange={(e) => setColor(e.target.value)}
               />
             </div>
 
@@ -198,19 +242,25 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
             <div className="form-group full-width verification-highlight">
               <label>
                 Ownership Verification Question 
-                <span className="tooltip-hint">(Asked to claimants before handover)</span>
+                <span className="tooltip-hint">(Claimants will be asked this in the Claim Section to verify ownership)</span>
               </label>
               <input
                 type="text"
-                placeholder="e.g. what card is in the front pocket?"
+                placeholder="e.g. What color and model series is this item?"
                 value={verificationQuestion}
-                onChange={(e) => setVerificationQuestion(e.target.value)}
+                onChange={(e) => {
+                  setVerificationQuestion(e.target.value);
+                  setHasCustomQuestion(true);
+                }}
               />
 
-              <label style={{ marginTop: '8px' }}>Secret Answer (Only visible to Security Office)</label>
+              <label style={{ marginTop: '8px' }}>
+                Secret Answer 
+                <span className="tooltip-hint">(AI compares claimant answers with this for closeness & accuracy)</span>
+              </label>
               <input
                 type="text"
-                placeholder="e.g. Student ID and City Bank card"
+                placeholder="e.g. Black Casio fx-991EX with name Sakib on back"
                 value={verificationAnswer}
                 onChange={(e) => setVerificationAnswer(e.target.value)}
               />
