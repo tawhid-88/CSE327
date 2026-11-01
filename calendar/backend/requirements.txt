@@ -1,0 +1,12 @@
+Django>=5.2,<6.0
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3     # standalone dev login only; replace with the team's auth when merging
+django-cors-headers>=4.3
+python-dotenv>=1.0
+google-genai>=1.0                      # official Google Gen AI SDK (Gemini), backend only
+tzdata                                 # lets Python find the Asia/Dhaka timezone on any OS
+google-api-python-client>=2.0
+google-auth>=2.0
+google-auth-oauthlib>=1.0
+google-auth-httplib2>=0.2
+cryptography>=42.0
