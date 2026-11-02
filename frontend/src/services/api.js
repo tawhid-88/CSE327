@@ -52,6 +52,7 @@ export async function fetchItems(filter = {}) {
   try {
     const params = new URLSearchParams();
     if (filter.item_type) params.append('item_type', filter.item_type);
+    if (filter.status) params.append('status', filter.status);
     if (filter.search) params.append('search', filter.search);
 
     const res = await fetch(`${API_BASE_URL}/items/?${params.toString()}`);
@@ -117,15 +118,30 @@ export async function submitClaim(claimData) {
     });
     if (!res.ok) {
       const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.detail || 'Failed to submit claim');
+      throw new Error(errData.error || errData.verdict_message || errData.detail || 'Failed to submit claim');
     }
     return await res.json();
   } catch (err) {
-    console.warn('Mocking claim submission for offline demo:', err);
-    return {
-      id: Math.floor(Math.random() * 1000),
-      status: 'PENDING',
-      ...claimData
-    };
+    console.warn('Submitting claim:', err);
+    throw err;
   }
 }
+
+export async function generatePhotoDescription(photoFile) {
+  try {
+    const formData = new FormData();
+    formData.append('photo', photoFile);
+
+    const res = await fetch(`${API_BASE_URL}/generate-description/`, {
+      method: 'POST',
+      body: formData,
+    });
+    if (!res.ok) throw new Error('Failed to generate description from image');
+    return await res.json();
+  } catch (err) {
+    console.warn('Gemini vision API error:', err);
+    return null;
+  }
+}
+
+

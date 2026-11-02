@@ -1,0 +1,29 @@
+.env
+*.sqlite3
+__pycache__/
+.pytest_cache/
+venv/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite3
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+
+# Local test output
+backend/pytest-results.txt
+backend/pytest-short.txt
+backend/import-errors.txt
+backend/legacy-test-one.txt
+backend/dummy_commands 

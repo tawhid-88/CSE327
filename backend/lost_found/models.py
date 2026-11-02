@@ -90,6 +90,21 @@ class Item(models.Model):
             except Exception as e:
                 print(f"Error computing image hash: {e}")
 
+        # If a photo is attached and description is empty, auto-generate description using Gemini Vision
+        if self.photo and (not self.description or self.description.strip() == ''):
+            try:
+                from .gemini_vision import generate_description_from_image
+                gemini_res = generate_description_from_image(self.photo.path)
+                if gemini_res and gemini_res.get('description'):
+                    update_data = {'description': gemini_res['description']}
+                    self.description = gemini_res['description']
+                    if not self.color and gemini_res.get('color'):
+                        update_data['color'] = gemini_res['color']
+                        self.color = gemini_res['color']
+                    Item.objects.filter(pk=self.pk).update(**update_data)
+            except Exception as e:
+                print(f"[Item.save] Auto Gemini Vision description error: {e}")
+
 
 class Claim(models.Model):
     STATUS_CHOICES = [
