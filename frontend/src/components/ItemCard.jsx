@@ -6,7 +6,8 @@ export default function ItemCard({
   item, 
   isSelected = false, 
   onSelect, 
-  onOpenDetails 
+  onOpenDetails,
+  onCheckMatches
 }) {
   const isLost = item.item_type === 'LOST';
 
@@ -39,14 +40,22 @@ export default function ItemCard({
     >
       {/* Top Badge & Teammate Details Hook */}
       <div className="card-top-bar">
-        <span className={`status-badge ${isLost ? 'badge-lost' : 'badge-found'}`}>
-          {isLost ? 'Lost' : 'Found'}
-        </span>
+        <div className="badge-group">
+          <span className={`status-badge ${isLost ? 'badge-lost' : 'badge-found'}`}>
+            {isLost ? 'Lost' : 'Found'}
+          </span>
+          {item.status === 'CLAIM_PENDING' && (
+            <span className="status-badge badge-pending">Claim Pending</span>
+          )}
+          {item.status === 'RESOLVED' && (
+            <span className="status-badge badge-resolved">Resolved</span>
+          )}
+        </div>
 
         <button 
           className="details-link-btn" 
           onClick={handleDetailsClick}
-          title="View full item details (Teammate's Module)"
+          title="View full item details & verify with AI"
         >
           <span>Details</span>
           <ExternalLink size={13} />
@@ -70,13 +79,30 @@ export default function ItemCard({
       <div className="card-info">
         <h3 className="card-title">{item.title}</h3>
         <p className="card-meta">
-          {item.location} · {formatDate(item.date_lost_or_found)}
+          📍 {item.location} · 📅 {formatDate(item.date_lost_or_found)}
         </p>
+      </div>
+
+      {/* Direct Action Button */}
+      <div className="card-footer-action">
+        <button 
+          className={`card-cta-btn ${isLost ? 'cta-lost' : 'cta-found'}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (isLost) {
+              if (onOpenDetails) onOpenDetails(item);
+            } else {
+              handleCardClick(e);
+            }
+          }}
+        >
+          {isLost ? 'View Details' : 'Claim This Item'}
+        </button>
       </div>
 
       {isSelected && (
         <div className="selected-indicator">
-          <CheckCircle size={14} /> Active for AI Matching
+          <CheckCircle size={14} /> Active Selection
         </div>
       )}
     </div>
