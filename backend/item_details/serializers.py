@@ -4,7 +4,7 @@ from lost_found.models import Item, Claim
 class SafeItemDetailSerializer(serializers.ModelSerializer):
     """
     Detailed serializer that securely serves item information for the Details view.
-    - Exposes public specifications and verification prompt.
+    - Exposes public specifications and founder's verification prompt.
     - Strictly masks/hides the secret expected answer and sensitive contact details
       to prevent fraudulent ownership claims.
     """
@@ -44,7 +44,7 @@ class SafeItemDetailSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
     def get_has_verification_challenge(self, obj):
-        return bool(obj.secret_verification_question)
+        return bool(obj.secret_verification_question and obj.secret_verification_question.strip())
 
     def get_masked_reporter_name(self, obj):
         name = obj.reported_by_name or 'Campus Member'
@@ -63,16 +63,25 @@ class SafeItemDetailSerializer(serializers.ModelSerializer):
 
     def get_security_notice(self, obj):
         return (
-            "🔒 Security Safeguard: Identifying marks, serial numbers, and secret owner verification keys "
-            "are hidden to prevent unauthorized claims. Genuine owners must pass the AI Ownership Challenge."
+            "🔒 Security Safeguard: Identifying marks, serial numbers, and secret verification answers "
+            "are hidden to prevent unauthorized claims."
         )
 
 
 class OwnershipClaimVerifySerializer(serializers.Serializer):
     """
-    Input serializer for claimants submitting AI verification answers.
+    Input serializer for claimants submitting an answer to the founder's secret verification question.
+    Supports either `answer` (string) or `answers` (dict).
     """
     claimant_name = serializers.CharField(max_length=120, required=True)
     claimant_email = serializers.EmailField(required=True)
     claimant_id = serializers.CharField(max_length=30, required=False, allow_blank=True)
-    answers = serializers.DictField(child=serializers.CharField(), required=True)
+    answer = serializers.CharField(required=False, allow_blank=True)
+    answers = serializers.DictField(child=serializers.CharField(), required=False)
+
+    def validate(self, attrs):
+        ans = attrs.get('answer', '')
+        answers_dict = attrs.get('answers', {})
+        if not ans and not answers_dict:
+            raise serializers.ValidationError("An answer to the verification question is required.")
+        return attrs
