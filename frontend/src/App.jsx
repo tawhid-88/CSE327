@@ -15,11 +15,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('ALL'); // ALL, LOST, FOUND
 
-  // AI Match state
-  const [selectedLostItem, setSelectedLostItem] = useState(null);
-  const [selectedFoundItem, setSelectedFoundItem] = useState(null);
-  const [matchScore, setMatchScore] = useState(92);
-  const [verificationQuestion, setVerificationQuestion] = useState("Verify it is yours: what card is in the front pocket?");
+  // Single selected item state
+  const [selectedItem, setSelectedItem] = useState(null);
 
   // Modals
   const [reportModalOpen, setReportModalOpen] = useState(false);
@@ -28,27 +25,17 @@ export default function App() {
   // Teammate details modal
   const [detailsModalItem, setDetailsModalItem] = useState(null);
 
-  // Load initial items & featured match
-  const loadData = async () => {
+  // Load items (Option B: active listings by default, or resolved archive)
+  const loadData = async (filterOverride) => {
     setLoading(true);
     try {
-      const allItems = await fetchItems();
-      setItems(allItems);
-
-      // Fetch the featured match
-      const featured = await fetchFeaturedMatch();
-      if (featured && featured.lost_item && featured.found_item) {
-        setSelectedLostItem(featured.lost_item);
-        setSelectedFoundItem(featured.found_item);
-        setMatchScore(featured.match_score || 92);
-        setVerificationQuestion(featured.verification_question || "Verify it is yours: what card is in the front pocket?");
-      } else if (allItems.length >= 2) {
-        // Fallback pairing matching the screenshot
-        const lost = allItems.find(i => i.item_type === 'LOST') || allItems[0];
-        const found = allItems.find(i => i.item_type === 'FOUND') || allItems[1];
-        setSelectedLostItem(lost);
-        setSelectedFoundItem(found);
+      const currentFilter = filterOverride !== undefined ? filterOverride : activeFilter;
+      const filterParams = {};
+      if (currentFilter === 'CLAIMED') {
+        filterParams.status = 'CLAIMED';
       }
+      const allItems = await fetchItems(filterParams);
+      setItems(allItems);
     } catch (err) {
       console.error('Error loading data:', err);
     } finally {
@@ -60,34 +47,12 @@ export default function App() {
     loadData();
   }, []);
 
-  // When a user clicks an item card to inspect AI matches
-  const handleSelectItem = async (item) => {
-    if (item.item_type === 'LOST') {
-      setSelectedLostItem(item);
-      // Try to find matching found items
-      try {
-        const matches = await fetchItemMatches(item.id);
-        if (matches && matches.length > 0) {
-          setSelectedFoundItem(matches[0].candidate_item);
-          setMatchScore(matches[0].match_score);
-          setVerificationQuestion(matches[0].verification_question);
-        } else {
-          // Find the best existing found item
-          const fallbackFound = items.find(i => i.item_type === 'FOUND');
-          setSelectedFoundItem(fallbackFound || null);
-          setMatchScore(fallbackFound?.title?.toLowerCase().includes('wallet') ? 92 : 78);
-          setVerificationQuestion(fallbackFound?.secret_verification_question || "Verify it is yours: what card is in the front pocket?");
-        }
-      } catch {
-        // Keep smooth UX
-      }
+  // Select single item (toggle if clicking same item)
+  const handleSelectItem = (item) => {
+    if (selectedItem?.id === item.id) {
+      setSelectedItem(null);
     } else {
-      // It's a FOUND item
-      setSelectedFoundItem(item);
-      setVerificationQuestion(item.secret_verification_question || "Verify it is yours: describe unique marks or contents?");
-      const fallbackLost = items.find(i => i.item_type === 'LOST');
-      setSelectedLostItem(fallbackLost || null);
-      setMatchScore(item.title?.toLowerCase().includes('wallet') ? 92 : 84);
+      setSelectedItem(item);
     }
   };
 
@@ -99,17 +64,34 @@ export default function App() {
 
   const handleItemCreated = (newItem) => {
     setItems(prev => [newItem, ...prev]);
-    handleSelectItem(newItem);
+    setSelectedItem(newItem);
   };
 
   // Filter items
   const filteredItems = items.filter(item => {
+    if (activeFilter === 'MY_ITEMS') {
+      // Show items reported in current session or matching student profile
+      const isMine = item.reported_by_name?.toLowerCase().includes('tawhid') || 
+                     item.reported_by_name?.toLowerCase().includes('student') ||
+                     item.id >= 10;
+      return isMine;
+    }
+    if (activeFilter === 'CLAIMED') {
+      return item.status === 'CLAIM_PENDING' || item.status === 'RESOLVED';
+    }
     const matchesFilter = activeFilter === 'ALL' || item.item_type === activeFilter;
     const matchesSearch = !searchQuery || 
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.location.toLowerCase().includes(searchQuery.toLowerCase());
+      item.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (item.color && item.color.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesFilter && matchesSearch;
   });
+
+  const myItemsCount = items.filter(item => 
+    item.reported_by_name?.toLowerCase().includes('tawhid') || 
+    item.reported_by_name?.toLowerCase().includes('student') ||
+    item.id >= 10
+  ).length;
 
   return (
     <div className="app-layout">
@@ -121,9 +103,9 @@ export default function App() {
         {/* Top Header */}
         <header className="page-header">
           <div className="header-titles">
-            <h1 className="header-title">Lost & Found</h1>
+            <h1 className="header-title">Lost & Found Portal</h1>
             <p className="header-subtitle">
-              AI compares photos to suggest matches. Owners verify before claiming.
+              Intelligent campus property recovery with AI similarity matching & anti-fraud verification.
             </p>
           </div>
 
@@ -131,17 +113,52 @@ export default function App() {
             <button 
               className="btn-outline-report"
               onClick={() => handleOpenReport('LOST')}
+              title="Post an item you lost on campus"
             >
-              Report lost item
+              + Report lost item
             </button>
             <button 
               className="btn-solid-report"
               onClick={() => handleOpenReport('FOUND')}
+              title="Turn in or post an item you found"
             >
-              Report found item
+              + Report found item
             </button>
           </div>
         </header>
+
+        {/* Practical 3-Step Guide Banner */}
+        <div className="how-it-works-banner">
+          <div 
+            className={`how-step ${activeFilter === 'FOUND' ? 'active-step' : ''}`}
+            onClick={() => setActiveFilter('FOUND')}
+          >
+            <div className="how-step-num">1</div>
+            <div className="how-step-content">
+              <strong>1. Search Found Feed</strong>
+              <span>Check if someone or Campus Security already turned it in</span>
+            </div>
+          </div>
+          <div className="how-step-divider">→</div>
+          <div 
+            className="how-step"
+            onClick={() => handleOpenReport('LOST')}
+          >
+            <div className="how-step-num">2</div>
+            <div className="how-step-content">
+              <strong>2. Report If Missing</strong>
+              <span>Post your item so AI continuously matches incoming posts</span>
+            </div>
+          </div>
+          <div className="how-step-divider">→</div>
+          <div className="how-step">
+            <div className="how-step-num">3</div>
+            <div className="how-step-content">
+              <strong>3. Verify & Reclaim</strong>
+              <span>Answer the secret ownership challenge to collect safely</span>
+            </div>
+          </div>
+        </div>
 
         {/* Search & Filter Toolbar */}
         <div className="toolbar-section">
@@ -149,35 +166,57 @@ export default function App() {
             <Search size={17} className="search-icon" />
             <input 
               type="text" 
-              placeholder="Search listings by title, place, or color..."
+              placeholder="Search by title, location (e.g. Library, SAC), or color..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
+            {searchQuery && (
+              <button 
+                className="clear-search-btn"
+                onClick={() => setSearchQuery('')}
+                title="Clear search"
+              >
+                ×
+              </button>
+            )}
           </div>
 
           <div className="filter-chips">
             <button 
               className={`filter-chip ${activeFilter === 'ALL' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('ALL')}
+              onClick={() => { setActiveFilter('ALL'); if (activeFilter === 'CLAIMED') loadData('ALL'); }}
             >
-              All Items ({items.length})
-            </button>
-            <button 
-              className={`filter-chip ${activeFilter === 'LOST' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('LOST')}
-            >
-              Lost Only
+              All Active ({items.filter(i => i.status !== 'RESOLVED').length})
             </button>
             <button 
               className={`filter-chip ${activeFilter === 'FOUND' ? 'active' : ''}`}
-              onClick={() => setActiveFilter('FOUND')}
+              onClick={() => { setActiveFilter('FOUND'); if (activeFilter === 'CLAIMED') loadData('FOUND'); }}
             >
-              Found Only
+              Found Items
+            </button>
+            <button 
+              className={`filter-chip ${activeFilter === 'LOST' ? 'active' : ''}`}
+              onClick={() => { setActiveFilter('LOST'); if (activeFilter === 'CLAIMED') loadData('LOST'); }}
+            >
+              Lost Reports
+            </button>
+            <button 
+              className={`filter-chip ${activeFilter === 'MY_ITEMS' ? 'active' : ''}`}
+              onClick={() => { setActiveFilter('MY_ITEMS'); if (activeFilter === 'CLAIMED') loadData('MY_ITEMS'); }}
+            >
+              My Reports ({myItemsCount})
+            </button>
+            <button 
+              className={`filter-chip ${activeFilter === 'CLAIMED' ? 'active claimed-chip' : 'claimed-chip'}`}
+              onClick={() => { setActiveFilter('CLAIMED'); loadData('CLAIMED'); }}
+              title="View all claimed and reunited items"
+            >
+              Recently Claimed
             </button>
             <button 
               className="refresh-btn" 
-              onClick={loadData} 
-              title="Refresh listings from backend"
+              onClick={() => loadData()} 
+              title="Refresh listings from database"
             >
               <RefreshCw size={15} />
             </button>
@@ -190,7 +229,7 @@ export default function App() {
           <section className="listings-column">
             <div className="section-title-row">
               <h2 className="section-heading">Recent listings</h2>
-              <span className="section-caption">Click any item to test AI matching</span>
+              <span className="section-caption">Click any item to view details or claim</span>
             </div>
 
             {loading ? (
@@ -208,10 +247,7 @@ export default function App() {
                   <ItemCard
                     key={item.id}
                     item={item}
-                    isSelected={
-                      (selectedLostItem && selectedLostItem.id === item.id) ||
-                      (selectedFoundItem && selectedFoundItem.id === item.id)
-                    }
+                    isSelected={selectedItem?.id === item.id}
                     onSelect={handleSelectItem}
                     onOpenDetails={(itemToView) => setDetailsModalItem(itemToView)}
                   />
@@ -220,16 +256,14 @@ export default function App() {
             )}
           </section>
 
-          {/* Right Column: AI-suggested Match */}
+          {/* Right Column: Claim & Verification Desk */}
           <section className="match-column">
             <AIMatchPanel
-              lostItem={selectedLostItem}
-              foundItem={selectedFoundItem}
-              matchScore={matchScore}
-              verificationQuestion={verificationQuestion}
+              selectedItem={selectedItem}
+              onOpenReport={handleOpenReport}
               onClaimSuccess={() => {
-                // Refresh data upon claim
                 loadData();
+                setSelectedItem(null);
               }}
             />
           </section>
@@ -240,6 +274,8 @@ export default function App() {
       <ReportModal
         isOpen={reportModalOpen}
         initialType={reportModalType}
+        existingItems={items}
+        onSelectFoundItem={handleSelectItem}
         onClose={() => setReportModalOpen(false)}
         onItemCreated={handleItemCreated}
       />

@@ -130,8 +130,13 @@ class VerifyOwnershipClaimAPIView(APIView):
             admin_notes=f"AI Evaluation: {verdict_status} ({confidence_score}%). Analysis: {ai_analysis}"
         )
 
-        # Update item status if claim is valid/pending
-        if verdict_status in ['VERIFIED', 'NEEDS_REVIEW']:
+        # Update item status: if VERIFIED, mark as RESOLVED and hide from active feed
+        if verdict_status == 'VERIFIED':
+            item.status = 'RESOLVED'
+            item.save(update_fields=['status'])
+            claim.status = 'APPROVED'
+            claim.save(update_fields=['status'])
+        elif verdict_status == 'NEEDS_REVIEW':
             item.status = 'CLAIM_PENDING'
             item.save(update_fields=['status'])
 

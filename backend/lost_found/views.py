@@ -1,3 +1,4 @@
+import re
 from rest_framework import viewsets, status
 from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
@@ -23,8 +24,18 @@ class ItemViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(item_type=item_type.upper())
         if category:
             queryset = queryset.filter(category=category.upper())
+
+        # Status filtering
         if status_param:
-            queryset = queryset.filter(status=status_param.upper())
+            if status_param.upper() == 'CLAIMED':
+                # Recently claimed items (claim pending verification or resolved)
+                queryset = queryset.filter(status__in=['CLAIM_PENDING', 'RESOLVED'])
+            elif status_param.upper() != 'ALL':
+                queryset = queryset.filter(status=status_param.upper())
+        else:
+            # Hide RESOLVED items from the active campus feed
+            queryset = queryset.exclude(status='RESOLVED')
+
         if search:
             queryset = queryset.filter(
                 Q(title__icontains=search) |
@@ -73,19 +84,80 @@ class ClaimViewSet(viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         data = request.data.copy()
         item_id = data.get('item')
+        matched_item_id = data.get('matched_item')
+        submitted_answer = (data.get('submitted_answer') or '').strip()
+
         try:
             item = Item.objects.get(id=item_id)
         except Item.DoesNotExist:
             return Response({'error': 'Target item not found.'}, status=status.HTTP_404_NOT_FOUND)
 
-        # Update item status to CLAIM_PENDING
-        item.status = 'CLAIM_PENDING'
-        item.save()
+        matched_item = None
+        if matched_item_id:
+            matched_item = Item.objects.filter(id=matched_item_id).first()
 
-        serializer = self.get_serializer(data=data)
-        serializer.is_valid(raise_exception=True)
-        self.perform_create(serializer)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+        # Check answers against expected secret answer using AI verification
+        expected_answer = (
+            item.secret_verification_answer or 
+            (matched_item.secret_verification_answer if matched_item else '') or 
+            ''
+        ).strip()
+        question = (
+            item.secret_verification_question or 
+            (matched_item.secret_verification_question if matched_item else '') or 
+            'What distinctive markings, cards, or contents are in this item?'
+        )
+
+        from .gemini_vision import verify_answer_with_ai
+        is_match, confidence, reason = verify_answer_with_ai(
+            question=question,
+            expected_answer=expected_answer,
+            submitted_answer=submitted_answer
+        )
+
+        if is_match:
+            # Verified: Auto-resolve item and hide/archive from active feed
+            item.status = 'RESOLVED'
+            item.save(update_fields=['status'])
+            if matched_item:
+                matched_item.status = 'RESOLVED'
+                matched_item.save(update_fields=['status'])
+            data['status'] = 'APPROVED'
+            data['match_score'] = max(int(confidence), 92)
+            data['admin_notes'] = f'AI Approved ({confidence}% confidence): {reason}'
+
+            serializer = self.get_serializer(data=data)
+            serializer.is_valid(raise_exception=True)
+            self.perform_create(serializer)
+
+            resp_data = serializer.data
+            resp_data['is_resolved'] = True
+            resp_data['item_status'] = item.status
+            resp_data['verdict_message'] = (
+                f'🎉 Ownership Verified by AI! {reason} '
+                f'The item has been marked RESOLVED and is ready for pickup at Campus Security.'
+            )
+            return Response(resp_data, status=status.HTTP_201_CREATED)
+        else:
+            # WRONG ANSWER: REJECT CLAIM IMMEDIATELY!
+            # Item remains OPEN so legitimate owner or finders are not blocked
+            data['status'] = 'REJECTED'
+            data['match_score'] = int(confidence)
+            data['admin_notes'] = f'AI Rejected ({confidence}% confidence): {reason}'
+
+            # Log rejected attempt for security records
+            serializer = self.get_serializer(data=data)
+            if serializer.is_valid():
+                serializer.save()
+
+            return Response({
+                'is_resolved': False,
+                'rejected': True,
+                'item_status': item.status,
+                'error': f'❌ Verification Failed: {reason or "Your answer does not match the secret details of this item."} You cannot claim this item.',
+                'verdict_message': f'❌ Verification Failed: {reason or "Your answer does not match the secret details of this item."}'
+            }, status=status.HTTP_400_BAD_REQUEST)
+
 
 
 @api_view(['GET'])
@@ -184,3 +256,29 @@ def seed_sample_data_if_needed(force=False):
         created_items.append(Item.objects.create(**d))
 
     return len(created_items)
+
+
+@api_view(['POST'])
+def generate_photo_description_view(request):
+    """
+    POST /api/lost-found/generate-description/
+    Accepts an uploaded image file ('photo') and uses Google Gemini Vision API
+    to analyze the photo and generate an accurate description, color, and category.
+    """
+    from .gemini_vision import generate_description_from_image
+
+    photo_file = request.FILES.get('photo')
+    if not photo_file:
+        return Response({'error': 'No photo provided'}, status=status.HTTP_400_BAD_REQUEST)
+
+    result = generate_description_from_image(photo_file)
+    if not result:
+        return Response({'error': 'Failed to analyze image with Gemini Vision'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+    return Response({
+        'success': True,
+        'description': result['description'],
+        'category': result['category'],
+        'color': result['color']
+    }, status=status.HTTP_200_OK)
+

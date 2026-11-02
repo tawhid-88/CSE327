@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
-import { X, Upload, AlertCircle } from 'lucide-react';
-import { createItem } from '../services/api';
+import React, { useState, useEffect, useMemo } from 'react';
+import { X, Upload, AlertCircle, Sparkles, Check, RefreshCw } from 'lucide-react';
+import { createItem, generatePhotoDescription } from '../services/api';
 
-export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onItemCreated }) {
+export default function ReportModal({ 
+  isOpen, 
+  onClose, 
+  initialType = 'LOST', 
+  onItemCreated,
+  existingItems = [],
+  onSelectFoundItem 
+}) {
   const getCategoryQuestionTemplate = (cat) => {
     switch (cat) {
       case 'WALLET':
@@ -39,16 +46,77 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
   const [verificationAnswer, setVerificationAnswer] = useState('');
   const [photoFile, setPhotoFile] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
+  const [isGeneratingDesc, setIsGeneratingDesc] = useState(false);
+  const [aiGeneratedNotice, setAiGeneratedNotice] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
+  // Sync itemType and reset state whenever modal opens or initialType changes
+  useEffect(() => {
+    if (isOpen) {
+      setItemType(initialType);
+      setTitle('');
+      setLocation('');
+      setDescription('');
+      setColor('');
+      setPhotoFile(null);
+      setPhotoPreview(null);
+      setError(null);
+      setAiGeneratedNotice(false);
+      setIsGeneratingDesc(false);
+      if (!hasCustomQuestion) {
+        setVerificationQuestion(getCategoryQuestionTemplate(initialType === 'FOUND' ? 'WALLET' : 'OTHER'));
+      }
+    }
+  }, [isOpen, initialType]);
+
+  // Dynamic instant match check:
+  // If reporting LOST item, check if someone already reported a matching FOUND item
+  const potentialMatch = useMemo(() => {
+    if (!title || title.trim().length < 3 || itemType !== 'LOST') return null;
+    const cleanTitle = title.toLowerCase().trim();
+    return existingItems.find(item => {
+      if (item.item_type !== 'FOUND') return false;
+      const otherTitle = (item.title || '').toLowerCase();
+      const otherLoc = (item.location || '').toLowerCase();
+      const sameCategory = item.category === category;
+      const titleMatches = cleanTitle.includes(otherTitle) || otherTitle.includes(cleanTitle);
+      const locMatches = location && otherLoc.includes(location.toLowerCase());
+      return titleMatches || (sameCategory && locMatches);
+    });
+  }, [title, category, location, itemType, existingItems]);
+
   if (!isOpen) return null;
 
-  const handlePhotoChange = (e) => {
+  const handlePhotoChange = async (e) => {
     const file = e.target.files[0];
     if (file) {
       setPhotoFile(file);
       setPhotoPreview(URL.createObjectURL(file));
+
+      // Trigger Gemini Vision description generation
+      setIsGeneratingDesc(true);
+      setAiGeneratedNotice(false);
+      try {
+        const aiData = await generatePhotoDescription(file);
+        if (aiData && aiData.description) {
+          setDescription(aiData.description);
+          setAiGeneratedNotice(true);
+          if (aiData.color && !color) {
+            setColor(aiData.color);
+          }
+          if (aiData.category && category === 'WALLET') {
+            setCategory(aiData.category);
+            if (!hasCustomQuestion) {
+              setVerificationQuestion(getCategoryQuestionTemplate(aiData.category));
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Gemini vision generation notice:', err);
+      } finally {
+        setIsGeneratingDesc(false);
+      }
     }
   };
 
@@ -200,19 +268,12 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
               />
             </div>
 
-            <div className="form-group full-width">
-              <label>Description</label>
-              <textarea
-                rows={2}
-                placeholder="Detailed description, distinct scratches, brand, color..."
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-              />
-            </div>
-
             {/* Photo Upload */}
             <div className="form-group full-width">
-              <label>Item Photo (Used by AI ImageHash & Gemini Vision)</label>
+              <label>
+                Item Photo 
+                <span className="tooltip-hint">(Upload a photo to automatically generate description via Gemini Vision)</span>
+              </label>
               <div className="photo-upload-dropzone">
                 <input
                   type="file"
@@ -236,6 +297,38 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
                   )}
                 </label>
               </div>
+
+              {/* Gemini Vision AI Status Notifications */}
+              {isGeneratingDesc && (
+                <div className="ai-vision-banner analyzing">
+                  <Sparkles size={16} className="spin-icon" />
+                  <span>Gemini Vision AI is analyzing your photo and drafting an accurate description...</span>
+                </div>
+              )}
+              {aiGeneratedNotice && (
+                <div className="ai-vision-banner success">
+                  <Check size={16} />
+                  <span>Description & details auto-generated by Gemini Vision AI! You can review or edit below.</span>
+                </div>
+              )}
+            </div>
+
+            {/* Description Field */}
+            <div className="form-group full-width">
+              <div className="label-with-ai">
+                <label>Description</label>
+                {aiGeneratedNotice && (
+                  <span className="ai-tag-inline">
+                    <Sparkles size={12} /> Gemini Vision
+                  </span>
+                )}
+              </div>
+              <textarea
+                rows={3}
+                placeholder="Detailed description, distinct scratches, brand, color, or markings..."
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
             </div>
 
             {/* Private Verification Challenge */}
@@ -271,6 +364,28 @@ export default function ReportModal({ isOpen, onClose, initialType = 'LOST', onI
             <div className="status-banner error">
               <AlertCircle size={16} />
               <span>{error}</span>
+            </div>
+          )}
+
+          {potentialMatch && (
+            <div className="instant-match-card">
+              <div className="instant-match-badge">
+                <Sparkles size={14} />
+                <span>Potential Match Already Turned In!</span>
+              </div>
+              <p className="instant-match-text">
+                Someone already found <strong>"{potentialMatch.title}"</strong> at <strong>{potentialMatch.location}</strong>. Is this your lost item?
+              </p>
+              <button 
+                type="button" 
+                className="instant-match-btn"
+                onClick={() => {
+                  if (onSelectFoundItem) onSelectFoundItem(potentialMatch);
+                  onClose();
+                }}
+              >
+                Inspect & Claim This Item Instead →
+              </button>
             </div>
           )}
 
