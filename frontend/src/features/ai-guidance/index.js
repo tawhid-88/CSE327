@@ -1,0 +1,1 @@
+export { default as AIGuidance } from './pages/AIGuidance'

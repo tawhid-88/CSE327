@@ -1,0 +1,122 @@
+import os
+
+from google import genai
+from google.genai import types
+
+from .memory_tools import TOOLS, MEMORY_SYSTEM_NOTE, memory_enabled, run_tool
+from .calendar_tools import CALENDAR_DECLARATIONS, CALENDAR_TOOL_NAMES, calendar_system_note, run_calendar_tool
+
+# Tried in this order. If one fails for any reason (quota, overloaded, error),
+# the next one is used. Limits are per model, so each has its own allowance.
+MODELS = [
+    "gemini-2.5-flash",
+    "gemini-3.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3.1-flash-lite",
+]
+
+SYSTEM_PROMPT = """You are AI Guidance, a friendly assistant inside the CampusConnect university portal.
+You help students with campus life, courses, procedures and study questions.
+
+Reply format:
+- Start with one short intro sentence or paragraph.
+- If the answer is a process or has several parts, give it as a numbered list.
+  Write each item as: 1. **Short title** - one or two sentences of detail.
+- Keep it clear and concise. Do not invent university policies; if you are not sure, say so.
+- If the student attached a file, use it when answering."""
+
+BUSY_MESSAGE = "AI Guidance is very busy right now. Please try again in a few minutes."
+
+# Most tool calls Gemini may make for one reply (safety so it can never loop forever)
+MAX_TOOL_ROUNDS = 4
+MEMORY_OFF_NOTE = (
+    "Memory is turned off. You cannot save or recall notes about the student. "
+    "If they ask you to remember something, tell them memory is off "
+    "and that they can turn it on in Settings > Memory to save notes."
+)
+
+
+def build_contents(chat):
+    contents = []
+    for msg in chat.messages.prefetch_related("attachments"):
+        parts = []
+        for att in msg.attachments.all():
+            parts.append(
+                types.Part.from_bytes(data=bytes(att.file_data), mime_type=att.mime_type)
+            )
+        if msg.text:
+            parts.append(types.Part.from_text(text=msg.text))
+        if parts:
+            contents.append(types.Content(role=msg.role, parts=parts))
+    return contents
+
+
+def build_config(chat):
+    # The calendar tool is always on. The memory tools only when memory is on.
+    memory_on = not getattr(chat, "memory_off", False) and memory_enabled(chat.user)
+    notes = [SYSTEM_PROMPT, calendar_system_note()]
+    declarations = list(CALENDAR_DECLARATIONS)
+    if memory_on:
+        notes.append(MEMORY_SYSTEM_NOTE)
+        declarations += TOOLS[0].function_declarations
+    else:
+        notes.append(MEMORY_OFF_NOTE)
+    return types.GenerateContentConfig(
+        system_instruction="\n\n".join(notes),
+        tools=[types.Tool(function_declarations=declarations)],
+        # we run the tools ourselves, so the SDK must not do it automatically
+        automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+    )
+
+
+def reply_with_model(client, model, chat, config):
+    """Ask one model for a reply. If Gemini asks for a memory tool, run it and ask again."""
+    contents = build_contents(chat)
+
+    for _ in range(MAX_TOOL_ROUNDS + 1):
+        response = client.models.generate_content(
+            model=model, contents=contents, config=config
+        )
+
+        candidates = response.candidates or []
+        if not candidates or not candidates[0].content or not candidates[0].content.parts:
+            return ""
+
+        model_content = candidates[0].content
+        calls = [p.function_call for p in model_content.parts if p.function_call]
+
+        if not calls:
+            # a normal text answer, we are done
+            return "".join(p.text for p in model_content.parts if p.text).strip()
+
+        # Gemini wants tools: keep its request, run each tool, send the results back
+        contents.append(model_content)
+        result_parts = []
+        for call in calls:
+            if call.name in CALENDAR_TOOL_NAMES:
+                result = run_calendar_tool(chat.user, call.name, dict(call.args or {}))
+            else:
+                result = run_tool(chat.user, call.name, dict(call.args or {}))
+            result_parts.append(
+                types.Part.from_function_response(name=call.name, response={"result": result})
+            )
+        contents.append(types.Content(role="user", parts=result_parts))
+
+    return ""  # too many tool rounds counts as a failure, so the next model is tried
+
+
+def generate_reply(chat):
+    """Send this chat's history (text + files) to Gemini, falling back across models."""
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    config = build_config(chat)
+
+    for model in MODELS:
+        try:
+            text = reply_with_model(client, model, chat, config)
+            if text:
+                return text
+            print(f"[gemini] {model} returned an empty reply, trying next model")
+        except Exception as e:
+            print(f"[gemini] {model} failed: {e}")
+
+    return BUSY_MESSAGE

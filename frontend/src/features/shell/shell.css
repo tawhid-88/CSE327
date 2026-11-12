@@ -1,0 +1,236 @@
+/* Every class starts with "shell-" so it can never clash with teammates' CSS.
+   No rules on body, html or *. */
+.shell-frame {
+  display: flex;
+  height: 100vh;
+  font-family: inherit;
+}
+.shell-main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: #ffffff;
+  color: #1a1f3d;
+}
+
+.shell-bar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background: #151b3d;
+  color: #c9cef0;
+}
+.shell-bar-full {
+  width: 260px;
+  padding: 20px 14px;
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 20px;
+}
+.shell-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f5d98b 0%, #d9a032 50%, #8f5f12 100%);
+  color: #151b3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shell-brand-name {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+}
+.shell-brand-sub {
+  color: #9aa2d0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.shell-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  overflow-y: auto;
+}
+.shell-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #c9cef0;
+  text-decoration: none;
+  font-size: 14px;
+}
+.shell-nav-item:hover {
+  background: #1e2550;
+}
+.shell-nav-item.shell-active {
+  background: #2a3070;
+  color: #ffffff;
+}
+
+.shell-user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px 0;
+  border-top: 1px solid #2a3070;
+}
+.shell-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3f45c9;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.shell-user-name {
+  flex: 1;
+  min-width: 0;
+  color: #ffffff;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shell-logout {
+  background: none;
+  border: none;
+  color: #9aa2d0;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+}
+.shell-logout:hover {
+  background: #1e2550;
+  color: #ffffff;
+}
+/* ---- thin bar ---- */
+.shell-bar-thin {
+  width: 64px;
+  align-items: center;
+  padding: 20px 0;
+}
+.shell-bar-thin .shell-logo {
+  margin-bottom: 20px;
+}
+.shell-thin-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.shell-thin-item {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: #c9cef0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shell-thin-item:hover {
+  background: #1e2550;
+}
+.shell-thin-item.shell-active {
+  background: #2a3070;
+  color: #ffffff;
+}
+
+/* ---- avatar menu ---- */
+.shell-usermenu {
+  position: relative;
+}
+.shell-avatar-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+}
+.shell-menu {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: 0;
+  width: 190px;
+  background: #ffffff;
+  border: 1px solid #c9cde4;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(21, 27, 61, 0.18);
+  padding: 6px;
+  z-index: 50;
+}
+.shell-menu-name {
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #5c6384;
+  border-bottom: 1px solid #eceef7;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shell-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  color: #1a1f3d;
+  text-decoration: none;
+  cursor: pointer;
+}
+.shell-menu-item:hover {
+  background: #f1f2f8;
+}
+.shell-menu-danger {
+  color: #d92d20;
+}
+
+/* ---- admin badge ---- */
+.shell-user-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.shell-user-info .shell-user-name {
+  flex: none;
+}
+.shell-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3d27a 0%, #e1a82e 50%, #b8791c 100%);
+  color: #151b3d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.shell-admin-badge-inline {
+  margin-left: 8px;
+}
