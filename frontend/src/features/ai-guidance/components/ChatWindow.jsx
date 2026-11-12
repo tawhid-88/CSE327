@@ -1,0 +1,240 @@
+import { useEffect, useRef, useState } from 'react'
+import { getMessages, sendMessage, createChat, editMessage } from '../api'
+import MessageBubble from './MessageBubble'
+import PaperclipIcon from './PaperclipIcon'
+
+const MAX_FILE_MB = 5
+const MAX_FILES = 4
+
+export default function ChatWindow({ chat, onChatUpdated }) {
+  const [chatId, setChatId] = useState(chat ? chat.id : null)
+  const [startId] = useState(chat ? chat.id : null)
+  const [messages, setMessages] = useState([])
+  const [loaded, setLoaded] = useState(!chat)
+  const [input, setInput] = useState('')
+  const [files, setFiles] = useState([])
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const bottomRef = useRef(null)
+  const fileRef = useRef(null)
+  const inputRef = useRef(null)
+  const [grown, setGrown] = useState(false)
+
+  useEffect(() => {
+    if (startId === null) return
+    let cancelled = false
+    getMessages(startId).then((list) => {
+      if (!cancelled) {
+        setMessages(list)
+        setLoaded(true)
+      }
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [startId])
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, sending])
+
+  const isEmpty = loaded && messages.length === 0
+
+  // the text box grows with what you type (up to 200px), then it scrolls
+  useEffect(() => {
+    const box = inputRef.current
+    if (!box) return
+    box.style.height = 'auto'
+    const next = Math.min(box.scrollHeight, 200)
+    box.style.height = next + 'px'
+    setGrown(next > 40)
+  }, [input, isEmpty])
+
+  function handlePickFile(e) {
+    const picked = Array.from(e.target.files)
+    e.target.value = ''
+    if (picked.length === 0) return
+    const tooBig = picked.find((f) => f.size > MAX_FILE_MB * 1024 * 1024)
+    if (tooBig) {
+      setError(`"${tooBig.name}" is too large (maximum ${MAX_FILE_MB} MB per file).`)
+      return
+    }
+    if (files.length + picked.length > MAX_FILES) {
+      setError(`You can attach at most ${MAX_FILES} files to one message.`)
+      return
+    }
+    setError('')
+    setFiles((prev) => [...prev, ...picked])
+  }
+
+  function removeFile(index) {
+    setFiles((prev) => prev.filter((_, i) => i !== index))
+  }
+
+  async function handleSend() {
+    const text = input.trim()
+    if ((!text && files.length === 0) || sending) return
+    const sentFiles = files
+    const tempId = 'tmp-' + Date.now()
+    setSending(true)
+    setError('')
+    setInput('')
+    setFiles([])
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: tempId,
+        role: 'user',
+        text,
+        attachments: sentFiles.map((f) => ({ filename: f.name })),
+      },
+    ])
+    try {
+      let id = chatId
+      if (id === null) {
+        const created = await createChat()
+        id = created.id
+        setChatId(id)
+      }
+      const data = await sendMessage(id, text, sentFiles)
+      setMessages((prev) => [
+        ...prev.filter((m) => m.id !== tempId),
+        data.user_message,
+        data.reply,
+      ])
+      onChatUpdated(data.chat)
+    } catch (err) {
+      setMessages((prev) => prev.filter((m) => m.id !== tempId))
+      setError(err.message)
+      setInput(text)
+      setFiles(sentFiles)
+    }
+    setSending(false)
+  }
+
+  // returns true when the edit worked, so the edit box can close
+  async function handleEditMessage(id, text) {
+    if (sending) return false
+    setSending(true)
+    setError('')
+    try {
+      const data = await editMessage(chatId, id, text)
+      setMessages((prev) => {
+        const index = prev.findIndex((m) => m.id === id)
+        if (index < 0) return prev
+        return [...prev.slice(0, index), data.user_message, data.reply]
+      })
+      setSending(false)
+      return true
+    } catch (err) {
+      setError(err.message)
+      setSending(false)
+      return false
+    }
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      handleSend()
+    }
+  }
+
+  const errorBox = error && <div className="aig-chat-error">{error}</div>
+
+  const inputBar = (
+    <div className="aig-input-bar">
+      <div
+        className={
+          'aig-input-pill' +
+          (files.length > 0 ? ' aig-input-pill-files' : '') +
+          (grown ? ' aig-input-pill-grown' : '')
+        }
+      >
+        {files.length > 0 && (
+          <div className="aig-file-chip-row">
+            {files.map((f, i) => (
+              <span className="aig-file-chip" key={f.name + i}>
+                <PaperclipIcon />{f.name}
+                <button
+                  type="button"
+                  className="aig-file-chip-x"
+                  onClick={() => removeFile(i)}
+                  aria-label="Remove file"
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+          </div>
+        )}
+        <input
+          ref={fileRef}
+          type="file"
+          multiple
+          accept=".pdf,.txt,.png,.jpg,.jpeg,.webp,.heic,.heif,application/pdf,text/plain,image/png,image/jpeg,image/webp,image/heic,image/heif"
+          style={{ display: 'none' }}
+          onChange={handlePickFile}
+        />
+        <button
+          type="button"
+          className="aig-attach"
+          onClick={() => fileRef.current.click()}
+          disabled={sending}
+          aria-label="Attach a file"
+        >
+          +
+        </button>
+        <textarea
+          ref={inputRef}
+          className="aig-input"
+          rows={1}
+          autoFocus
+          placeholder="Ask AI Guidance anything..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+        />
+        <button
+          className="aig-send"
+          onClick={handleSend}
+          disabled={sending || (!input.trim() && files.length === 0)}
+        >
+          Send
+        </button>
+      </div>
+    </div>
+  )
+
+  if (loaded && messages.length === 0) {
+    return (
+      <div className="aig-chat-window">
+        <div className="aig-empty-state">
+          <h2>How can I help you today?</h2>
+          {errorBox}
+          {inputBar}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="aig-chat-window">
+      <div className="aig-messages">
+        {messages.map((m, i) => (
+          <MessageBubble
+            key={m.id}
+            message={m}
+            hasLater={i < messages.length - 1}
+            onEdit={handleEditMessage}
+            editDisabled={sending}
+          />
+        ))}
+        {sending && <div className="aig-thinking">AI Guidance is thinking...</div>}
+        <div ref={bottomRef} />
+      </div>
+      {errorBox}
+      {inputBar}
+    </div>
+  )
+}

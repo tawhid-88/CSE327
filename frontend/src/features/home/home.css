@@ -1,0 +1,11 @@
+/* Every class starts with "home-". */
+.home-page {
+  min-height: 100%;
+  padding: 32px;
+  background: #ffffff;
+}
+.home-title {
+  margin: 0;
+  font-size: 24px;
+  color: #1a1f3d;
+}
