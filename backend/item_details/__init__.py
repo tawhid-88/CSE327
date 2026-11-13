@@ -1,1 +1,0 @@
-# Item Details Module Package
