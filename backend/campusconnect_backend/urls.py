@@ -13,6 +13,10 @@ urlpatterns = [
     path('api/auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     # Application APIs
+    path('api/accounts/', include('accounts.urls')),
+    path('api/ai/', include('ai_guidance.urls')),
+    path('api/ai-guidance/', include('ai_guidance.urls')),
+    path('api/calendar/', include('calendar_sync.urls')),
     path('api/lost-found/', include('lost_found.urls')),
     path('api/item-details/', include('item_details.urls')),
 ]

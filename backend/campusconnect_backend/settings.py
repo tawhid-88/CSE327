@@ -42,9 +42,14 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'corsheaders',
     # Local apps
+    'accounts',
     'lost_found',
     'item_details',
+    'ai_guidance',
+    'calendar_sync',
 ]
+
+AUTH_USER_MODEL = 'accounts.User'
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -144,12 +149,16 @@ CORS_ALLOW_CREDENTIALS = True
 # Django REST Framework Configuration
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
+        'accounts.authentication.SessionAuthNoCsrf',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.AllowAny',
     ),
+    'DEFAULT_THROTTLE_RATES': {
+        'ai_extraction': os.getenv('AI_RATE_LIMIT', '30/hour'),
+    },
 }
 
 # Simple JWT Authentication Configuration
@@ -163,3 +172,26 @@ SIMPLE_JWT = {
 
 # Google Gemini AI API Configuration
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', '')
+GEMINI_TIMEOUT_SECONDS = int(os.getenv('GEMINI_TIMEOUT_SECONDS', '30'))
+
+# Google sign-in for signup
+GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', '')
+SIGNUP_EMAIL_DOMAIN = os.getenv('SIGNUP_EMAIL_DOMAIN', 'northsouth.edu').strip().lower()
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin-allow-popups'
+
+# Calendar module settings
+CALENDAR_TIME_ZONE = os.getenv('CALENDAR_TIME_ZONE', 'Asia/Dhaka')
+CALENDAR_DEMO_MODE = os.getenv('CALENDAR_DEMO_MODE', 'False').strip().lower() in ('1', 'true', 'yes', 'on')
+EML_MAX_BYTES = int(os.getenv('EML_MAX_BYTES', '1000000'))
+ANNOUNCEMENT_IMAGE_MAX_BYTES = int(os.getenv('ANNOUNCEMENT_IMAGE_MAX_BYTES', '10000000'))
+ANNOUNCEMENT_MAX_CHARS = 20_000
+REVIEW_CONFIDENCE_THRESHOLD = 0.6
+
+GOOGLE_OAUTH_CLIENT_ID = os.getenv('GOOGLE_OAUTH_CLIENT_ID', '')
+GOOGLE_OAUTH_CLIENT_SECRET = os.getenv('GOOGLE_OAUTH_CLIENT_SECRET', '')
+GOOGLE_OAUTH_REDIRECT_URI = os.getenv(
+    'GOOGLE_OAUTH_REDIRECT_URI', 'http://localhost:8000/api/calendar/gmail/callback/'
+)
+GOOGLE_TOKEN_ENCRYPTION_KEY = os.getenv('GOOGLE_TOKEN_ENCRYPTION_KEY', '')
+
