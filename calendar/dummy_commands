@@ -1,0 +1,15 @@
+Backend terminal (initialize local settings/database, then start Django):
+
+cd "C:\Users\User\Downloads\CampusConnect_AI_Calendar_Reviewed\campusconnect-calendar\backend"
+if (-not (Test-Path ".env")) { Copy-Item ".env.example" ".env" }
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_calendar_demo
+.\.venv\Scripts\python.exe manage.py runserver
+
+Frontend terminal:
+
+cd "C:\Users\User\Downloads\CampusConnect_AI_Calendar_Reviewed\campusconnect-calendar\frontend"
+if (-not (Test-Path ".env.local")) { Copy-Item ".env.example" ".env.local" }
+npm.cmd run dev
+
+Open http://localhost:5173

@@ -1,0 +1,22 @@
+/* STANDALONE shell mimicking the portal sidebar. MERGE NOTE: delete; the team's shell replaces it. */
+.shell { display: flex; min-height: 100%; }
+.sidebar { width: 262px; flex: none; background: var(--navy); color: #cfd5ea; padding: 24px 18px; display: flex; flex-direction: column; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; }
+.brand__logo { width: 42px; height: 42px; border-radius: 12px; background: var(--brand); display: grid; place-items: center; font-size: 20px; }
+.brand__name { font-weight: 800; font-size: 17px; line-height: 1.1; }
+.brand__sub { display: block; font-size: 10px; letter-spacing: .16em; color: var(--accent); font-weight: 800; }
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav__item { padding: 12px 14px; border-radius: 12px; font-weight: 600; font-size: 15px; display: flex; gap: 12px; align-items: center; opacity: .85; }
+.nav__item--active { background: var(--navy-active); color: #fff; opacity: 1; }
+.nav__item--disabled { cursor: default; }
+.main { flex: 1; min-width: 0; padding: 36px 40px; }
+.login { max-width: 380px; margin: 12vh auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; }
+.login h1 { margin: 0 0 4px; font-size: 24px; }
+.login p { color: var(--muted); margin: 0 0 18px; }
+@media (max-width: 860px) {
+  .shell { flex-direction: column; }
+  .sidebar { width: 100%; padding: 14px 16px; gap: 12px; }
+  .nav { flex-direction: row; overflow-x: auto; }
+  .nav__item { white-space: nowrap; padding: 8px 12px; }
+  .main { padding: 20px 14px; }
+}
