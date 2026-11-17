@@ -1833,3 +1833,21 @@
   opacity: 0.5;
   cursor: default;
 }
+/* Merge fix: undo the global "* { box-sizing: border-box }" from index.css inside AI Guidance only.
+   Element names beat "*" in any file order; our own aig- classes still beat these. */
+:where(.aig-main, .aig-sidebar, .aig-modal-overlay, .aig-settings-overlay)
+  :is(div, span, p, a, ul, li, label, small, strong, h1, h2, h3, form, nav, section, header, footer, img, button, input, textarea, select) {
+  box-sizing: content-box;
+}
+.aig-input:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+/* Merge fix: the 70% limit goes on the row (fixed width), the bubble fills its box */
+.aig-message-user .aig-user-col {
+  max-width: 70%;
+}
+.aig-message-user .aig-bubble {
+  max-width: 100%;
+  box-sizing: border-box;
+}
