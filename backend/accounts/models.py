@@ -8,6 +8,7 @@ class User(AbstractUser):
     email = models.EmailField(unique=True, null=True, blank=True)
     name = models.CharField(max_length=200, blank=True)
     picture = models.URLField(max_length=500, blank=True)
+    student_id = models.CharField(max_length=50, blank=True, default='', verbose_name="Student/Employee ID", help_text="Student or Employee ID")
 
     def save(self, *args, **kwargs):
         # emails are always stored lowercase so "A@x.com" and "a@x.com" are the same

@@ -263,6 +263,18 @@
   border-color: #1e293b;
 }
 
+.filter-chip.pending-chip {
+  color: #b45309;
+  border-color: #fde68a;
+  background-color: #fffbeb;
+}
+
+.filter-chip.pending-chip.active {
+  background-color: #d97706;
+  color: #ffffff;
+  border-color: #d97706;
+}
+
 .filter-chip.claimed-chip {
   color: #b45309;
   border-color: #fde68a;
@@ -799,7 +811,9 @@
   color: #334155;
 }
 
-.form-group input, .form-group select, .form-group textarea {
+.form-group input,
+.form-group select,
+.form-group textarea {
   padding: 10px 14px;
   border-radius: 8px;
   border: 1.5px solid #cbd5e1;
@@ -994,8 +1008,13 @@
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Responsiveness */
@@ -1086,6 +1105,7 @@
     flex-direction: column;
     align-items: stretch;
   }
+
   .how-step-divider {
     display: none;
   }
@@ -1430,8 +1450,15 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =========================================================
@@ -1455,6 +1482,7 @@
     opacity: 0;
     transform: scale(0.96) translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -2486,5 +2514,3 @@
   background-color: #059669;
   color: #ffffff;
 }
-
-

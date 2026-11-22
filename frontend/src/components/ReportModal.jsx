@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { X, Upload, AlertCircle, Sparkles, Check, RefreshCw } from 'lucide-react';
 import { createItem, generatePhotoDescription } from '../services/api';
+import { useAuth } from '../features/accounts';
 
 export default function ReportModal({ 
   isOpen, 
@@ -10,6 +11,9 @@ export default function ReportModal({
   existingItems = [],
   onSelectFoundItem 
 }) {
+  const auth = useAuth();
+  const loggedInUser = auth?.user;
+
   const getCategoryQuestionTemplate = (cat) => {
     switch (cat) {
       case 'WALLET':
@@ -76,7 +80,7 @@ export default function ReportModal({
     if (!title || title.trim().length < 3 || itemType !== 'LOST') return null;
     const cleanTitle = title.toLowerCase().trim();
     return existingItems.find(item => {
-      if (item.item_type !== 'FOUND') return false;
+      if (item.item_type !== 'FOUND' || item.status === 'RESOLVED') return false;
       const otherTitle = (item.title || '').toLowerCase();
       const otherLoc = (item.location || '').toLowerCase();
       const sameCategory = item.category === category;
@@ -142,6 +146,11 @@ export default function ReportModal({
     formData.append('secret_verification_answer', verificationAnswer);
     if (photoFile) {
       formData.append('photo', photoFile);
+    }
+    if (loggedInUser) {
+      formData.append('reported_by_name', loggedInUser.name || loggedInUser.username || 'Student');
+      if (loggedInUser.email) formData.append('reported_by_email', loggedInUser.email);
+      formData.append('reported_by_id', loggedInUser.student_id || loggedInUser.student_employee_id || '');
     }
 
     try {
