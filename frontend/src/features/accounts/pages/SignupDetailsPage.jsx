@@ -10,6 +10,7 @@ export default function SignupDetailsPage() {
   const [signup, setSignup] = useState(undefined) // undefined = loading, null = no signup in progress
   const [name, setName] = useState('')
   const [username, setUsername] = useState('')
+  const [studentId, setStudentId] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [pictureFailed, setPictureFailed] = useState(false)
@@ -37,6 +38,7 @@ export default function SignupDetailsPage() {
         await signupComplete({
           name,
           username,
+          student_id: studentId,
           password,
           confirm_password: confirmPassword,
         }),
@@ -92,6 +94,15 @@ export default function SignupDetailsPage() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           autoComplete="username"
+        />
+
+        <label className="auth-label" htmlFor="signup-details-studentid">Student / Employee ID</label>
+        <input
+          id="signup-details-studentid"
+          className="auth-input"
+          value={studentId}
+          onChange={(e) => setStudentId(e.target.value)}
+          placeholder="e.g. 2413054042"
         />
 
         <PasswordField

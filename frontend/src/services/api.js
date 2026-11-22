@@ -1,5 +1,5 @@
 export const API_HOST = 'http://127.0.0.1:8001';
-export const API_BASE_URL = `${API_HOST}/api/lost-found`;
+export const API_BASE_URL = '/api/lost-found';
 
 export const fallbackItems = [
   {

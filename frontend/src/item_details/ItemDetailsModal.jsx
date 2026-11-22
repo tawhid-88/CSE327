@@ -16,9 +16,13 @@ import {
 } from 'lucide-react';
 import { API_HOST } from '../services/api';
 import { fetchItemDetailsFromDb, generateAIQuestions, verifyOwnershipClaim } from './detailsApi';
+import { useAuth } from '../features/accounts';
 import './ItemDetails.css';
 
 export default function ItemDetailsModal({ item, isOpen, onClose }) {
+  const auth = useAuth();
+  const loggedInUser = auth?.user;
+
   // Active Tab: 'info' (Item Details & Security) or 'claim' (AI Ownership Verification)
   const [activeTab, setActiveTab] = useState('info');
 
@@ -29,10 +33,18 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
   // AI Verification State
   const [aiQuestions, setAiQuestions] = useState([]);
   const [loadingQuestions, setLoadingQuestions] = useState(false);
-  const [claimantName, setClaimantName] = useState('');
-  const [claimantEmail, setClaimantEmail] = useState('');
-  const [claimantId, setClaimantId] = useState('');
+  const [claimantName, setClaimantName] = useState(loggedInUser?.name || loggedInUser?.username || '');
+  const [claimantEmail, setClaimantEmail] = useState(loggedInUser?.email || '');
+  const [claimantId, setClaimantId] = useState(loggedInUser?.student_id || loggedInUser?.student_employee_id || '');
   const [answers, setAnswers] = useState({});
+
+  useEffect(() => {
+    if (loggedInUser) {
+      setClaimantName(loggedInUser.name || loggedInUser.username || '');
+      setClaimantEmail(loggedInUser.email || '');
+      setClaimantId(loggedInUser.student_id || loggedInUser.student_employee_id || '');
+    }
+  }, [loggedInUser, isOpen]);
 
   // Evaluation & Verdict State
   const [isEvaluating, setIsEvaluating] = useState(false);
@@ -290,17 +302,30 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
               </div>
 
 
-              {/* Claim CTA Banner */}
-              <div className="details-claim-cta">
-                <div className="cta-text">
-                  <h4>Is this your missing item?</h4>
-                  <p>Answer dynamic AI verification questions to confirm your ownership and claim this product.</p>
+              {/* Claim CTA or Resolved Notice */}
+              {detailedItem.status === 'RESOLVED' ? (
+                <div className="details-claim-cta" style={{ backgroundColor: '#f0fdf4', borderColor: '#bbf7d0' }}>
+                  <div className="cta-text">
+                    <h4 style={{ color: '#166534', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <CheckCircle2 size={18} color="#16a34a" /> Case Resolved & Handed Over
+                    </h4>
+                    <p style={{ color: '#15803d' }}>
+                      This item was already matched and returned to its verified owner. No further claims can be submitted.
+                    </p>
+                  </div>
                 </div>
-                <button className="btn-cta-claim" onClick={handleSwitchToClaim}>
-                  <span>Claim Ownership </span>
-                  <ArrowRight size={15} />
-                </button>
-              </div>
+              ) : detailedItem.item_type === 'FOUND' ? (
+                <div className="details-claim-cta">
+                  <div className="cta-text">
+                    <h4>Is this your missing item?</h4>
+                    <p>Answer dynamic AI verification questions to confirm your ownership and claim this product.</p>
+                  </div>
+                  <button className="btn-cta-claim" onClick={handleSwitchToClaim}>
+                    <span>Claim Ownership </span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              ) : null}
             </>
           )}
 

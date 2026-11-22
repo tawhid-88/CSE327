@@ -23,11 +23,15 @@ USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9_.]{3,30}$")
 
 def userInfo(user):
     """The user data the frontend is allowed to see."""
+    student_id = getattr(user, "student_id", "") or ""
     return {
+        "id": user.id,
         "username": user.username,
         "email": user.email,
-        "name": user.name,
+        "name": user.name or user.username,
         "picture": user.picture,
+        "student_id": student_id,
+        "student_employee_id": student_id,
         "is_admin": user.is_staff,
     }
 
@@ -72,6 +76,19 @@ class MeView(APIView):
     def get(self, request):
         return Response(
             {**userInfo(request.user), "must_set_new_password": forgotPasswordNeeded(request)}
+        )
+
+    def patch(self, request):
+        user = request.user
+        if "student_id" in request.data:
+            user.student_id = str(request.data["student_id"]).strip()
+        elif "student_employee_id" in request.data:
+            user.student_id = str(request.data["student_employee_id"]).strip()
+        if "name" in request.data:
+            user.name = str(request.data["name"]).strip()
+        user.save()
+        return Response(
+            {**userInfo(user), "must_set_new_password": forgotPasswordNeeded(request)}
         )
 
 
@@ -204,12 +221,14 @@ class SignupCompleteView(APIView):
             signupClear(request)
             return signupError("You already have an account. Please log in.")
 
+        student_id = (request.data.get("student_id") or request.data.get("student_employee_id") or "").strip()
         try:
             # create_user hashes the password for us (this is the only place it is hashed)
             user = User.objects.create_user(
                 username=username,
                 email=data["email"],
                 name=name,
+                student_id=student_id,
                 picture=data.get("picture", ""),
                 password=password,
             )
