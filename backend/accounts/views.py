@@ -14,6 +14,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from .signup_session import signupClear, signupRead, signupStart
 from .forgot_session import forgotPasswordClear, forgotPasswordNeeded, forgotPasswordStart
+from .google_name import splitGoogleName
 
 User = get_user_model()
 
@@ -149,11 +150,18 @@ class GoogleAuthView(APIView):
                 )
             return Response({"status": "logged_in", "user": userInfo(existing)})
 
-        name = info.get("name") or ""
+        # Google gives "Name 2412236642": split it into the real name and the ID
+        name, student_id = splitGoogleName(info.get("name") or "")
         picture = info.get("picture") or ""
-        signupStart(request, email=email, name=name, picture=picture)
+        signupStart(request, email=email, name=name, student_id=student_id, picture=picture)
         return Response(
-            {"status": "setup_needed", "email": email, "name": name, "picture": picture}
+            {
+                "status": "setup_needed",
+                "email": email,
+                "name": name,
+                "student_id": student_id,
+                "picture": picture,
+            }
         )
 
 
@@ -182,6 +190,7 @@ class SignupStateView(APIView):
             {
                 "email": data["email"],
                 "name": data.get("name", ""),
+                "student_id": data.get("student_id", ""),
                 "picture": data.get("picture", ""),
             }
         )
@@ -195,7 +204,10 @@ class SignupCompleteView(APIView):
         if data is None:
             return signupError("Your signup time ran out. Please start again.")
 
-        name = (request.data.get("name") or "").strip()
+        # name and ID come ONLY from Google (saved in the session), never from the browser.
+        # Only if Google gave no name at all may the student type it.
+        name = data.get("name") or (request.data.get("name") or "").strip()
+        student_id = data.get("student_id", "")
         username = (request.data.get("username") or "").strip()
         password = request.data.get("password") or ""
         confirm = request.data.get("confirm_password") or ""
@@ -221,7 +233,9 @@ class SignupCompleteView(APIView):
             signupClear(request)
             return signupError("You already have an account. Please log in.")
 
-        student_id = (request.data.get("student_id") or request.data.get("student_employee_id") or "").strip()
+        if student_id and User.objects.filter(student_id=student_id).exists():
+            return signupError("This ID is already linked to another account. Please contact an admin.")
+
         try:
             # create_user hashes the password for us (this is the only place it is hashed)
             user = User.objects.create_user(

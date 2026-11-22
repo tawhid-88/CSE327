@@ -118,6 +118,7 @@
   outline: none;
 }
 .auth-input:focus {
+  outline: none;
   border-color: #3f45c9;
   box-shadow: 0 0 0 3px rgba(63, 69, 201, 0.15);
 }
@@ -261,4 +262,41 @@
 }
 .auth-forgot:hover {
   background: #e4e6f2;
+}
+/* locked boxes: the value comes from the university email */
+.auth-locked-wrap {
+  position: relative;
+}
+.auth-locked-wrap .auth-input {
+  padding-right: 46px;
+}
+.auth-input-locked {
+  background: #f1f2f8;
+  border-color: #dfe2f0;
+  color: #6b7290;
+  cursor: not-allowed;
+  caret-color: transparent;
+}
+.auth-input-locked:focus {
+  outline: none;
+  border-color: #dfe2f0;
+  box-shadow: none;
+}
+.auth-lock {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9aa0bd;
+  pointer-events: none;
+}
+.auth-hint {
+  margin: -10px 0 18px;
+  color: #5c6384;
+  font-size: 13px;
+  line-height: 1.4;
 }

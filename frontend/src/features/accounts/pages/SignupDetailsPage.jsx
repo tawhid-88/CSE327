@@ -5,12 +5,33 @@ import { signupComplete, signupState } from '../authApi'
 import AuthLayout from '../components/AuthLayout'
 import PasswordField from '../components/PasswordField'
 
+// A grey read-only box with a lock icon on the right
+function LockedField({ id, value, placeholder }) {
+  return (
+    <div className="auth-locked-wrap">
+      <input
+        id={id}
+        className="auth-input auth-input-locked"
+        value={value}
+        placeholder={placeholder}
+        readOnly
+        tabIndex={-1}
+      />
+      <span className="auth-lock" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      </span>
+    </div>
+  )
+}
+
 export default function SignupDetailsPage() {
   const { user, checking, setUser } = useAuth()
   const [signup, setSignup] = useState(undefined) // undefined = loading, null = no signup in progress
-  const [name, setName] = useState('')
+  const [typedName, setTypedName] = useState('') // used only when Google gave no name
   const [username, setUsername] = useState('')
-  const [studentId, setStudentId] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [pictureFailed, setPictureFailed] = useState(false)
@@ -18,27 +39,27 @@ export default function SignupDetailsPage() {
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
-    signupState().then((found) => {
-      setSignup(found)
-      if (found) setName(found.name)
-    })
+    signupState().then(setSignup)
   }, [])
 
   if (checking || signup === undefined) return null
   if (user) return <Navigate to="/" replace />
   if (signup === null) return <Navigate to="/signup" replace />
 
+  const nameLocked = Boolean(signup.name)
+  const shownName = nameLocked ? signup.name : typedName
+  const idFound = Boolean(signup.student_id)
+
   async function handleSignupDetailsSubmit(e) {
     e.preventDefault()
     setError('')
     setSubmitting(true)
     try {
-      // the account is created and logged in; once the user is set, the page moves on by itself
+      // the name (only when Google gave none) and the ID are decided by the server, not here
       setUser(
         await signupComplete({
-          name,
+          name: shownName,
           username,
-          student_id: studentId,
           password,
           confirm_password: confirmPassword,
         }),
@@ -49,7 +70,7 @@ export default function SignupDetailsPage() {
     }
   }
 
-  const letter = (name || signup.email)[0].toUpperCase()
+  const letter = (shownName || signup.email)[0].toUpperCase()
 
   return (
     <AuthLayout
@@ -78,14 +99,21 @@ export default function SignupDetailsPage() {
         </div>
 
         <label className="auth-label" htmlFor="signup-details-name">Name</label>
-        <input
-          id="signup-details-name"
-          className="auth-input"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          autoComplete="name"
-          autoFocus
-        />
+        {nameLocked ? (
+          <>
+            <LockedField id="signup-details-name" value={signup.name} />
+            <p className="auth-hint">From your university email. Only an admin can change it.</p>
+          </>
+        ) : (
+          <input
+            id="signup-details-name"
+            className="auth-input"
+            value={typedName}
+            onChange={(e) => setTypedName(e.target.value)}
+            autoComplete="name"
+            autoFocus
+          />
+        )}
 
         <label className="auth-label" htmlFor="signup-details-username">Username</label>
         <input
@@ -94,16 +122,16 @@ export default function SignupDetailsPage() {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           autoComplete="username"
+          autoFocus={nameLocked}
         />
 
         <label className="auth-label" htmlFor="signup-details-studentid">Student / Employee ID</label>
-        <input
-          id="signup-details-studentid"
-          className="auth-input"
-          value={studentId}
-          onChange={(e) => setStudentId(e.target.value)}
-          placeholder="e.g. 2413054042"
-        />
+        <LockedField id="signup-details-studentid" value={signup.student_id || ''} placeholder="Not found" />
+        <p className="auth-hint">
+          {idFound
+            ? 'From your university email. Only an admin can change it.'
+            : 'We could not get your ID from your email. An admin will add it after you create your account.'}
+        </p>
 
         <PasswordField
           id="signup-details-password"
