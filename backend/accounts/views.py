@@ -195,6 +195,20 @@ class SignupStateView(APIView):
             }
         )
 
+class UsernameCheckView(APIView):
+    """Live check while the student types a username. Works only while a Google signup is in progress."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        if signupRead(request) is None:
+            return Response({"error": "No signup in progress."}, status=status.HTTP_404_NOT_FOUND)
+        username = (request.query_params.get("username") or "").strip()
+        if not USERNAME_PATTERN.match(username):
+            return Response({"available": False, "reason": "format"})
+        if User.objects.filter(username__iexact=username).exists():
+            return Response({"available": False, "reason": "taken"})
+        return Response({"available": True})
 
 class SignupCompleteView(APIView):
     permission_classes = [AllowAny]

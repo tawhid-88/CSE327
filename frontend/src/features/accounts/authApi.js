@@ -69,3 +69,15 @@ export async function signupState() {
 export function signupComplete(details) {
   return accountsPost('signup/complete/', details)
 }
+
+// Asks the server if a username is free while the student types.
+// Returns { available, reason } or null when the check could not be done.
+export async function checkUsername(username, signal) {
+  try {
+    const res = await fetch(`${ACCOUNTS}/signup/username-check/?username=${encodeURIComponent(username)}`, { signal })
+    if (!res.ok) return null
+    return await res.json()
+  } catch {
+    return null
+  }
+}

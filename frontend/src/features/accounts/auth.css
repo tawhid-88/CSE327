@@ -300,3 +300,19 @@
   font-size: 13px;
   line-height: 1.4;
 }
+
+/* live username check message */
+.auth-live {
+  margin: -10px 0 18px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.auth-live-ok {
+  color: #05603a;
+}
+.auth-live-bad {
+  color: #b3261e;
+}
+.auth-live-wait {
+  color: #5c6384;
+}

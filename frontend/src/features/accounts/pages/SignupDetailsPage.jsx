@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../AuthContext'
-import { signupComplete, signupState } from '../authApi'
+import { checkUsername, signupComplete, signupState } from '../authApi'
 import AuthLayout from '../components/AuthLayout'
 import PasswordField from '../components/PasswordField'
 
@@ -37,10 +37,38 @@ export default function SignupDetailsPage() {
   const [pictureFailed, setPictureFailed] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [usernameStatus, setUsernameStatus] = useState('idle') // idle | checking | available | taken | format | error
 
   useEffect(() => {
     signupState().then(setSignup)
   }, [])
+
+  // live username check: wait until the student stops typing, then ask the server
+  useEffect(() => {
+    const value = username.trim()
+    if (!value) {
+      setUsernameStatus('idle')
+      return
+    }
+    // quick format check so we do not ask the server about nonsense (the server stays the judge)
+    if (!/^[A-Za-z0-9_.]{3,30}$/.test(value)) {
+      setUsernameStatus('format')
+      return
+    }
+    setUsernameStatus('checking')
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
+      const answer = await checkUsername(value, controller.signal)
+      if (controller.signal.aborted) return
+      if (!answer) setUsernameStatus('error')
+      else if (answer.available) setUsernameStatus('available')
+      else setUsernameStatus(answer.reason === 'format' ? 'format' : 'taken')
+    }, 450)
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [username])
 
   if (checking || signup === undefined) return null
   if (user) return <Navigate to="/" replace />
@@ -49,6 +77,14 @@ export default function SignupDetailsPage() {
   const nameLocked = Boolean(signup.name)
   const shownName = nameLocked ? signup.name : typedName
   const idFound = Boolean(signup.student_id)
+
+  const usernameMessage = {
+    checking: ['Checking...', 'wait'],
+    available: ['This username is available', 'ok'],
+    taken: ['This username is already taken', 'bad'],
+    format: ['Use 3 to 30 letters, numbers, dots or underscores', 'bad'],
+    error: ['Could not check right now. You can still try to create the account.', 'wait'],
+  }[usernameStatus]
 
   async function handleSignupDetailsSubmit(e) {
     e.preventDefault()
@@ -124,6 +160,11 @@ export default function SignupDetailsPage() {
           autoComplete="username"
           autoFocus={nameLocked}
         />
+        {usernameMessage && (
+          <p className={'auth-live auth-live-' + usernameMessage[1]} role="status">
+            {usernameMessage[0]}
+          </p>
+        )}
 
         <label className="auth-label" htmlFor="signup-details-studentid">Student / Employee ID</label>
         <LockedField id="signup-details-studentid" value={signup.student_id || ''} placeholder="Not found" />
@@ -150,7 +191,11 @@ export default function SignupDetailsPage() {
 
         {error && <div className="auth-error">{error}</div>}
 
-        <button className="auth-button" type="submit" disabled={submitting}>
+        <button
+          className="auth-button"
+          type="submit"
+          disabled={submitting || usernameStatus === 'taken' || usernameStatus === 'format'}
+        >
           Create account
         </button>
 
