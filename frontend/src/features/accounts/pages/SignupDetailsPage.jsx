@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useAuth } from '../AuthContext'
 import { checkUsername, signupComplete, signupState } from '../authApi'
@@ -38,6 +38,10 @@ export default function SignupDetailsPage() {
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [usernameStatus, setUsernameStatus] = useState('idle') // idle | checking | available | taken | format | error
+  const [capsHint, setCapsHint] = useState(0) // 0 = hidden; a new number restarts the fade
+  const capsTimer = useRef(null)
+
+  useEffect(() => () => clearTimeout(capsTimer.current), [])
 
   useEffect(() => {
     signupState().then(setSignup)
@@ -85,6 +89,18 @@ export default function SignupDetailsPage() {
     format: ['Use 3 to 30 letters, numbers, dots or underscores', 'bad'],
     error: ['Could not check right now. You can still try to create the account.', 'wait'],
   }[usernameStatus]
+
+  // the username is always lowercase; typing a capital letter shows a short hint
+  function handleUsernameChange(e) {
+    const typed = e.target.value
+    const lower = typed.toLowerCase()
+    setUsername(lower)
+    if (typed !== lower) {
+      setCapsHint((n) => n + 1)
+      clearTimeout(capsTimer.current)
+      capsTimer.current = setTimeout(() => setCapsHint(0), 3000)
+    }
+  }
 
   async function handleSignupDetailsSubmit(e) {
     e.preventDefault()
@@ -156,11 +172,19 @@ export default function SignupDetailsPage() {
           id="signup-details-username"
           className="auth-input"
           value={username}
-          onChange={(e) => setUsername(e.target.value.toLowerCase())}
+          onChange={handleUsernameChange}
           autoComplete="username"
           autoFocus={nameLocked}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
         />
-        {usernameMessage && (
+        {capsHint > 0 && (
+          <p key={capsHint} className="auth-live auth-live-hint" role="status">
+            Usernames can only use lowercase letters.
+          </p>
+        )}
+        {capsHint === 0 && usernameMessage && (
           <p className={'auth-live auth-live-' + usernameMessage[1]} role="status">
             {usernameMessage[0]}
           </p>

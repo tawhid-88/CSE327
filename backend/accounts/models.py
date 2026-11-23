@@ -16,4 +16,7 @@ class User(AbstractUser):
             self.email = self.email.strip().lower()
         else:
             self.email = None
+        # usernames are always stored lowercase too
+        if self.username:
+            self.username = self.username.strip().lower()
         super().save(*args, **kwargs)

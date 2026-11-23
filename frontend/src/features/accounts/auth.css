@@ -316,3 +316,12 @@
 .auth-live-wait {
   color: #5c6384;
 }
+/* hint when a capital letter is typed in the username box */
+.auth-live-hint {
+  color: #93370d;
+  animation: auth-hint-fade 3s ease forwards;
+}
+@keyframes auth-hint-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
