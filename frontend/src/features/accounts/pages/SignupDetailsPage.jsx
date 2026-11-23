@@ -156,7 +156,7 @@ export default function SignupDetailsPage() {
           id="signup-details-username"
           className="auth-input"
           value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          onChange={(e) => setUsername(e.target.value.toLowerCase())}
           autoComplete="username"
           autoFocus={nameLocked}
         />

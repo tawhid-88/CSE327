@@ -51,9 +51,9 @@ class LoginView(APIView):
         # a value with "@" is an email (ignore upper/lower case), otherwise a username
         if "@" in identifier:
             found = User.objects.filter(email__iexact=identifier).first()
-            username = found.username if found else None
         else:
-            username = identifier
+            found = User.objects.filter(username__iexact=identifier).first()
+        username = found.username if found else None
 
         user = authenticate(request, username=username, password=password) if username else None
         if user is None:
@@ -222,7 +222,7 @@ class SignupCompleteView(APIView):
         # Only if Google gave no name at all may the student type it.
         name = data.get("name") or (request.data.get("name") or "").strip()
         student_id = data.get("student_id", "")
-        username = (request.data.get("username") or "").strip()
+        username = (request.data.get("username") or "").strip().lower()
         password = request.data.get("password") or ""
         confirm = request.data.get("confirm_password") or ""
 
