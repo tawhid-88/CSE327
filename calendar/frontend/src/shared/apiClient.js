@@ -6,7 +6,7 @@
  */
 import { getToken, clearToken } from "./auth";
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8001").replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(status, message, data = null) {

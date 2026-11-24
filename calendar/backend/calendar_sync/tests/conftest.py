@@ -1,6 +1,5 @@
 import json
-from datetime import datetime, time
-from types import SimpleNamespace
+from datetime import datetime
 
 import pytest
 from django.contrib.auth import get_user_model
@@ -84,20 +83,6 @@ def raw_json(events=(), no_event_reason=None):
     return json.dumps({"events": list(events), "no_event_reason": no_event_reason})
 
 
-class FakeGeminiClient:
-    """Stands in for google.genai.Client: no network, no key."""
-
-    def __init__(self, text=None, exc=None):
-        self.text, self.exc, self.calls = text, exc, []
-        self.models = self
-
-    def generate_content(self, **kwargs):
-        self.calls.append(kwargs)
-        if self.exc:
-            raise self.exc
-        return SimpleNamespace(text=self.text)
-
-
 class StubExtractor:
     """Returns a fixed answer (as validated events) and counts calls."""
 
@@ -105,9 +90,11 @@ class StubExtractor:
         self.payload = json.loads(raw_json(events, no_event_reason))
         self.error = error
         self.calls = 0
+        self.inputs = []
 
     def extract(self, data):
         self.calls += 1
+        self.inputs.append(data)
         if self.error:
             raise self.error
         return validate_extraction(RawExtraction.model_validate(self.payload), data)

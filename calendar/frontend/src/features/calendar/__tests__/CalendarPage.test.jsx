@@ -74,7 +74,7 @@ describe("calendar page states", () => {
 describe("navigation and filtering stay in sync with the API range", () => {
   it("opens event creation from a date cell and saves the event", async () => {
     render(<CalendarPage />);
-    await userEvent.click(await screen.findByRole("gridcell", { name: `${monthDay(24)}. Add event` }));
+    await userEvent.click(await screen.findByRole("gridcell", { name: new RegExp(`${monthDay(24)}.*Add event`) }));
 
     const dialog = await screen.findByRole("dialog", { name: "Add event" });
     expect(within(dialog).getByLabelText("Date")).toHaveValue(monthDay(24));
@@ -220,14 +220,46 @@ describe("import dialog", () => {
     expect(api.listSyncedEvents.mock.calls.length).toBeGreaterThan(1);
   });
 
-  it("explains honestly that sync is manual/demo and shows AI errors", async () => {
-    api.previewAnnouncement.mockRejectedValue(new ApiError(503, "Demo mode only understands the built-in sample emails."));
+  it("uploads an announcement image for AI preview and calendar import", async () => {
+    const image = new File(["image bytes"], "announcement.jpeg", { type: "image/jpeg" });
+    api.previewAnnouncement.mockResolvedValue({
+      already_imported: false, no_event_reason: "",
+      events: [{ title: "Showcase", category: "club_event", start_date: monthDay(20), start_time: null, end_date: monthDay(20), end_time: null, all_day: true, needs_review: false }],
+    });
+    api.importAnnouncement.mockResolvedValue({ imported: 1, skipped_duplicates: 0, needs_review: 0, duplicate_announcement: false });
+
+    render(<CalendarPage />);
+    await userEvent.click(screen.getByRole("button", { name: "Import announcement" }));
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.click(within(dialog).getByRole("tab", { name: "Upload image" }));
+    const input = within(dialog).getByLabelText(/Announcement image/);
+    expect(input).toHaveAttribute("accept", expect.stringContaining(".png"));
+    expect(input).toHaveAttribute("accept", expect.stringContaining(".jpg"));
+    expect(input).toHaveAttribute("accept", expect.stringContaining(".jpeg"));
+    await userEvent.upload(input, image);
+
+    await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
+    expect(await within(dialog).findByText(/not saved yet/)).toBeInTheDocument();
+    const previewPayload = api.previewAnnouncement.mock.calls[0][0];
+    expect(previewPayload).toBeInstanceOf(FormData);
+    expect(previewPayload.get("image_file")).toBe(image);
+
+    await userEvent.click(within(dialog).getByRole("button", { name: "Import" }));
+    expect(api.importAnnouncement).toHaveBeenCalledWith(expect.any(FormData));
+    expect(api.importAnnouncement.mock.calls[0][0].get("image_file")).toBe(image);
+  });
+
+  it("explains honestly that sync is manual/demo and shows extraction errors", async () => {
+    api.previewAnnouncement.mockRejectedValue(new ApiError(
+      503,
+      "Demo fixtures only understand the built-in sample announcements.",
+    ));
     render(<CalendarPage />);
     await userEvent.click(screen.getByRole("button", { name: "Import announcement" }));
     const dialog = await screen.findByRole("dialog");
     expect(await within(dialog).findByText(/Live mailbox sync is not available in this build/)).toBeInTheDocument();
     await userEvent.type(within(dialog).getByLabelText("Announcement text"), "anything");
     await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
-    expect(await within(dialog).findByRole("alert")).toHaveTextContent("built-in sample emails");
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("built-in sample announcements");
   });
 });

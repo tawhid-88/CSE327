@@ -1,7 +1,7 @@
 """
 Server-side validation of extracted events.
 
-We NEVER trust the AI output. Everything it returns is re-checked here before any
+We NEVER trust extracted output. Everything it returns is re-checked here before any
 database write. Unknown or doubtful things become "needs review", never guesses.
 """
 

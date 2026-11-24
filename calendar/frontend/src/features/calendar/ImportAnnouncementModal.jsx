@@ -107,11 +107,9 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
 
         {sync && (
           <p className="notice notice--info">
-            {sync.extraction_backend === "gemini"
-              ? "AI extraction: Gemini. "
-              : sync.extraction_backend === "demo-fixtures"
-                ? "Demo mode: only the built-in sample emails can be extracted (no Gemini key configured). "
-                : "AI extraction is not configured. "}
+            Local extraction: PaddleOCR reads image text; explicit dates are parsed locally and candidates need review.
+            {" "}
+            {sync.demo_mode ? "Sample announcements use the built-in demo fixtures. " : ""}
             Live mailbox sync is not available in this build: emails are imported manually.
           </p>
         )}
@@ -123,7 +121,7 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
         </div>
 
         {tab === "paste" ? (
-          <div className="form">
+          <div className="form" key="paste">
             <label>Subject<input ref={firstField} value={form.subject} onChange={set("subject")} maxLength={255} /></label>
             <div className="form__row">
               <label>Sender email<input type="email" value={form.sender_email} onChange={set("sender_email")} /></label>
@@ -135,13 +133,13 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
             {samples.length > 0 && <button type="button" className="link-btn" onClick={loadSample}>Load a sample email</button>}
           </div>
         ) : tab === "eml" ? (
-          <div className="form">
+          <div className="form" key="eml">
             <label>Email file (.eml, max 1 MB)
               <input type="file" accept=".eml,message/rfc822" onChange={(e) => setFile(e.target.files?.[0] || null)} />
             </label>
           </div>
         ) : (
-          <div className="form">
+          <div className="form" key="image">
             <label>Announcement image (.png, .jpg, .jpeg; max 10 MB)
               <input type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" onChange={(e) => setImageFile(e.target.files?.[0] || null)} />
             </label>

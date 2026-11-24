@@ -1,9 +1,4 @@
-"""
-The JSON shape we ask Gemini to return ("structured output").
-
-Every field is required but may be null: the model must *state* that something is
-unknown instead of silently leaving it out. Categories are a fixed list.
-"""
+"""Validated event-candidate shape shared by extraction and review."""
 from typing import Literal, Optional
 
 from pydantic import BaseModel
@@ -21,7 +16,7 @@ class RawEvent(BaseModel):
     location: Optional[str]
     date_ambiguous: bool
     ambiguity_note: Optional[str]
-    confidence: float  # 0..1, the model's own certainty
+    confidence: float  # 0..1, extractor confidence
 
 
 class RawExtraction(BaseModel):

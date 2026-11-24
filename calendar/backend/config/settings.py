@@ -140,10 +140,7 @@ CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 CALENDAR_DEMO_MODE = env_bool("CALENDAR_DEMO_MODE", False)
 EML_MAX_BYTES = int(os.environ.get("EML_MAX_BYTES", "1000000"))
 ANNOUNCEMENT_IMAGE_MAX_BYTES = int(os.environ.get("ANNOUNCEMENT_IMAGE_MAX_BYTES", "10000000"))
-ANNOUNCEMENT_MAX_CHARS = 20_000  # longest email body we accept / send to the AI
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "")
-GEMINI_TIMEOUT_SECONDS = int(os.environ.get("GEMINI_TIMEOUT_SECONDS", "30"))
+ANNOUNCEMENT_MAX_CHARS = 20_000  # longest email body we accept for local extraction
 REVIEW_CONFIDENCE_THRESHOLD = 0.6  # below this, an extracted event needs human review
 
 LOGGING = {
@@ -157,6 +154,6 @@ GOOGLE_OAUTH_CLIENT_ID = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "")
 GOOGLE_OAUTH_CLIENT_SECRET = os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "")
 GOOGLE_OAUTH_REDIRECT_URI = os.environ.get(
     "GOOGLE_OAUTH_REDIRECT_URI",
-    "http://127.0.0.1:8000/api/calendar/gmail/callback/",
+    "http://127.0.0.1:8001/api/calendar/gmail/callback/",
 )
 GOOGLE_TOKEN_ENCRYPTION_KEY = os.environ.get("GOOGLE_TOKEN_ENCRYPTION_KEY", "")

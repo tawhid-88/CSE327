@@ -7,8 +7,6 @@ from .settings import *  # noqa: E402,F401,F403
 
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
-GEMINI_API_KEY = ""
-GEMINI_MODEL = ""
 CALENDAR_DEMO_MODE = True
 EML_MAX_BYTES = 50_000  # small so tests can exercise "too large" cheaply
 ANNOUNCEMENT_IMAGE_MAX_BYTES = 100_000

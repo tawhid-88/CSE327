@@ -6,8 +6,8 @@ This is a **local development/testing** guide for the Academic Calendar & Email-
 
 - **A real person using a local test account:** Yes. The standalone app has a temporary `DevLogin` screen, and Django accounts can be created locally. This is not the final CampusConnect login page.
 - **Separate users and permissions:** Yes. The backend requires an authenticated user and keeps private events scoped to their owner. A second account can be used to test that another student's private events are not visible.
-- **Real announcement text or an exported `.eml` file:** Only when `GEMINI_API_KEY` and a valid `GEMINI_MODEL` are configured in `backend/.env`. The server sends the announcement content to Gemini for extraction. Use only messages you are permitted to test with; do not use private mail containing personal data for a classroom demo.
-- **Demo samples without an AI key:** Yes. With `CALENDAR_DEMO_MODE=true`, the built-in sample messages use fixed demo extractions; arbitrary real announcement text will not be reliably parsed.
+- **Announcement text, an exported `.eml` file, or an uploaded image:** Processed locally. PaddleOCR runs on the backend for images; local parsing recognizes explicit ISO/English named-month dates and times only. PaddleOCR downloads pretrained models on first image use. All extracted events need review; relative dates and ambiguous numeric dates are not inferred.
+- **Demo samples:** With `CALENDAR_DEMO_MODE=true`, built-in sample announcements use fixed demo extractions; other text is processed by the local rules.
 - **Automatic Gmail/university mailbox sync:** No. The current build imports pasted text or uploaded `.eml` files manually. The Gmail provider is a placeholder; OAuth-related pieces are not an end-to-end mailbox sync implementation.
 - **University SSO / production authentication:** No. The standalone login is for local development only. Integrate with the team's shared authentication when that task is assigned. Do not remove API authentication or create an unauthenticated bypass just to avoid the temporary screen; user identity is needed for owner-based access-control tests.
 
@@ -38,7 +38,7 @@ These credentials are only for a local demo. Never use a real university passwor
 4. Open an event marked **Needs review**, edit its date, and confirm it. Also test reject/edit controls where permitted.
 5. Sign out and sign in as `pilot_student`. The first student's private events should not be visible. Import a sample from the sample picker to test the second user's own calendar.
 6. Sign in as `demo_admin`, publish a suitable sample university-wide, and confirm the confirmed event is visible to the student account. Do not publish sensitive information.
-7. For real announcement extraction, configure a valid Gemini API key/model, restart Django, and test with an approved, non-sensitive announcement or a sanitized `.eml` export. Preview before importing.
+7. Test local extraction with an approved, non-sensitive announcement, a sanitized `.eml` export, or an announcement image. On the first image, allow PaddleOCR to download its pretrained models. Preview and verify each event against the source before importing.
 
 ## Important distinction
 

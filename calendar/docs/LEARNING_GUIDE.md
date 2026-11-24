@@ -12,9 +12,9 @@
 
 **JWT.** After login the server gives a signed token. The frontend sends it as `Authorization: Bearer …` on each request (`shared/apiClient.js`); Django verifies the signature. Standalone uses `/api/auth/token/`; the main portal's login replaces it.
 
-**Environment variables / `.env`.** Secrets (Gemini key, DB password) live in a local `.env` file that Git ignores. Code reads them with `os.environ`. `.env.example` shows names only. If a key is ever committed, treat it as leaked and replace it.
+**Environment variables / `.env`.** Secrets (DB password, OAuth client secret) live in a local `.env` file that Git ignores. Code reads them with `os.environ`. `.env.example` shows names only. If a secret is ever committed, treat it as leaked and replace it.
 
-**AI structured output** (`extraction.py`, `schemas.py`). We tell Gemini to answer in a fixed JSON shape (title, category, dates, "date ambiguous?"…) instead of free text, so code can read it reliably. Then `validation.py` re-checks everything, because AI can be wrong. The email text is wrapped in tags and labelled *untrusted* so a malicious email can't give the AI orders.
+**Local image and event extraction** (`paddle_ocr.py`, `extraction.py`, `schemas.py`). PaddleOCR converts image text to lines locally. Rule-based extraction recognizes only explicit dates/times, then `validation.py` re-checks the candidates and flags them for human review. Relative dates and ambiguous numeric dates are not guessed.
 
 **Timezones** (`services/dates.py`, `dateUtils.js`). The DB stores UTC. "Which day is this?" is always answered in Asia/Dhaka, on the server. The API sends `"2026-10-17"` strings so the browser never converts. A 00:30 Dhaka event is the previous day in UTC, which is exactly the bug the tests guard against.
 
@@ -26,6 +26,6 @@
 
 **React state.** `CalendarPage` holds `view`, `anchor` (the date shown), `category`, `selected`. When one changes, `useCalendarEvents` fetches again, so grid, filter, and data always agree. Components below only display.
 
-**Common mistakes to avoid:** committing `.env`; using `new Date("2026-10-17")` (parses as UTC → wrong day in some zones); calling Gemini from React; editing a model without `makemigrations`; returning 403 instead of 404 for other people's data.
+**Common mistakes to avoid:** committing `.env`; using `new Date("2026-10-17")` (parses as UTC → wrong day in some zones); sending announcement images to a third-party service; editing a model without `makemigrations`; returning 403 instead of 404 for other people's data.
 
 **How to test each piece:** `python -m pytest -k <word>` (e.g. `-k timezone`, `-k duplicate`), `npm test`; manual walkthrough is in README.

@@ -314,7 +314,7 @@ class SyncStatusView(APIView):
             .order_by("-created_at")[:10]
         )
         return Response({
-            "extraction_backend": extraction.extraction_backend_name(),  # "gemini" | "demo-fixtures" | "none"
+            "extraction_backend": extraction.extraction_backend_name(),
             "demo_mode": settings.CALENDAR_DEMO_MODE,
             "live_mailbox_sync": False,  # no real mailbox provider is implemented in this build
             "gmail": {"available": False, "connected": False, "detail": "Gmail sync is not implemented in this build."},

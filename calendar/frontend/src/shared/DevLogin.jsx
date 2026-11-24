@@ -2,7 +2,7 @@ import { useState } from "react";
 import "../styles/shell.css";
 import { setToken } from "./auth";
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8001").replace(/\/$/, "");
 
 /** STANDALONE-ONLY sign-in against the dev token endpoint. MERGE NOTE: delete; use the portal's login page. */
 export default function DevLogin({ onSignedIn }) {

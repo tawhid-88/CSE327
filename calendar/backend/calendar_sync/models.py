@@ -33,7 +33,7 @@ class Announcement(models.Model):
     sender_email = models.EmailField(blank=True)
     subject = models.CharField(max_length=255, blank=True)
     received_at = models.DateTimeField(null=True, blank=True)
-    # Only ever set by a trusted provider on the server, never from user input or AI output.
+    # Only ever set by a trusted provider on the server, never from user input or extracted content.
     original_link = models.URLField(max_length=500, blank=True)
     # SHA-256 of normalised text metadata/body (or image bytes). Source content is not stored.
     content_fingerprint = models.CharField(max_length=64)
@@ -79,7 +79,7 @@ class CalendarEvent(models.Model):
     all_day = models.BooleanField(default=True)
     location = models.CharField(max_length=255, blank=True)
 
-    confidence = models.FloatField(null=True, blank=True)  # 0..1 from the AI; NULL for manual events
+    confidence = models.FloatField(null=True, blank=True)  # 0..1 from the extractor; NULL for manual events
     needs_review = models.BooleanField(default=False)
     review_reasons = models.JSONField(default=list, blank=True)  # e.g. ["ambiguous_date"]
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.CONFIRMED)

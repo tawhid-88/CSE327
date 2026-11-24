@@ -3,15 +3,14 @@
 CSE327 module. Standalone build (own mini-shell + dev login) designed to be merged into the main portal.
 UI follows the approved "Calendar & Events" screen: Month/Week calendar, category colours, and a "Synced from email" panel.
 
-**Stack:** React (Vite) · Django REST Framework · MySQL (SQLite for zero-setup dev/tests) · JWT · Gemini (backend only).
+**Stack:** React (Vite) · Django REST Framework · MySQL (SQLite for zero-setup dev/tests) · JWT · PaddleOCR (local, open source).
 
 ## How it works (one paragraph)
-An announcement (pasted text or an `.eml` file) is sent to the backend. The **extraction service** asks Gemini for a strict JSON
-list of events; the **validation layer** re-checks everything (never trusts the AI), flags vague dates as *needs review*, and the
+An announcement (pasted text, an `.eml` file, or a `.png`, `.jpg`, or `.jpeg` image) is processed by the backend. PaddleOCR reads image text locally; a conservative local parser recognizes only explicit dates and times, and the **validation layer** flags every extracted event as *needs review* before the
 **importer** saves the announcement + events in one transaction, skipping duplicates. React reads events back through the API.
 
 ```
-React (CalendarPage) ──JSON/JWT──▶ Django views ──▶ importer ──▶ extraction (Gemini) ──▶ validation
+React (CalendarPage) ──JSON/JWT──▶ Django views ──▶ importer ──▶ local extraction (PaddleOCR + rules) ──▶ validation
                                         │               └──────────▶ MySQL (Announcement, CalendarEvent)
                                         └─ permissions.py (who can see/edit what)
 ```
@@ -23,13 +22,13 @@ backend/
   calendar_sync/               THE MODULE (copy this folder when merging)
     models.py  serializers.py  views.py  urls.py  permissions.py
     services/
-      extraction.py            Gemini + demo extractor (no DB, no HTTP)
-      validation.py            server-side checks of AI output
+      extraction.py            PaddleOCR + explicit-date parser + demo fixtures
+      validation.py            server-side checks of extracted event candidates
       importer.py              transaction + de-duplication
       dates.py                 timezone helpers (Asia/Dhaka)
       email_providers/         base.py (interface) · sample.py (demo) · eml.py (safe parser) · gmail.py (NOT implemented)
     management/commands/seed_calendar_demo.py
-    tests/                     99 tests
+    tests/                     focused backend test suite
 frontend/src/
   features/calendar/           THE MODULE (copy this folder when merging)
     CalendarPage.jsx  MonthGrid  WeekGrid  CalendarToolbar  CategoryLegend
@@ -41,30 +40,39 @@ docs/  API.md  LEARNING_GUIDE.md  REAL_USER_TESTING.md
 
 ## Run it locally
 
-Use Python 3.11+ and Node.js 18+. This ZIP intentionally does not include a local `.env`, SQLite database, Python virtual environment, or `node_modules`; those are created on your machine.
+The first-run script detects the repository location, creates local environments/settings, installs dependencies, initializes SQLite/demo data, and opens both servers. It requires Python 3.10–3.12 (the Python launcher is recommended) and Node.js 18 or newer. Install [Python](https://www.python.org/downloads/) and [Node.js LTS](https://nodejs.org/) first if needed. No machine-specific `.env`, Python virtual environment, or `node_modules` are included.
 
 ### Backend — Windows PowerShell
 ```powershell
-cd backend
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-Copy-Item .env.example .env
-python manage.py migrate
-python manage.py seed_calendar_demo
-python manage.py runserver
+cd path\to\campusconnect-calendar
+.\run.ps1
 ```
-If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that terminal, then activate again. Keep `backend/.env` local and never commit or share it.
+If PowerShell blocks scripts, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1`. The first run may take several minutes while Python packages are installed. PaddleOCR downloads its pretrained models when the first image is processed. Keep `backend/.env` and `frontend/.env.local` local and never commit or share them. Use `.\run.ps1 -SetupOnly` to install dependencies and prepare the database without opening the servers.
+
+To run the backend manually on Windows:
+```powershell
+cd backend
+if (-not (Test-Path ".env")) { Copy-Item ".env.example" ".env" }
+py -3.12 -m venv venv # once per computer
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py seed_calendar_demo
+python manage.py runserver 127.0.0.1:8001
+```
+In Command Prompt, activate with `venv\Scripts\activate.bat`; in PowerShell, use `.\venv\Scripts\Activate.ps1`.
 
 ### Backend — macOS / Linux
 ```bash
 cd backend
-python3 -m venv .venv && source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python3.12 -m venv venv && source venv/bin/activate
+python -m pip install -r requirements.txt
 cp .env.example .env
 python manage.py migrate
+python manage.py seed_demo
 python manage.py seed_calendar_demo
-python manage.py runserver
+python manage.py runserver 127.0.0.1:8001
 ```
 
 ### Frontend — open a second terminal
@@ -74,9 +82,17 @@ npm ci
 Copy-Item .env.example .env.local
 npm run dev
 ```
-Open the Vite URL shown in the terminal (normally `http://localhost:5173`). Keep the backend running at `http://localhost:8000`. In PowerShell, `npm.cmd` can be used in place of `npm` if execution-policy restrictions block the `npm.ps1` wrapper.
+Open the Vite URL shown in the terminal (normally `http://localhost:5173`). Keep the backend running at `http://127.0.0.1:8001`. In PowerShell, `npm.cmd` can be used in place of `npm` if execution-policy restrictions block the `npm.ps1` wrapper.
 
-The seed command creates `demo_student` and `demo_admin`, both with the local demo password `demo12345`. `DevLogin` is a **temporary standalone development login**, not the planned shared CampusConnect login. It does not authenticate university credentials and should not be used as production authentication.
+On Windows, `.\run.ps1` launches the backend and frontend in separate PowerShell windows; stop each with Ctrl+C. `seed_demo` creates `demo_student` and `demo_admin`; `seed_calendar_demo` imports the sample announcements. Both accounts use the local demo password `demo12345`. `DevLogin` is a **temporary standalone development login**, not the planned shared CampusConnect login. It does not authenticate university credentials and should not be used as production authentication.
+
+### Run entirely from VS Code on Windows
+Open the repository folder in VS Code, then use **Terminal → Run Task…**:
+1. Run **CampusConnect: Prepare** once on the PC (or again after dependencies/settings change). This installs and prepares the local app in the VS Code terminal.
+2. Run **CampusConnect: Backend**, then **CampusConnect: Frontend**. Both servers stay in dedicated VS Code terminal tabs; open `http://localhost:5173`.
+3. Stop each server with the terminal's stop button or Ctrl+C.
+
+These tasks use the same local setup as `run.ps1` but keep server windows inside VS Code.
 
 ### Tests
 ```bash
@@ -104,15 +120,12 @@ Needs MySQL ≥ 8.0.16 (check constraints). **Not run against MySQL in this buil
 2. Click a date in the month or week calendar to add a private event directly.
 3. Click **Import announcement → Load a sample email → Preview** (nothing is saved) → **Import**. Import it again: it is reported as already imported.
 4. Try the **"Resume workshop"** sample ("sometime next month"): it is saved as *Needs review* with **no date**. Open it → Edit → set a date → Confirm → it appears on the grid.
-5. Try **Upload .eml** (export any email as `.eml`). Without a Gemini key, only sample emails can be extracted (demo extractor); with a key, any text works.
+5. Try **Upload .eml** or **Upload image** with an announcement image (`.png`, `.jpg`, or `.jpeg`). PaddleOCR reads image text locally, then the parser recognizes explicit dates and times. Preview the event candidate and review it before importing; relative or incomplete dates are not inferred.
 6. **Run demo sync (simulated)** imports all built-in samples. It is labelled simulated everywhere: it never touches a real mailbox.
 7. Sign in as `demo_admin` (staff): "Publish university-wide" events are visible to every user; private ones stay private.
 
-## Configuring Gemini
-1. Create a key in Google AI Studio. Put it in `backend/.env` as `GEMINI_API_KEY` (backend only; never in React, never committed).
-2. Set `GEMINI_MODEL` to an exact model ID from https://ai.google.dev/gemini-api/docs/models that your key can use.
-   The example value in `.env.example` is only what the official docs showed when this was written; **verify it**.
-3. Restart the server. `GET /api/calendar/sync/status/` should now report `"extraction_backend": "gemini"`.
+## Local image extraction
+The backend uses [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (Apache-2.0); no Gemini key or external AI service is used. Its pretrained OCR models are downloaded when the first image is processed, so that first run needs network access. For OS-specific PaddlePaddle CPU/GPU installation steps, see the [PaddleOCR installation guide](https://www.paddleocr.ai/latest/en/version3.x/installation.html). The API status reports `"extraction_backend": "paddleocr-local"`.
 
 ## Rules of the calendar (so nothing is silently invented)
 - Dates are decided in **Asia/Dhaka**; the API sends `start_date` as `"YYYY-MM-DD"`, so the browser never converts timezones.
@@ -125,19 +138,19 @@ Needs MySQL ≥ 8.0.16 (check constraints). **Not run against MySQL in this buil
 
 ## Merging into the main project
 1. Copy `backend/calendar_sync/` → add `"calendar_sync"` to `INSTALLED_APPS` and `path("api/calendar/", include("calendar_sync.urls"))` to the root URLs.
-2. Copy the `CALENDAR MODULE` settings from `config/settings.py` (time zone, `GEMINI_*`, `EML_MAX_BYTES`, throttle rate `ai_extraction`, `CORS`).
-3. `pip install google-genai python-dotenv`, then `python manage.py migrate`. Models use `settings.AUTH_USER_MODEL`, so they follow the team's user model.
+2. Copy the `CALENDAR MODULE` settings from `config/settings.py` (time zone, `EML_MAX_BYTES`, `ANNOUNCEMENT_IMAGE_MAX_BYTES`, throttle rate `ai_extraction`, `CORS`).
+3. Install `paddleocr`, `paddlepaddle`, and `python-dotenv`, then `python manage.py migrate`. Models use `settings.AUTH_USER_MODEL`, so they follow the team's user model.
 4. Frontend: copy `src/features/calendar/` and mount `<CalendarPage />` in the shared layout. Replace `shared/apiClient.js`/`auth.js` with the team's client (keep the same `get/post/patch` shape), and map the tokens in `styles/tokens.css`.
 5. Delete the standalone-only pieces: `AppShell`, `DevLogin`, `/api/auth/token/` routes.
 6. If the main project already has an events/announcements model, review `models.py` first and reuse instead of duplicating.
 
 ## Known limitations (honest list)
 - **MySQL was not available in the build environment.** Everything was run on SQLite. Constraints were chosen to be MySQL-compatible (no partial indexes), but run `migrate` + `pytest` against MySQL before relying on it.
-- **Gemini was never called live** (no key). Extraction is verified with a fake client; the response schema converts correctly in the SDK offline. Real-model quality (e.g. "next Friday") is untested.
+- **Local parsing is intentionally conservative.** Only explicit ISO or English named-month dates are parsed; relative dates and ambiguous numeric dates are left unextracted. PaddleOCR's first image inference downloads pretrained model files. Event candidates are marked for review and should be checked against the source announcement.
 - **Gmail / university-mail fetching is NOT implemented.** The Gmail provider reports "not available"; some OAuth scaffolding exists, but it does not fetch or sync messages. Nothing reads a real mailbox automatically; import is manual or the simulated demo.
 - **Layout was not checked in a real browser** (none available). It follows the measured design tokens, and behaviour is covered by jsdom tests, but check the visuals yourself, especially on phones.
 - Rate limiting uses Django's default per-process cache; use a shared cache (e.g. Redis) in production.
-- Failed AI calls are not persisted (nothing is saved, the user retries). There is no background retry queue.
+- Failed extraction attempts are not persisted (nothing is saved, the user retries). There is no background retry queue.
 - JWT is kept in `localStorage` in the standalone dev login only; the main portal's login decides this when merged.
 - Manrope font is named in CSS but not bundled; the browser falls back to a system font unless the portal loads it.
-- The demo extractor only recognises the built-in sample emails.
+- Demo fixtures only recognize the built-in sample announcements.
