@@ -15,6 +15,7 @@ from rest_framework.views import APIView
 from .signup_session import signupClear, signupRead, signupStart
 from .forgot_session import forgotPasswordClear, forgotPasswordNeeded, forgotPasswordStart
 from .google_name import splitGoogleName
+from .wait_for_id import waitForIdNeeded
 
 User = get_user_model()
 
@@ -34,6 +35,7 @@ def userInfo(user):
         "student_id": student_id,
         "student_employee_id": student_id,
         "is_admin": user.is_staff,
+        "must_wait_for_id": waitForIdNeeded(user),
     }
 
 

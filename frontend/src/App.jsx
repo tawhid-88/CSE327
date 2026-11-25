@@ -7,6 +7,8 @@ import {
   SetNewPasswordPage,
   SignupDetailsPage,
   SignupPage,
+  WaitForIdGuard,
+  WaitForIdPage,
 } from './features/accounts';
 import { AIGuidance } from './features/ai-guidance';
 import { HomePage } from './features/home';
@@ -17,6 +19,7 @@ import { AppShell } from './features/shell';
 export default function App() {
   return (
     <ForgotPasswordGuard>
+      <WaitForIdGuard>
       <Routes>
         {/* Authentication routes */}
         <Route path="/login" element={<LoginPage />} />
@@ -24,6 +27,7 @@ export default function App() {
         <Route path="/signup/details" element={<SignupDetailsPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/set-new-password" element={<SetNewPasswordPage />} />
+        <Route path="/waiting-for-id" element={<WaitForIdPage />} />
 
         {/* CampusConnect Application routes */}
         <Route path="/" element={<HomePage />} />
@@ -34,6 +38,7 @@ export default function App() {
         {/* Catch-all redirect to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+    </WaitForIdGuard>
     </ForgotPasswordGuard>
   );
 }

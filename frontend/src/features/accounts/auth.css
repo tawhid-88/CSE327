@@ -325,3 +325,20 @@
   0%, 70% { opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* waiting-for-ID page */
+.auth-wait-info {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f1f2f8;
+  color: #1a1f3d;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.auth-wait-info div + div {
+  margin-top: 4px;
+}
+.auth-wait-info span {
+  color: #5c6384;
+}
