@@ -81,18 +81,6 @@ class MeView(APIView):
             {**userInfo(request.user), "must_set_new_password": forgotPasswordNeeded(request)}
         )
 
-    def patch(self, request):
-        user = request.user
-        if "student_id" in request.data:
-            user.student_id = str(request.data["student_id"]).strip()
-        elif "student_employee_id" in request.data:
-            user.student_id = str(request.data["student_employee_id"]).strip()
-        if "name" in request.data:
-            user.name = str(request.data["name"]).strip()
-        user.save()
-        return Response(
-            {**userInfo(user), "must_set_new_password": forgotPasswordNeeded(request)}
-        )
 
 
 class GoogleAuthView(APIView):
