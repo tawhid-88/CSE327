@@ -14,6 +14,7 @@ import { AIGuidance } from './features/ai-guidance';
 import { HomePage } from './features/home';
 import { CalendarPage } from './features/calendar';
 import { LostFoundPage } from './features/lost-found';
+import { ProfilePage } from './features/profile';
 import { AppShell } from './features/shell';
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/ai-guidance" element={<AIGuidance />} />
         <Route path="/lost-found" element={<LostFoundPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
         <Route path="/calendar" element={<AppShell><CalendarPage /></AppShell>} />
 
         {/* Catch-all redirect to Home */}
