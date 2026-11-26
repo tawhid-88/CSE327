@@ -8,3 +8,4 @@ export { default as ForgotPasswordGuard } from './components/ForgotPasswordGuard
 export { default as AdminOnly } from './components/AdminOnly'
 export { default as WaitForIdGuard } from './components/WaitForIdGuard'
 export { default as WaitForIdPage } from './pages/WaitForIdPage'
+export { default as ChangePasswordBox } from './components/ChangePasswordBox'

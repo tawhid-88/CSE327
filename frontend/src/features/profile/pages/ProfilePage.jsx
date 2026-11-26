@@ -1,4 +1,4 @@
-import { useAuth } from '../../accounts'
+import { ChangePasswordBox, useAuth } from '../../accounts'
 import { AppShell } from '../../shell'
 import '../profile.css'
 
@@ -64,6 +64,8 @@ export default function ProfilePage() {
           <LockedRow label="University email" value={user.email} hint={fromEmail} />
           {user.student_id && <LockedRow label="Student / Employee ID" value={user.student_id} hint={fromEmail} />}
           <LockedRow label="Username" value={user.username} hint="You use it to log in with your password." />
+
+          <ChangePasswordBox />
 
           <button type="button" className="profile-logout" onClick={logout}>
             Log out

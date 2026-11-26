@@ -121,6 +121,18 @@ class GoogleAuthView(APIView):
         existing = User.objects.filter(email__iexact=email).first()
         forgot = request.data.get("purpose") == "forgot"
 
+        if request.data.get("purpose") == "change_password":
+            # a logged-in student proves the Google account is their own, then sets a new password
+            if not request.user.is_authenticated or existing is None or existing.pk != request.user.pk:
+                return signupError("Please verify with your own university account.")
+            forgotPasswordStart(request)
+            return Response(
+                {
+                    "status": "must_set_new_password",
+                    "user": {**userInfo(existing), "must_set_new_password": True},
+                }
+            )
+
         if forgot and existing is None:
             return Response({"status": "no_account"})  # nothing is saved or created
 

@@ -342,3 +342,29 @@
 .auth-wait-info span {
   color: #5c6384;
 }
+
+/* change-password box on the profile page */
+.auth-changepw {
+  margin-top: 8px;
+}
+.auth-changepw-open {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #c9cde4;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1a1f3d;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-changepw-open:hover {
+  background: #f1f2f8;
+}
+
+/* Google button inside the profile card: centered (Google allows at most 400px width) */
+.auth-changepw .auth-google-box {
+  display: flex;
+  justify-content: center;
+}
