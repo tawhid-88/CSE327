@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import admin_users, views
 
 urlpatterns = [
     path("login/", views.LoginView.as_view()),
@@ -12,4 +12,6 @@ urlpatterns = [
     path("signup/username-check/", views.UsernameCheckView.as_view()),
     path("signup/complete/", views.SignupCompleteView.as_view()),
     path("set-new-password/", views.SetNewPasswordView.as_view()),
+    path("admin/users/", admin_users.AdminUserListView.as_view()),
+    path("admin/users/<int:pk>/", admin_users.AdminUserDetailView.as_view()),
 ]

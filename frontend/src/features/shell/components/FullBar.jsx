@@ -36,6 +36,15 @@ export default function FullBar() {
             <span>{app.name}</span>
           </NavLink>
         ))}
+              <AdminOnly>
+          <NavLink
+            to="/manage-users"
+            className={({ isActive }) => 'shell-nav-item' + (isActive ? ' shell-active' : '')}
+          >
+            <ShellIcon name="shield" />
+            <span>Manage users</span>
+          </NavLink>
+        </AdminOnly>
       </nav>
 
       <div className="shell-user-card">

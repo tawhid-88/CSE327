@@ -54,6 +54,11 @@ export default function UserMenu() {
           <Link to="/profile" className="shell-menu-item" onClick={() => setOpen(false)}>
             Profile
           </Link>
+          <AdminOnly>
+            <Link to="/manage-users" className="shell-menu-item" onClick={() => setOpen(false)}>
+              Manage users
+            </Link>
+          </AdminOnly>
           <button type="button" className="shell-menu-item shell-menu-danger" onClick={logout}>
             Log out
           </button>
