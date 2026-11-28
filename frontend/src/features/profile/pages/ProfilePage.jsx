@@ -1,5 +1,7 @@
 import { ChangePasswordBox, useAuth } from '../../accounts'
 import { AppShell } from '../../shell'
+import ProfilePictureBox from '../components/ProfilePictureBox'
+import UsernameRequestBox from '../components/UsernameRequestBox'
 import '../profile.css'
 
 function LockIcon() {
@@ -60,10 +62,14 @@ export default function ProfilePage() {
             </div>
           </div>
 
+          <ProfilePictureBox />
+
           <LockedRow label="Name" value={shownName} hint={fromEmail} />
           <LockedRow label="University email" value={user.email} hint={fromEmail} />
           {user.student_id && <LockedRow label="Student / Employee ID" value={user.student_id} hint={fromEmail} />}
           <LockedRow label="Username" value={user.username} hint="You use it to log in with your password." />
+
+          <UsernameRequestBox />
 
           <ChangePasswordBox />
 

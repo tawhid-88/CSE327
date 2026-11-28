@@ -12,6 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .permissions import IsAdminRole
+from .profile_picture import profilePictureAddress
 from .views import USERNAME_PATTERN
 from .wait_for_id import waitForIdNeeded
 
@@ -33,9 +34,10 @@ def adminUserRow(user):
         "username": user.username,
         "email": user.email or "",
         "student_id": user.student_id or "",
-        "picture": user.picture,
+        "picture": profilePictureAddress(user),
         "is_admin": user.is_staff,
         "waiting_for_id": waitForIdNeeded(user),
+        "pending_username": user.pending_username,
     }
 
 
@@ -60,6 +62,8 @@ class AdminUserListView(APIView):
             )
         if request.query_params.get("no_id") == "1":
             users = users.filter(is_staff=False, student_id="")  # students waiting for an ID
+        if request.query_params.get("has_request") == "1":
+            users = users.exclude(pending_username="")  # users who asked for a new username
 
         paginator = AdminUserPagination()
         page = paginator.paginate_queryset(users, request)

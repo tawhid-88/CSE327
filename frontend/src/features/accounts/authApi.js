@@ -81,3 +81,33 @@ export async function checkUsername(username, signal) {
     return null
   }
 }
+
+export async function checkUsernameRequest(username, signal) {
+  try {
+    const res = await fetch(`${ACCOUNTS}/username-request/?username=${encodeURIComponent(username)}`, { signal })
+    if (!res.ok) return null
+    return await res.json()
+  } catch {
+    return null
+  }
+}
+
+export function sendUsernameRequest(username) {
+  return accountsPost('username-request/', { username })
+}
+
+export async function uploadProfilePicture(blob) {
+  const form = new FormData()
+  form.append('picture', blob, 'picture.jpg')
+  const res = await fetch(`${ACCOUNTS}/picture/`, { method: 'POST', body: form })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
+  return data
+}
+
+export async function removeProfilePicture() {
+  const res = await fetch(`${ACCOUNTS}/picture/`, { method: 'DELETE' })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
+  return data
+}

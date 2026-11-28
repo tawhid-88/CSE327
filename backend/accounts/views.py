@@ -19,6 +19,8 @@ from .wait_for_id import waitForIdNeeded
 
 User = get_user_model()
 
+from .profile_picture import profilePictureAddress
+
 LOGIN_ERROR = "Wrong username/email or password."
 USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9_.]{3,30}$")
 
@@ -31,11 +33,12 @@ def userInfo(user):
         "username": user.username,
         "email": user.email,
         "name": user.name or user.username,
-        "picture": user.picture,
+        "picture": profilePictureAddress(user),
         "student_id": student_id,
         "student_employee_id": student_id,
         "is_admin": user.is_staff,
         "must_wait_for_id": waitForIdNeeded(user),
+        "pending_username": user.pending_username,
     }
 
 

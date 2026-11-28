@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { useAuth } from '../../accounts'
 import { AppShell } from '../../shell'
 import EditUserDialog from '../components/EditUserDialog'
-import { listUsers } from '../userAdminApi'
+import { answerUsernameRequest, listUsers } from '../userAdminApi'
 import '../useradmin.css'
 
 const PAGE_SIZE = 15
@@ -13,6 +13,7 @@ export default function UserAdminPage() {
   const [searchText, setSearchText] = useState('')
   const [search, setSearch] = useState('')
   const [noId, setNoId] = useState(false)
+  const [hasRequest, setHasRequest] = useState(false)
   const [page, setPage] = useState(1)
   const [state, setState] = useState({ status: 'loading', users: [], count: 0, error: '' })
   const [editing, setEditing] = useState(null)
@@ -32,7 +33,7 @@ export default function UserAdminPage() {
     if (!isAdmin) return
     const controller = new AbortController()
     setState((s) => ({ ...s, status: 'loading', error: '' }))
-    listUsers({ search, noId, page }, controller.signal)
+    listUsers({ search, noId, hasRequest, page }, controller.signal)
       .then((data) => setState({ status: 'ready', users: data.results, count: data.count, error: '' }))
       .catch((err) => {
         if (err?.name === 'AbortError') return
@@ -43,7 +44,7 @@ export default function UserAdminPage() {
         setState({ status: 'error', users: [], count: 0, error: err.message })
       })
     return () => controller.abort()
-  }, [isAdmin, search, noId, page, reloadKey])
+  }, [isAdmin, search, noId, hasRequest, page, reloadKey])
 
   if (checking) return null
   if (!user) return <Navigate to="/login" replace />
@@ -54,6 +55,26 @@ export default function UserAdminPage() {
   function handleUserAdminFilter(e) {
     setNoId(e.target.checked)
     setPage(1)
+  }
+
+  function handleUserAdminRequestFilter(e) {
+    setHasRequest(e.target.checked)
+    setPage(1)
+  }
+
+  async function handleUserAdminRequestAnswer(person, action) {
+    try {
+      await answerUsernameRequest(person.id, action)
+      const who = person.name || person.username
+      setBanner(
+        action === 'approve'
+          ? `${who} now uses the username ${person.pending_username}.`
+          : `Username request from ${who} was rejected.`,
+      )
+      setReloadKey((k) => k + 1)
+    } catch (err) {
+      setBanner(err.message)
+    }
   }
 
   function handleUserAdminSaved(saved) {
@@ -84,6 +105,10 @@ export default function UserAdminPage() {
             <input type="checkbox" checked={noId} onChange={handleUserAdminFilter} />
             Only users waiting for an ID
           </label>
+          <label className="useradmin-check">
+            <input type="checkbox" checked={hasRequest} onChange={handleUserAdminRequestFilter} />
+            Only users with a username request
+          </label>
         </div>
 
         {state.status === 'error' && <p className="useradmin-error" role="alert">{state.error}</p>}
@@ -113,11 +138,32 @@ export default function UserAdminPage() {
                     <td>
                       {u.is_admin && <span className="useradmin-tag useradmin-tag-admin">Admin</span>}
                       {u.waiting_for_id && <span className="useradmin-tag useradmin-tag-wait">Waiting for ID</span>}
+                      {u.pending_username && (
+                        <span className="useradmin-tag useradmin-tag-wait">Wants: {u.pending_username}</span>
+                      )}
                     </td>
                     <td>
                       <button type="button" className="useradmin-btn useradmin-btn-small" onClick={() => setEditing(u)}>
                         Edit
                       </button>
+                      {u.pending_username && (
+                        <>
+                          <button
+                            type="button"
+                            className="useradmin-btn useradmin-btn-small"
+                            onClick={() => handleUserAdminRequestAnswer(u, 'approve')}
+                          >
+                            Approve
+                          </button>
+                          <button
+                            type="button"
+                            className="useradmin-btn useradmin-btn-small"
+                            onClick={() => handleUserAdminRequestAnswer(u, 'reject')}
+                          >
+                            Reject
+                          </button>
+                        </>
+                      )}
                     </td>
                   </tr>
                 ))}
