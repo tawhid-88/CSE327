@@ -51,9 +51,14 @@ export default function UserMenu() {
               <span className="shell-admin-badge shell-admin-badge-inline"><ShellIcon name="shield" size={12} />Admin</span>
             </AdminOnly>
           </div>
-          <Link to="/settings" className="shell-menu-item" onClick={() => setOpen(false)}>
-            Account settings
+          <Link to="/profile" className="shell-menu-item" onClick={() => setOpen(false)}>
+            Profile
           </Link>
+          <AdminOnly>
+            <Link to="/manage-users" className="shell-menu-item" onClick={() => setOpen(false)}>
+              Manage users
+            </Link>
+          </AdminOnly>
           <button type="button" className="shell-menu-item shell-menu-danger" onClick={logout}>
             Log out
           </button>

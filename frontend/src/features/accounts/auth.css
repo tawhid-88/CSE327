@@ -118,6 +118,7 @@
   outline: none;
 }
 .auth-input:focus {
+  outline: none;
   border-color: #3f45c9;
   box-shadow: 0 0 0 3px rgba(63, 69, 201, 0.15);
 }
@@ -261,4 +262,109 @@
 }
 .auth-forgot:hover {
   background: #e4e6f2;
+}
+/* locked boxes: the value comes from the university email */
+.auth-locked-wrap {
+  position: relative;
+}
+.auth-locked-wrap .auth-input {
+  padding-right: 46px;
+}
+.auth-input-locked {
+  background: #f1f2f8;
+  border-color: #dfe2f0;
+  color: #6b7290;
+  cursor: not-allowed;
+  caret-color: transparent;
+}
+.auth-input-locked:focus {
+  outline: none;
+  border-color: #dfe2f0;
+  box-shadow: none;
+}
+.auth-lock {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9aa0bd;
+  pointer-events: none;
+}
+.auth-hint {
+  margin: -10px 0 18px;
+  color: #5c6384;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* live username check message */
+.auth-live {
+  margin: -10px 0 18px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.auth-live-ok {
+  color: #05603a;
+}
+.auth-live-bad {
+  color: #b3261e;
+}
+.auth-live-wait {
+  color: #5c6384;
+}
+/* hint when a capital letter is typed in the username box */
+.auth-live-hint {
+  color: #93370d;
+  animation: auth-hint-fade 3s ease forwards;
+}
+@keyframes auth-hint-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* waiting-for-ID page */
+.auth-wait-info {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f1f2f8;
+  color: #1a1f3d;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.auth-wait-info div + div {
+  margin-top: 4px;
+}
+.auth-wait-info span {
+  color: #5c6384;
+}
+
+/* change-password box on the profile page */
+.auth-changepw {
+  margin-top: 8px;
+}
+.auth-changepw-open {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #c9cde4;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1a1f3d;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.auth-changepw-open:hover {
+  background: #f1f2f8;
+}
+
+/* Google button inside the profile card: centered (Google allows at most 400px width) */
+.auth-changepw .auth-google-box {
+  display: flex;
+  justify-content: center;
 }

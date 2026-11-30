@@ -14,8 +14,12 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from .signup_session import signupClear, signupRead, signupStart
 from .forgot_session import forgotPasswordClear, forgotPasswordNeeded, forgotPasswordStart
+from .google_name import splitGoogleName
+from .wait_for_id import waitForIdNeeded
 
 User = get_user_model()
+
+from .profile_picture import profilePictureAddress
 
 LOGIN_ERROR = "Wrong username/email or password."
 USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9_.]{3,30}$")
@@ -29,10 +33,12 @@ def userInfo(user):
         "username": user.username,
         "email": user.email,
         "name": user.name or user.username,
-        "picture": user.picture,
+        "picture": profilePictureAddress(user),
         "student_id": student_id,
         "student_employee_id": student_id,
         "is_admin": user.is_staff,
+        "must_wait_for_id": waitForIdNeeded(user),
+        "pending_username": user.pending_username,
     }
 
 
@@ -50,9 +56,9 @@ class LoginView(APIView):
         # a value with "@" is an email (ignore upper/lower case), otherwise a username
         if "@" in identifier:
             found = User.objects.filter(email__iexact=identifier).first()
-            username = found.username if found else None
         else:
-            username = identifier
+            found = User.objects.filter(username__iexact=identifier).first()
+        username = found.username if found else None
 
         user = authenticate(request, username=username, password=password) if username else None
         if user is None:
@@ -78,18 +84,6 @@ class MeView(APIView):
             {**userInfo(request.user), "must_set_new_password": forgotPasswordNeeded(request)}
         )
 
-    def patch(self, request):
-        user = request.user
-        if "student_id" in request.data:
-            user.student_id = str(request.data["student_id"]).strip()
-        elif "student_employee_id" in request.data:
-            user.student_id = str(request.data["student_employee_id"]).strip()
-        if "name" in request.data:
-            user.name = str(request.data["name"]).strip()
-        user.save()
-        return Response(
-            {**userInfo(user), "must_set_new_password": forgotPasswordNeeded(request)}
-        )
 
 
 class GoogleAuthView(APIView):
@@ -130,6 +124,18 @@ class GoogleAuthView(APIView):
         existing = User.objects.filter(email__iexact=email).first()
         forgot = request.data.get("purpose") == "forgot"
 
+        if request.data.get("purpose") == "change_password":
+            # a logged-in student proves the Google account is their own, then sets a new password
+            if not request.user.is_authenticated or existing is None or existing.pk != request.user.pk:
+                return signupError("Please verify with your own university account.")
+            forgotPasswordStart(request)
+            return Response(
+                {
+                    "status": "must_set_new_password",
+                    "user": {**userInfo(existing), "must_set_new_password": True},
+                }
+            )
+
         if forgot and existing is None:
             return Response({"status": "no_account"})  # nothing is saved or created
 
@@ -149,11 +155,18 @@ class GoogleAuthView(APIView):
                 )
             return Response({"status": "logged_in", "user": userInfo(existing)})
 
-        name = info.get("name") or ""
+        # Google gives "Name 2412236642": split it into the real name and the ID
+        name, student_id = splitGoogleName(info.get("name") or "")
         picture = info.get("picture") or ""
-        signupStart(request, email=email, name=name, picture=picture)
+        signupStart(request, email=email, name=name, student_id=student_id, picture=picture)
         return Response(
-            {"status": "setup_needed", "email": email, "name": name, "picture": picture}
+            {
+                "status": "setup_needed",
+                "email": email,
+                "name": name,
+                "student_id": student_id,
+                "picture": picture,
+            }
         )
 
 
@@ -182,10 +195,25 @@ class SignupStateView(APIView):
             {
                 "email": data["email"],
                 "name": data.get("name", ""),
+                "student_id": data.get("student_id", ""),
                 "picture": data.get("picture", ""),
             }
         )
 
+class UsernameCheckView(APIView):
+    """Live check while the student types a username. Works only while a Google signup is in progress."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        if signupRead(request) is None:
+            return Response({"error": "No signup in progress."}, status=status.HTTP_404_NOT_FOUND)
+        username = (request.query_params.get("username") or "").strip()
+        if not USERNAME_PATTERN.match(username):
+            return Response({"available": False, "reason": "format"})
+        if User.objects.filter(username__iexact=username).exists():
+            return Response({"available": False, "reason": "taken"})
+        return Response({"available": True})
 
 class SignupCompleteView(APIView):
     permission_classes = [AllowAny]
@@ -195,8 +223,11 @@ class SignupCompleteView(APIView):
         if data is None:
             return signupError("Your signup time ran out. Please start again.")
 
-        name = (request.data.get("name") or "").strip()
-        username = (request.data.get("username") or "").strip()
+        # name and ID come ONLY from Google (saved in the session), never from the browser.
+        # Only if Google gave no name at all may the student type it.
+        name = data.get("name") or (request.data.get("name") or "").strip()
+        student_id = data.get("student_id", "")
+        username = (request.data.get("username") or "").strip().lower()
         password = request.data.get("password") or ""
         confirm = request.data.get("confirm_password") or ""
 
@@ -221,7 +252,9 @@ class SignupCompleteView(APIView):
             signupClear(request)
             return signupError("You already have an account. Please log in.")
 
-        student_id = (request.data.get("student_id") or request.data.get("student_employee_id") or "").strip()
+        if student_id and User.objects.filter(student_id=student_id).exists():
+            return signupError("This ID is already linked to another account. Please contact an admin.")
+
         try:
             # create_user hashes the password for us (this is the only place it is hashed)
             user = User.objects.create_user(

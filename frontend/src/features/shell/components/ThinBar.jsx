@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { AdminOnly } from '../../accounts'
 import { SHELL_APPS } from '../apps'
 import ShellIcon from './ShellIcon'
 import UserMenu from './UserMenu'
@@ -27,6 +28,16 @@ export default function ThinBar() {
             <ShellIcon name={app.icon} />
           </NavLink>
         ))}
+              <AdminOnly>
+          <NavLink
+            to="/manage-users"
+            title="Manage users"
+            aria-label="Manage users"
+            className={({ isActive }) => 'shell-thin-item' + (isActive ? ' shell-active' : '')}
+          >
+            <ShellIcon name="shield" />
+          </NavLink>
+        </AdminOnly>
       </nav>
 
       <UserMenu />
