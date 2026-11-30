@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CampusConnect - Item Details & AI Verification Module Styling
+   CampusConnect - Item Details & Ownership Verification Module Styling
    Author: Item Details Submodule
    ========================================================================== */
 
@@ -189,15 +189,7 @@
   border-bottom-color: #38bdf8;
 }
 
-.tab-ai-pill {
-  font-size: 0.65rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, #6366f1, #a855f7);
-  color: #ffffff;
-  padding: 0.15rem 0.45rem;
-  border-radius: 9999px;
-  letter-spacing: 0.03em;
-}
+
 
 /* Modal Content Scrollable Area */
 .details-content-scroll {
@@ -607,79 +599,66 @@
   background: rgba(15, 23, 42, 0.95);
 }
 
-/* AI Questions List */
-/* AI Questions List — Clean, Minimal, Uncluttered */
+/* Secret Verification Question Box */
+.claim-question-block,
 .ai-questions-block {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-}
-
-.ai-question-card {
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  padding: 1rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  transition: all 0.2s ease;
-}
-
-.ai-question-card:focus-within {
-  border-color: rgba(99, 102, 241, 0.4);
-}
-
-.ai-question-card.card-mandatory {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.06) 0%, rgba(15, 23, 42, 0.8) 100%);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.04);
-}
-
-.ai-question-card.card-mandatory:focus-within {
-  border-color: #fbbf24;
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
-}
-
-.clean-question-header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
   width: 100%;
 }
 
-.mandatory-symbol {
-  color: #f87171;
-  font-weight: 700;
-  font-size: 0.88rem;
-  margin-left: 0.4rem;
-  display: inline-block;
+.founder-question-card,
+.ai-question-card {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.founder-question-card:focus-within,
+.ai-question-card:focus-within {
+  border-color: rgba(56, 189, 248, 0.4);
 }
 
 .clean-question-text {
   margin: 0;
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: #f8fafc;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
   line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
+.claim-answer-textarea,
 .ai-answer-textarea {
   width: 100%;
   box-sizing: border-box;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 15, 29, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
-  padding: 0.65rem 0.85rem;
+  padding: 0.85rem 1rem;
   color: #f8fafc;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   font-family: inherit;
   resize: vertical;
-  min-height: 56px;
+  min-height: 64px;
   outline: none;
   transition: all 0.18s ease;
 }
 
+.claim-answer-textarea::placeholder,
+.ai-answer-textarea::placeholder {
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.claim-answer-textarea:focus,
 .ai-answer-textarea:focus {
   border-color: #38bdf8;
   box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
@@ -869,7 +848,7 @@
   color: #fb7185;
 }
 
-/* AI Message Body */
+/* Message Body */
 .verdict-message-box {
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
