@@ -14,7 +14,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { API_HOST } from '../services/api';
-import { fetchItemDetailsFromDb, generateAIQuestions, verifyOwnershipClaim } from './detailsApi';
+import { fetchItemDetailsFromDb, fetchVerificationQuestions, verifyOwnershipClaim } from './detailsApi';
 import { useAuth } from '../features/accounts';
 import './ItemDetails.css';
 
@@ -47,6 +47,8 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
 
   // Evaluation & Verdict State
   const [isEvaluating, setIsEvaluating] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [submittedAnswer, setSubmittedAnswer] = useState('');
   const [verdict, setVerdict] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
 
