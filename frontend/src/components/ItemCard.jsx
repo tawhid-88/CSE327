@@ -2,10 +2,10 @@ import React from 'react';
 import { ExternalLink, CheckCircle } from 'lucide-react';
 import { API_HOST } from '../services/api';
 
-export default function ItemCard({ 
-  item, 
-  isSelected = false, 
-  onSelect, 
+export default function ItemCard({
+  item,
+  isSelected = false,
+  onSelect,
   onOpenDetails,
   onCheckMatches
 }) {
@@ -33,7 +33,7 @@ export default function ItemCard({
   };
 
   return (
-    <div 
+    <div
       className={`listing-card ${isSelected ? 'selected' : ''}`}
       onClick={handleCardClick}
       title="Click to select & check AI matches"
@@ -52,8 +52,8 @@ export default function ItemCard({
           )}
         </div>
 
-        <button 
-          className="details-link-btn" 
+        <button
+          className="details-link-btn"
           onClick={handleDetailsClick}
           title="View full item details & verify with AI"
         >
@@ -65,10 +65,10 @@ export default function ItemCard({
       {/* Photo Preview Container */}
       <div className="card-photo-box">
         {item.photo ? (
-          <img 
-            src={typeof item.photo === 'string' && item.photo.startsWith('http') ? item.photo : `${API_HOST}${item.photo}`} 
-            alt={item.title} 
-            className="card-img" 
+          <img
+            src={typeof item.photo === 'string' && item.photo.startsWith('http') ? item.photo : `${API_HOST}${item.photo}`}
+            alt={item.title}
+            className="card-img"
           />
         ) : (
           <div className="photo-placeholder-text">PHOTO</div>
@@ -83,22 +83,6 @@ export default function ItemCard({
         </p>
       </div>
 
-      {/* Direct Action Button */}
-      <div className="card-footer-action">
-        <button 
-          className={`card-cta-btn ${isLost ? 'cta-lost' : 'cta-found'}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            if (isLost) {
-              if (onOpenDetails) onOpenDetails(item);
-            } else {
-              handleCardClick(e);
-            }
-          }}
-        >
-          {isLost ? 'View Details' : 'Claim This Item'}
-        </button>
-      </div>
 
       {isSelected && (
         <div className="selected-indicator">

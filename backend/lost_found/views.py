@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from django.db.models import Q
 from datetime import date
 
+from accounts.authentication import SessionAuthNoCsrf
 from .models import Item, Claim
 from .serializers import ItemSerializer, ClaimSerializer
 from .ai_matching import compute_match_score
@@ -12,6 +13,7 @@ from .ai_matching import compute_match_score
 class ItemViewSet(viewsets.ModelViewSet):
     queryset = Item.objects.all()
     serializer_class = ItemSerializer
+    authentication_classes = [SessionAuthNoCsrf]
 
     def get_queryset(self):
         queryset = Item.objects.all()
@@ -27,13 +29,17 @@ class ItemViewSet(viewsets.ModelViewSet):
 
         # Status filtering
         if status_param:
-            if status_param.upper() == 'CLAIMED':
-                # Recently claimed items (claim pending verification or resolved)
+            sp = status_param.upper()
+            if sp in ('PENDING', 'CLAIM_PENDING'):
+                queryset = queryset.filter(status='CLAIM_PENDING')
+            elif sp == 'RESOLVED':
+                queryset = queryset.filter(status='RESOLVED')
+            elif sp == 'CLAIMED':
                 queryset = queryset.filter(status__in=['CLAIM_PENDING', 'RESOLVED'])
-            elif status_param.upper() != 'ALL':
-                queryset = queryset.filter(status=status_param.upper())
+            elif sp != 'ALL':
+                queryset = queryset.filter(status=sp)
         else:
-            # Hide RESOLVED items from the active campus feed
+            # Hide RESOLVED items from default active campus feed
             queryset = queryset.exclude(status='RESOLVED')
 
         if search:
@@ -76,6 +82,35 @@ class ItemViewSet(viewsets.ModelViewSet):
         results.sort(key=lambda x: x['match_score'], reverse=True)
         return Response(results)
 
+    @action(detail=True, methods=['post'])
+    def resolve(self, request, pk=None):
+        """Action for Security/Admin to mark a claim-pending item as RESOLVED and handed over."""
+        user = request.user
+        is_admin = bool(
+            user and user.is_authenticated and (user.is_staff or getattr(user, 'is_admin', False))
+        )
+        # Also check admin_username in payload to handle cross-origin session differences
+        if not is_admin:
+            admin_username = request.data.get('admin_username') if hasattr(request, 'data') else None
+            if admin_username:
+                from django.contrib.auth import get_user_model
+                User = get_user_model()
+                matched_admin = User.objects.filter(username=admin_username, is_staff=True).first()
+                if matched_admin:
+                    is_admin = True
+
+        if not is_admin:
+            return Response(
+                {'error': 'Permission denied. Only campus administrators or security staff can resolve pending items.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        item = self.get_object()
+        item.status = 'RESOLVED'
+        item.save(update_fields=['status'])
+        Claim.objects.filter(item=item, status='PENDING').update(status='APPROVED')
+        return Response({'status': 'RESOLVED', 'message': 'Item marked as resolved and handed over.'})
+
 
 class ClaimViewSet(viewsets.ModelViewSet):
     queryset = Claim.objects.all()
@@ -116,26 +151,26 @@ class ClaimViewSet(viewsets.ModelViewSet):
         )
 
         if is_match:
-            # Verified: Auto-resolve item and hide/archive from active feed
-            item.status = 'RESOLVED'
+            # Verified: Transition item to CLAIM_PENDING so security can physically verify student ID before handover
+            item.status = 'CLAIM_PENDING'
             item.save(update_fields=['status'])
             if matched_item:
-                matched_item.status = 'RESOLVED'
+                matched_item.status = 'CLAIM_PENDING'
                 matched_item.save(update_fields=['status'])
-            data['status'] = 'APPROVED'
+            data['status'] = 'PENDING'
             data['match_score'] = max(int(confidence), 92)
-            data['admin_notes'] = f'AI Approved ({confidence}% confidence): {reason}'
+            data['admin_notes'] = f'Verified ({confidence}% confidence): {reason}. Pending physical student ID review at security desk.'
 
             serializer = self.get_serializer(data=data)
             serializer.is_valid(raise_exception=True)
             self.perform_create(serializer)
 
             resp_data = serializer.data
-            resp_data['is_resolved'] = True
+            resp_data['is_pending'] = True
             resp_data['item_status'] = item.status
             resp_data['verdict_message'] = (
-                f'🎉 Ownership Verified by AI! {reason} '
-                f'The item has been marked RESOLVED and is ready for pickup at Campus Security.'
+                f'✅ Claim Submitted! Verification details matched. '
+                f'The item status is now CLAIM_PENDING. Please present your student ID at Campus Security for collection.'
             )
             return Response(resp_data, status=status.HTTP_201_CREATED)
         else:

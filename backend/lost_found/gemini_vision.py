@@ -14,8 +14,8 @@ except Exception:
     SSL_CONTEXT = ssl._create_unverified_context()
 
 GEMINI_MODELS = [
-    'models/gemini-2.5-flash',
     'models/gemini-2.5-flash-lite',
+    'models/gemini-1.5-flash',
     'models/gemini-flash-latest',
 ]
 
