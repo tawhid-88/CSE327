@@ -2,11 +2,12 @@ import React from 'react';
 import { ExternalLink, CheckCircle } from 'lucide-react';
 import { API_HOST } from '../services/api';
 
-export default function ItemCard({ 
-  item, 
-  isSelected = false, 
-  onSelect, 
-  onOpenDetails 
+export default function ItemCard({
+  item,
+  isSelected = false,
+  onSelect,
+  onOpenDetails,
+  onCheckMatches
 }) {
   const isLost = item.item_type === 'LOST';
 
@@ -32,21 +33,29 @@ export default function ItemCard({
   };
 
   return (
-    <div 
+    <div
       className={`listing-card ${isSelected ? 'selected' : ''}`}
       onClick={handleCardClick}
       title="Click to select & check AI matches"
     >
       {/* Top Badge & Teammate Details Hook */}
       <div className="card-top-bar">
-        <span className={`status-badge ${isLost ? 'badge-lost' : 'badge-found'}`}>
-          {isLost ? 'Lost' : 'Found'}
-        </span>
+        <div className="badge-group">
+          <span className={`status-badge ${isLost ? 'badge-lost' : 'badge-found'}`}>
+            {isLost ? 'Lost' : 'Found'}
+          </span>
+          {item.status === 'CLAIM_PENDING' && (
+            <span className="status-badge badge-pending">Claim Pending</span>
+          )}
+          {item.status === 'RESOLVED' && (
+            <span className="status-badge badge-resolved">Resolved</span>
+          )}
+        </div>
 
-        <button 
-          className="details-link-btn" 
+        <button
+          className="details-link-btn"
           onClick={handleDetailsClick}
-          title="View full item details (Teammate's Module)"
+          title="View full item details & verify with AI"
         >
           <span>Details</span>
           <ExternalLink size={13} />
@@ -56,10 +65,10 @@ export default function ItemCard({
       {/* Photo Preview Container */}
       <div className="card-photo-box">
         {item.photo ? (
-          <img 
-            src={typeof item.photo === 'string' && item.photo.startsWith('http') ? item.photo : `${API_HOST}${item.photo}`} 
-            alt={item.title} 
-            className="card-img" 
+          <img
+            src={typeof item.photo === 'string' && item.photo.startsWith('http') ? item.photo : `${API_HOST}${item.photo}`}
+            alt={item.title}
+            className="card-img"
           />
         ) : (
           <div className="photo-placeholder-text">PHOTO</div>
@@ -70,13 +79,14 @@ export default function ItemCard({
       <div className="card-info">
         <h3 className="card-title">{item.title}</h3>
         <p className="card-meta">
-          {item.location} · {formatDate(item.date_lost_or_found)}
+          📍 {item.location} · 📅 {formatDate(item.date_lost_or_found)}
         </p>
       </div>
 
+
       {isSelected && (
         <div className="selected-indicator">
-          <CheckCircle size={14} /> Active for AI Matching
+          <CheckCircle size={14} /> Active Selection
         </div>
       )}
     </div>

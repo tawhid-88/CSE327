@@ -1,31 +1,28 @@
-# Dependencies
-node_modules/
-backend/venv/
-*/venv/
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
 .venv/
-
-# Build artifacts
-dist/
-build/
-*.egg-info/
-
-# Python & Django
+venv/
+**/.venv/
+**/venv/
 __pycache__/
 *.py[cod]
-*$py.class
-backend/db.sqlite3
-backend/media/lost_found_photos/*
-!backend/media/lost_found_photos/.gitkeep
+.pytest_cache/
+*.sqlite3
 
-# Environment variables & secrets
-.env
-.env.local
-*.env
+# Frontend dependencies/build output
+node_modules/
+dist/
 
-# IDE & OS
+# Local test/log output
+backend/pytest-results.txt
+backend/pytest-short.txt
+backend/import-errors.txt
+backend/legacy-test-one.txt
+
+# OS / editor noise
 .DS_Store
 Thumbs.db
-~$*
-.vscode/
-.idea/
-*.swp

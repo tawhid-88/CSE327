@@ -1,197 +1,167 @@
-# CampusConnect AI Portal — AI-Based Lost & Found Module
+# CampusConnect AI Portal — Unified Team Project
 
-**Course:** CSE327 – Software Engineering (Sec 02)  
-**Instructor:** Dr. Md Adnan Arefeen  
-**Module Assignee:** Tawhid Hasan (ID: 2413054042)  
-**Assigned Feature:** Feature 2 — *AI-Based Lost & Found System* (Frontend & Backend)
+**Course:** CSE327 – Software Engineering
+**Architecture:** Unified Fullstack Monorepo (`frontend/` + `backend/`)
+
+**Local runtimes:** Python 3.12 and Node.js 20.19+ (or 22.12+).
 
 ---
 
-## 📖 1. Overview & Architecture
+## 🏛️ 1. Project Structure
 
-CampusConnect AI brings smart campus services into a unified portal. This module implements the complete full-stack **AI-Based Lost & Found System** with multimodal matching, ownership challenge verification, and a pluggable integration hook for your teammate's **Item Details** view.
+The project has been standardized into two clean roots — **`frontend`** and **`backend`**:
 
 ```
 CSE327/
-├── .gitignore                      # Configured to ignore node_modules, venv, and cache
-├── README.md                       # Complete documentation & GitHub merging guide
-├── CampusConnect_AI_...docx        # Original course proposal specification
-├── frontend/                       # React (Vite) Application
+├── backend/                        # Django REST Framework Application (port 8001)
+│   ├── accounts/                   # Auth & User management (Google OAuth + Session auth)
+│   ├── ai_guidance/                # Gemini-powered advising chat, memory & folders
+│   ├── calendar_sync/              # Academic calendar, notice extraction & Gmail sync
+│   ├── lost_found/                 # Lost & Found listings with perceptual image hashing
+│   ├── item_details/               # Item details & ownership verification hook
+│   ├── campusconnect_backend/      # Unified Django settings, CORS, and URL routing
+│   ├── requirements.txt            # Unified Python dependencies
+│   └── manage.py
+│
+├── frontend/                       # React (Vite) Application (port 5174)
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── Sidebar.jsx         # Dark navy sidebar navigation matching proposal
-│   │   │   ├── ItemCard.jsx        # Listing card with status badge & details hook
-│   │   │   ├── AIMatchPanel.jsx    # Side-by-side comparison, match score & claim form
-│   │   │   ├── ReportModal.jsx     # Dialog to report Lost or Found items with photo
-│   │   │   └── TeammateDetailsModal.jsx # Designated hook for teammate's details page
-│   │   ├── services/
-│   │   │   └── api.js              # REST client with offline fallback support
-│   │   ├── App.jsx                 # Main stateful dashboard
-│   │   ├── App.css                 # Pixel-perfect responsive styling
-│   │   └── index.css               # Global typography & design tokens
-│   ├── package.json
-│   └── vite.config.js
-└── backend/                        # Django REST Framework Application
-    ├── campusconnect_backend/      # Core settings, CORS, and URL routing
-    ├── lost_found/                 # Lost & Found Django App
-    │   ├── models.py               # Item and Claim models with image hashing
-    │   ├── views.py                # REST ViewSets & featured match endpoint
-    │   ├── serializers.py          # Data serialization & secure answer masking
-    │   ├── ai_matching.py          # ImageHash + textual similarity scoring
-    │   └── urls.py                 # Endpoint routing
-    ├── requirements.txt            # Python dependencies
-    └── manage.py
+│   │   ├── features/
+│   │   │   ├── accounts/           # Login, Signup, AuthContext, Password resets
+│   │   │   ├── ai-guidance/        # Interactive AI chat interface & memory settings
+│   │   │   ├── calendar/           # Month/Week view, event create & announcement import
+│   │   │   ├── home/               # Portal dashboard & quick launch cards
+│   │   │   ├── lost-found/         # Item feed, report modals, similarity match desk
+│   │   │   └── shell/              # Global AppShell navbar & user profile card
+│   │   ├── components/             # Reusable UI components (modals, cards)
+│   │   ├── shared/                 # API client & auth utilities
+│   │   ├── App.jsx                 # Master React Router connecting all features
+│   │   └── vite.config.js          # Dev proxy (routes /api to 127.0.0.1:8001)
+│   └── package.json
+│
+├── docs/                           # Project guides & feature documentation
+│   └── calendar/                   # Torik's calendar API & testing documentation
+│
+└── README.md
 ```
 
 ---
 
-## 🤝 2. Teammate Integration: Item Details View
+## 🚀 2. How to Run Locally
 
-In accordance with course division:
-> **"Items will be clickable and the details showing option is for another person to build."**
+### Windows PowerShell
 
-This module has been prepared so your teammate can integrate their work without merge conflicts:
+Open two PowerShell terminals from the repository root.
 
-### How it works:
-1. **Frontend Click Hook:**  
-   In [`frontend/src/components/ItemCard.jsx`](file:///Users/tawhid/Desktop/CSE327/frontend/src/components/ItemCard.jsx), clicking the card or the **"Details"** button calls `onOpenDetails(item)`.
-2. **Drop-in Modal / Route:**  
-   [`frontend/src/components/TeammateDetailsModal.jsx`](file:///Users/tawhid/Desktop/CSE327/frontend/src/components/TeammateDetailsModal.jsx) receives the full `item` object. Your teammate can replace the contents of this component or link it to their route (`/items/:id`) seamlessly.
-3. **Backend API for Details:**  
-   The endpoint `GET http://127.0.0.1:8001/api/lost-found/items/<id>/` is already live and serves all required details (title, category, location, date, photo URL, description, and status).
+#### Terminal 1: Backend
 
----
+```powershell
+Set-Location .\backend
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+if (!(Test-Path .\.venv\Scripts\Activate.ps1)) { py -3.12 -m venv .venv }
+. .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_calendar_demo
+python manage.py runserver 127.0.0.1:8001
+```
 
-## 🚀 3. How to Run Locally
+Keep this terminal open; wait until Django reports that it is serving on port 8001.
 
-### Terminal 1: Backend (Django REST Framework)
+#### Terminal 2: Frontend
+
+```powershell
+Set-Location .\frontend
+npm install
+npm run dev
+```
+
+Open **`http://localhost:5174/`** after Vite is ready.
+
+The backend `.env` must contain a valid Google OAuth web client ID in `GOOGLE_CLIENT_ID` for Google login and account creation. New account signup uses a verified `@northsouth.edu` Google account. After seeding, password login is available with `demo_student` / `demo12345`.
+
+### macOS/Linux (manual)
+
+#### Terminal 1: Backend
+
 ```bash
 cd backend
 
-# Create & activate virtual environment (if not already done)
-python3 -m venv venv
-source venv/bin/activate       # On Windows: venv\Scripts\activate
+[ -f .env ] || cp .env.example .env
+# Keep an existing .env; do not overwrite it.
+# Set GOOGLE_CLIENT_ID to a valid Google OAuth web client ID; an empty value disables signup.
+# Set DJANGO_SECRET_KEY; generate one with:
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+
+# Activate virtual environment
+source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
 
-# Run migrations & seed proposal items
-python manage.py makemigrations lost_found
+# Run migrations
 python manage.py migrate
-python manage.py shell -c "from lost_found.views import seed_sample_data_if_needed; seed_sample_data_if_needed()"
 
-# Start backend server on port 8001
+# Seed demo accounts and sample data
+python manage.py seed_demo
+python manage.py seed_calendar_demo
+
+# Start Django backend on port 8001
 python manage.py runserver 127.0.0.1:8001
 ```
-*API is accessible at:* `http://127.0.0.1:8001/api/lost-found/items/`
 
-### Terminal 2: Frontend (React + Vite)
+#### Terminal 2: Frontend
 ```bash
 cd frontend
 
 # Install dependencies
 npm install
 
-# Start development server
+# Start Vite dev server
 npm run dev
 ```
-*Open in your browser:* **`http://localhost:5173/`**
+
+Open your browser at **`http://localhost:5174/`**.
 
 ---
 
-## 🐙 4. Step-by-Step GitHub Setup & Merging Workflow
+## 🔑 3. Default Demo Accounts
 
-Follow these exact steps to push your module to GitHub and merge with your group members.
+Run both seed commands from the setup section to create these local demo accounts:
 
-### Step 1: Initialize Git in the Project (If Not Initialized)
-In the project root directory (`CSE327/`):
-```bash
-# Initialize local Git repository
-git init
-
-# Make sure you are on the main branch
-git branch -M main
-```
+| Role | Username | Password | Created by |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `demo_admin` | `demo12345` | `seed_calendar_demo` |
+| **Student** | `demo_student` | `demo12345` | `seed_calendar_demo` |
+| **Student** | `demo1` | `demo1234` | `seed_demo` |
+| **Student** | `demo2` | `demo1234` | `seed_demo` |
 
 ---
 
-### Step 2: Connect to Your Team's Remote GitHub Repository
-Replace `<GITHUB_REPO_URL>` with your team's GitHub repository link:
-```bash
-git remote add origin <GITHUB_REPO_URL>
-```
-*(Example: `git remote add origin https://github.com/your-team/CampusConnect-AI.git`)*
+## 🤝 4. Team Development Guidelines
 
-If your team already pushed files to `main`, first pull the latest code:
-```bash
-git pull origin main --allow-unrelated-histories
-```
+To prevent merge conflicts and accidental file deletions:
 
----
-
-### Step 3: Create Your Feature Branch
-Never push work directly to `main`. Create an isolated feature branch for your module:
-```bash
-git checkout -b feature/lost-and-found
-```
-
----
-
-### Step 4: Stage, Review, and Commit Your Files
-Check which files will be tracked (the `.gitignore` automatically excludes `node_modules` and `venv`):
-```bash
-git status
-```
-
-Stage and commit:
-```bash
-git add .
-git commit -m "feat(lost-found): implement lost & found UI, AI matching engine, and claims API"
-```
-
----
-
-### Step 5: Push Your Branch to GitHub
-```bash
-git push -u origin feature/lost-and-found
-```
-
----
-
-### Step 6: Create a Pull Request (PR) on GitHub
-1. Go to your team's GitHub repository in your browser.
-2. You will see a yellow banner: **"feature/lost-and-found had recent pushes. Compare & pull request"**.
-3. Click **"Compare & pull request"**.
-4. Set:
-   - **Base branch:** `main`
-   - **Compare branch:** `feature/lost-and-found`
-5. Fill out the PR description:
-   ```markdown
-   ### Module: AI-Based Lost & Found System
-   - **Assignee:** Tawhid Hasan
-   - **Frontend:** Responsive React dashboard with sidebar, recent listings, and claim panel.
-   - **Backend:** Django REST API with AI image hashing & text matching.
-   - **Integration:** Prepared ItemCard details hook for teammate's details component.
+1. **Only edit your assigned feature folders:**
+   - **Frontend:** Work inside `frontend/src/features/<your-feature>/`
+   - **Backend:** Work inside `backend/<your-app>/`
+2. **Never delete root folders or other teammates' folders.**
+3. **Always pull latest `main` before starting new feature branches:**
+   ```bash
+   git checkout main
+   git pull origin main
+   git checkout -b <feature-branch-name>
    ```
-6. Click **"Create pull request"**.
 
----
+## Calendar data and tests
 
-### Step 7: Review & Merge on GitHub
-1. Ask one of your group members to review the PR.
-2. Once approved, click the green **"Merge pull request"** button on GitHub (choose **"Squash and merge"** or **"Create a merge commit"**).
-3. Confirm the merge. Your module is now successfully merged into `main`!
+The unified SQLite database defaults to `backend/campusconnect.sqlite3` so the earlier standalone calendar database (`backend/db.sqlite3`) remains untouched. `python manage.py seed_calendar_demo` creates fresh local calendar demo accounts and sample events; calendar data is not automatically copied from the standalone database.
 
----
+Run the focused calendar checks with:
 
-### Step 8: Keep Your Local Repository Synced
-After merging on GitHub, update your local machine:
 ```bash
-# Switch back to local main
-git checkout main
-
-# Pull the freshly merged code
-git pull origin main
+cd backend
+python -m pytest
+cd ../frontend
+npm test
+npm run build
 ```
-
-Whenever your teammates add their pages (e.g., PABX, CGPA Calculator, or Item Details), simply run `git pull origin main` to get their latest modules without overwriting your own!
