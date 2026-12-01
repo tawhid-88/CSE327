@@ -1,7 +1,7 @@
 """
-Server-side validation of extracted event candidates.
+Server-side validation of extracted events.
 
-We never trust the extractor output. Everything it returns is re-checked here before any
+We NEVER trust the AI output. Everything it returns is re-checked here before any
 database write. Unknown or doubtful things become "needs review", never guesses.
 """
 
@@ -44,6 +44,8 @@ def validate_event(raw: RawEvent, received_at) -> ValidatedEvent | None:
 
     if raw.date_ambiguous:
         reasons.append("ambiguous_date")
+    if raw.time_ambiguous:
+        reasons.append("ambiguous_time")
 
     confidence = None
     if isinstance(raw.confidence, (int, float)):

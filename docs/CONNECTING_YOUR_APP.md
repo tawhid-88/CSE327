@@ -168,7 +168,9 @@ if (!res.ok) throw new Error(data.detail || data.error || 'Something went wrong.
 
 - Run run_project.bat from the project folder (Django plus the Vite dev server) and open the Vite address.
 - Google login works only for @northsouth.edu accounts, and only on an address listed in the Google Cloud
-  client (ask the owner to add yours). For testing use create_account and give the test user an ID (section 7).
+  client's Authorized JavaScript origins (ask the owner to add yours). For the default Vite port, authorize
+  `http://localhost:5174` and/or `http://127.0.0.1:5174`, matching the exact address used in the browser.
+  For testing use create_account and give the test user an ID (section 7).
 
 ## 10. Common mistakes
 

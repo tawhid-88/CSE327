@@ -1,9 +1,7 @@
 # CampusConnect AI Portal — Unified Team Project
 
-**Course:** CSE327 – Software Engineering
+**Course:** CSE327 – Software Engineering<br>
 **Architecture:** Unified Fullstack Monorepo (`frontend/` + `backend/`)
-
-**Local runtimes:** Python 3.12 and Node.js 20.19+ (or 22.12+).
 
 ---
 
@@ -23,7 +21,7 @@ CSE327/
 │   ├── requirements.txt            # Unified Python dependencies
 │   └── manage.py
 │
-├── frontend/                       # React (Vite) Application (port 5174)
+├── frontend/                       # React (Vite) Application (port 5174 / 5173)
 │   ├── src/
 │   │   ├── features/
 │   │   │   ├── accounts/           # Login, Signup, AuthContext, Password resets
@@ -34,8 +32,8 @@ CSE327/
 │   │   │   └── shell/              # Global AppShell navbar & user profile card
 │   │   ├── components/             # Reusable UI components (modals, cards)
 │   │   ├── shared/                 # API client & auth utilities
-│   │   ├── App.jsx                 # Master React Router connecting all features
-│   │   └── vite.config.js          # Dev proxy (routes /api to 127.0.0.1:8001)
+│   │   └── App.jsx                 # Master React Router connecting all features
+│   ├── vite.config.js              # Dev proxy (routes /api to 127.0.0.1:8001)
 │   └── package.json
 │
 ├── docs/                           # Project guides & feature documentation
@@ -48,55 +46,57 @@ CSE327/
 
 ## 🚀 2. How to Run Locally
 
-### Windows PowerShell
+Run the commands from the `CSE327` project root. If your terminal starts at `C:\Users\User\Desktop\new campus`, first run `cd .\CSE327`. Keep the backend and frontend terminals open while developing. Copy-ready Windows PowerShell instructions are also in [dummy_commands.txt](dummy_commands.txt).
 
-Open two PowerShell terminals from the repository root.
+### Before starting: local extraction tools
 
-#### Terminal 1: Backend
+PDF uploads do **not** use Ollama, Gemini, or another AI model. The backend reads selectable PDF text directly and uses Tesseract OCR for scanned pages, then extracts event rows locally. Tesseract must be installed for scanned PDFs. On Windows, install it from the [UB Mannheim Tesseract builds](https://github.com/UB-Mannheim/tesseract/wiki); the default installation path is detected automatically. On macOS install it with `brew install tesseract`; on Debian/Ubuntu use `sudo apt install tesseract-ocr`. If it is installed elsewhere, set `TESSERACT_CMD` in `backend/.env`. English OCR is enabled by default; Bengali OCR additionally needs Bengali Tesseract language data and `PDF_OCR_LANGUAGES=eng+ben`.
 
-```powershell
-Set-Location .\backend
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-if (!(Test-Path .\.venv\Scripts\Activate.ps1)) { py -3.12 -m venv .venv }
-. .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_calendar_demo
-python manage.py runserver 127.0.0.1:8001
-```
+Ollama and Qwen3-VL are still used for PNG/JPG image uploads, not for PDFs.
 
-Keep this terminal open; wait until Django reports that it is serving on port 8001.
+### Ollama and Qwen3-VL for image uploads
 
-#### Terminal 2: Frontend
-
-```powershell
-Set-Location .\frontend
-npm install
-npm run dev
-```
-
-Open **`http://localhost:5174/`** after Vite is ready.
-
-The backend `.env` must contain a valid Google OAuth web client ID in `GOOGLE_CLIENT_ID` for Google login and account creation. New account signup uses a verified `@northsouth.edu` Google account. After seeding, password login is available with `demo_student` / `demo12345`.
-
-### macOS/Linux (manual)
-
-#### Terminal 1: Backend
+Install Ollama from [ollama.com/download](https://ollama.com/download), then start the Ollama service. The Ollama desktop app normally starts it automatically on Windows and macOS. On Linux, or when the service is not already running, start it in its own terminal:
 
 ```bash
-cd backend
+ollama serve
+```
 
-[ -f .env ] || cp .env.example .env
-# Keep an existing .env; do not overwrite it.
-# Set GOOGLE_CLIENT_ID to a valid Google OAuth web client ID; an empty value disables signup.
-# Set DJANGO_SECRET_KEY; generate one with:
-python -c "import secrets; print(secrets.token_urlsafe(50))"
+In another terminal, download the model once and verify it is available:
 
-# Activate virtual environment
-source venv/bin/activate
+```bash
+ollama pull qwen3-vl:2b-instruct
+ollama list
+```
 
-# Install dependencies
-pip install -r requirements.txt
+Keep Ollama running while using image extraction. Django connects to `http://localhost:11434`; it does not download or host the model itself. The defaults are in `backend/.env.example`:
+
+```env
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=qwen3-vl:2b-instruct
+OLLAMA_TIMEOUT_SECONDS=240
+```
+
+If Ollama is not running or the model has not been pulled, image extraction returns an error and does not save an event.
+
+### Terminal 1: Backend
+
+#### Windows PowerShell
+
+Run this block in PowerShell from the `CSE327` project root. Do not use the macOS/Linux block below in PowerShell.
+
+```powershell
+cd .\backend
+
+# Create the environment if it does not already exist. Python 3.12 is recommended.
+if (-not (Test-Path .\venv\Scripts\Activate.ps1)) { py -3.12 -m venv venv }
+.\venv\Scripts\Activate.ps1
+
+# Install the backend dependencies
+python -m pip install -r requirements.txt
+
+# Create your private local environment file once
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 # Run migrations
 python manage.py migrate
@@ -109,9 +109,34 @@ python manage.py seed_calendar_demo
 python manage.py runserver 127.0.0.1:8001
 ```
 
-#### Terminal 2: Frontend
+#### macOS/Linux (Bash/Zsh only)
+
+The following commands use Bash/Zsh syntax such as `source` and `[ -f ... ]`. Do not run this block in Windows PowerShell.
+
 ```bash
-cd frontend
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+[ -f .env ] || cp .env.example .env
+python manage.py migrate
+python manage.py seed_demo
+python manage.py seed_calendar_demo
+python manage.py runserver 127.0.0.1:8001
+```
+
+For Google sign-in, set `GOOGLE_CLIENT_ID` in `backend/.env` and add the exact frontend origin you use (for example, `http://localhost:5174`) to the OAuth client's **Authorized JavaScript origins** in Google Cloud Console. The environment example includes placeholders only; never commit `.env`.
+
+Image uploads use local Ollama/Qwen3-VL and do not need a Gemini key. Pasted announcements and `.eml` imports require both `GEMINI_API_KEY` and `GEMINI_MODEL`, unless demo fixture mode is enabled.
+
+### Terminal 2: Frontend
+
+#### Windows PowerShell
+
+Run this block in a separate PowerShell terminal from the `CSE327` project root.
+
+```powershell
+cd .\frontend
 
 # Install dependencies
 npm install
@@ -120,20 +145,26 @@ npm install
 npm run dev
 ```
 
-Open your browser at **`http://localhost:5174/`**.
+Open your browser at **`http://localhost:5174/`** (or `http://localhost:5173/`).
+
+### Extract events from a poster or timetable
+
+1. Make sure Ollama is running and `ollama list` shows `qwen3-vl:2b-instruct`.
+2. In Calendar, choose **Import announcement** → **Upload PDF/image** and select a PDF or PNG/JPEG poster or timetable (maximum 10 MB; PDFs may contain up to 20 pages).
+3. Click **Extract & Review**, then review, edit, add, or remove events. Check events marked for review carefully. If a row lists several possible class-time slots, choose the correct start and end times before confirming; the app will not guess or create duplicates for every slot.
+4. Click **Confirm / Add to Calendar** to save all remaining reviewed events together. Extraction alone never saves events.
+
+If extraction fails, check that Ollama is reachable at `http://localhost:11434` and that the configured model name matches `ollama list`. See [the calendar API guide](docs/calendar/API.md) for request details.
 
 ---
 
 ## 🔑 3. Default Demo Accounts
 
-Run both seed commands from the setup section to create these local demo accounts:
-
-| Role | Username | Password | Created by |
+| Role | Username | Password | Email |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `demo_admin` | `demo12345` | `seed_calendar_demo` |
-| **Student** | `demo_student` | `demo12345` | `seed_calendar_demo` |
-| **Student** | `demo1` | `demo1234` | `seed_demo` |
-| **Student** | `demo2` | `demo1234` | `seed_demo` |
+| **Admin** | `tawhid` | `tawhid1234` | `tawhid@northsouth.edu` |
+| **Student** | `demo1` | `demo1234` | `demo1@demo.local` |
+| **Student** | `demo2` | `demo1234` | `demo2@demo.local` |
 
 ---
 
@@ -151,17 +182,3 @@ To prevent merge conflicts and accidental file deletions:
    git pull origin main
    git checkout -b <feature-branch-name>
    ```
-
-## Calendar data and tests
-
-The unified SQLite database defaults to `backend/campusconnect.sqlite3` so the earlier standalone calendar database (`backend/db.sqlite3`) remains untouched. `python manage.py seed_calendar_demo` creates fresh local calendar demo accounts and sample events; calendar data is not automatically copied from the standalone database.
-
-Run the focused calendar checks with:
-
-```bash
-cd backend
-python -m pytest
-cd ../frontend
-npm test
-npm run build
-```

@@ -1,5 +1,6 @@
 import json
 from datetime import datetime
+from types import SimpleNamespace
 
 import pytest
 from django.contrib.auth import get_user_model
@@ -81,6 +82,18 @@ def raw_event(**kw):
 
 def raw_json(events=(), no_event_reason=None):
     return json.dumps({"events": list(events), "no_event_reason": no_event_reason})
+
+
+class FakeGeminiClient:
+    def __init__(self, text=None, exc=None):
+        self.text, self.exc, self.calls = text, exc, []
+        self.models = self
+
+    def generate_content(self, **kwargs):
+        self.calls.append(kwargs)
+        if self.exc:
+            raise self.exc
+        return SimpleNamespace(text=self.text)
 
 
 class StubExtractor:

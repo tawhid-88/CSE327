@@ -14,7 +14,7 @@ export const updateEvent = (id, changes) => api.patch(`${BASE}/events/${id}/`, c
 export const confirmEvent = (id) => api.post(`${BASE}/events/${id}/confirm/`);
 export const rejectEvent = (id) => api.post(`${BASE}/events/${id}/reject/`);
 
-/** `payload` is pasted text or FormData containing an `eml_file` or `image_file`. */
+/** `payload` is pasted text or FormData containing an `eml_file` or PDF/image `image_file`. */
 export const previewAnnouncement = (payload) => api.post(`${BASE}/announcements/preview/`, payload);
 export const importAnnouncement = (payload) => api.post(`${BASE}/announcements/import/`, payload);
 

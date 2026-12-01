@@ -232,7 +232,7 @@ class EventCreateSerializer(serializers.Serializer):
 
 
 class AnnouncementInputSerializer(serializers.Serializer):
-    """Preview/import input: pasted text, an .eml file, or an image (exactly one)."""
+    """Preview/import input: pasted text, an .eml file, or a PDF/image (exactly one)."""
 
     subject = serializers.CharField(max_length=255, required=False, allow_blank=True, default="")
     sender_name = serializers.CharField(max_length=255, required=False, allow_blank=True, default="")
@@ -244,6 +244,8 @@ class AnnouncementInputSerializer(serializers.Serializer):
     )
     eml_file = serializers.FileField(required=False, allow_empty_file=True)  # emptiness is reported by our own parser
     image_file = serializers.FileField(required=False, allow_empty_file=True)
+    confirmed = serializers.BooleanField(required=False, default=False)
+    extracted_events = serializers.JSONField(required=False)
     visibility = serializers.ChoiceField(choices=CalendarEvent.Visibility.choices, required=False, default="private")
 
     def validate(self, attrs):
@@ -251,5 +253,5 @@ class AnnouncementInputSerializer(serializers.Serializer):
         has_image = "image_file" in attrs
         has_text = bool(attrs.get("body", "").strip())
         if sum((has_text, has_eml, has_image)) != 1:
-            raise serializers.ValidationError("Provide announcement text, one .eml file, or one image file.")
+            raise serializers.ValidationError("Provide announcement text, one .eml file, or one PDF/image file.")
         return attrs

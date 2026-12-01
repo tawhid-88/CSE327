@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -220,46 +220,106 @@ describe("import dialog", () => {
     expect(api.listSyncedEvents.mock.calls.length).toBeGreaterThan(1);
   });
 
-  it("uploads an announcement image for AI preview and calendar import", async () => {
-    const image = new File(["image bytes"], "announcement.jpeg", { type: "image/jpeg" });
+  it("reviews and confirms every event extracted from an exam timetable", async () => {
     api.previewAnnouncement.mockResolvedValue({
-      already_imported: false, no_event_reason: "",
-      events: [{ title: "Showcase", category: "club_event", start_date: monthDay(20), start_time: null, end_date: monthDay(20), end_time: null, all_day: true, needs_review: false }],
+      already_imported: false,
+      no_event_reason: "",
+      events: [
+        {
+          title: "CSE327 Software Engineering",
+          category: "exam",
+          start_date: "2027-12-10",
+          start_time: "09:00",
+          end_date: "2027-12-10",
+          end_time: "12:00",
+          location: "Room 501",
+          description: "",
+          confidence: 0.95,
+          needs_review: false,
+          review_reasons: [],
+        },
+        {
+          title: "CSE332 Computer Networks",
+          category: "exam",
+          start_date: "2027-12-12",
+          start_time: null,
+          end_date: "2027-12-12",
+          end_time: null,
+          location: "Room 502",
+          description: "Possible slots: 14:00-17:00 or 18:00-21:00",
+          confidence: 0.9,
+          needs_review: true,
+          review_reasons: ["ambiguous_time", "low_confidence"],
+        },
+      ],
     });
-    api.importAnnouncement.mockResolvedValue({ imported: 1, skipped_duplicates: 0, needs_review: 0, duplicate_announcement: false });
-
+    api.importAnnouncement.mockResolvedValue({
+      imported: 2, skipped_duplicates: 0, needs_review: 0, duplicate_announcement: false,
+    });
     render(<CalendarPage />);
     await userEvent.click(screen.getByRole("button", { name: "Import announcement" }));
     const dialog = await screen.findByRole("dialog");
-    await userEvent.click(within(dialog).getByRole("tab", { name: "Upload image" }));
-    const input = within(dialog).getByLabelText(/Announcement image/);
-    expect(input).toHaveAttribute("accept", expect.stringContaining(".png"));
-    expect(input).toHaveAttribute("accept", expect.stringContaining(".jpg"));
-    expect(input).toHaveAttribute("accept", expect.stringContaining(".jpeg"));
-    await userEvent.upload(input, image);
+    await userEvent.click(within(dialog).getByRole("tab", { name: "Upload PDF/image" }));
+    const routine = new File(["image"], "routine.png", { type: "image/png" });
+    await userEvent.upload(within(dialog).getByLabelText(/Event poster or exam timetable/), routine);
+    await userEvent.click(within(dialog).getByRole("button", { name: "Extract & Review" }));
 
-    await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
-    expect(await within(dialog).findByText(/not saved yet/)).toBeInTheDocument();
-    const previewPayload = api.previewAnnouncement.mock.calls[0][0];
-    expect(previewPayload).toBeInstanceOf(FormData);
-    expect(previewPayload.get("image_file")).toBe(image);
+    expect(await within(dialog).findByText("CSE327 Software Engineering")).toBeInTheDocument();
+    expect(await within(dialog).findByText("CSE332 Computer Networks")).toBeInTheDocument();
+    expect(within(dialog).getByText(/time depends on the course's schedule/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/low model confidence/)).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Confirm / Add events to Calendar" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent(/several possible time slots/);
+    expect(api.importAnnouncement).not.toHaveBeenCalled();
 
-    await userEvent.click(within(dialog).getByRole("button", { name: "Import" }));
-    expect(api.importAnnouncement).toHaveBeenCalledWith(expect.any(FormData));
-    expect(api.importAnnouncement.mock.calls[0][0].get("image_file")).toBe(image);
+    const startTimes = within(dialog).getAllByLabelText("Start time");
+    const endTimes = within(dialog).getAllByLabelText("End time");
+    fireEvent.change(startTimes[1], { target: { value: "14:00" } });
+    fireEvent.change(endTimes[1], { target: { value: "17:00" } });
+    await userEvent.click(within(dialog).getByRole("button", { name: "Confirm / Add events to Calendar" }));
+
+    await waitFor(() => expect(api.importAnnouncement).toHaveBeenCalledTimes(1));
+    const submitted = api.importAnnouncement.mock.calls[0][0];
+    const submittedEvents = JSON.parse(submitted.get("extracted_events"));
+    expect(submitted.get("confirmed")).toBe("true");
+    expect(submittedEvents).toHaveLength(2);
+    expect(submittedEvents.map((event) => event.title)).toEqual([
+      "CSE327 Software Engineering",
+      "CSE332 Computer Networks",
+    ]);
+    expect(submittedEvents[1].category).toBe("exam");
+    expect(submittedEvents[1].start_time).toBe("14:00");
+    expect(submittedEvents[1].end_time).toBe("17:00");
+    expect(submittedEvents[1].time_ambiguous).toBe(false);
   });
 
-  it("explains honestly that sync is manual/demo and shows extraction errors", async () => {
-    api.previewAnnouncement.mockRejectedValue(new ApiError(
-      503,
-      "Demo fixtures only understand the built-in sample announcements.",
-    ));
+  it("uploads a PDF through the extraction and review path", async () => {
+    api.previewAnnouncement.mockResolvedValue({
+      already_imported: false,
+      no_event_reason: "No events found.",
+      events: [],
+    });
+    render(<CalendarPage />);
+    await userEvent.click(screen.getByRole("button", { name: "Import announcement" }));
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.click(within(dialog).getByRole("tab", { name: "Upload PDF/image" }));
+    const pdf = new File(["%PDF-1.7"], "schedule.pdf", { type: "application/pdf" });
+    await userEvent.upload(within(dialog).getByLabelText(/Event poster or exam timetable/), pdf);
+    await userEvent.click(within(dialog).getByRole("button", { name: "Extract & Review" }));
+
+    await waitFor(() => expect(api.previewAnnouncement).toHaveBeenCalledTimes(1));
+    const submitted = api.previewAnnouncement.mock.calls[0][0];
+    expect(submitted.get("image_file")).toBe(pdf);
+  });
+
+  it("explains honestly that sync is manual/demo and shows AI errors", async () => {
+    api.previewAnnouncement.mockRejectedValue(new ApiError(503, "Demo mode only understands the built-in sample emails."));
     render(<CalendarPage />);
     await userEvent.click(screen.getByRole("button", { name: "Import announcement" }));
     const dialog = await screen.findByRole("dialog");
     expect(await within(dialog).findByText(/Live mailbox sync is not available in this build/)).toBeInTheDocument();
     await userEvent.type(within(dialog).getByLabelText("Announcement text"), "anything");
     await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
-    expect(await within(dialog).findByRole("alert")).toHaveTextContent("built-in sample announcements");
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("built-in sample emails");
   });
 });

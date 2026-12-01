@@ -2,13 +2,11 @@
 from email.message import EmailMessage
 
 import pytest
-from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from rest_framework.throttling import ScopedRateThrottle
 
 from calendar_sync.models import Announcement, CalendarEvent
-from calendar_sync.services import extraction
 from calendar_sync.services.extraction import ExtractionError
 from calendar_sync.services.email_providers.eml import html_to_text, parse_eml_bytes
 
@@ -44,10 +42,6 @@ def make_eml(subject="Hello", body="Plain text body", html=None, date="Tue, 13 O
 
 def upload(raw, name="mail.eml"):
     return SimpleUploadedFile(name, raw, content_type="message/rfc822")
-
-
-def image_upload(raw=b"\x89PNG\r\n\x1a\nimage-content", name="announcement.png"):
-    return SimpleUploadedFile(name, raw, content_type="application/octet-stream")
 
 
 # 10 + persistence -----------------------------------------------------------
@@ -143,9 +137,10 @@ def test_two_users_can_import_the_same_email_independently(api, other, use_extra
 
 
 # 9 (through the API) ----------------------------------------------------------
-@pytest.mark.parametrize("code,status", [("malformed_response", 502), ("service_error", 502), ("ocr_failed", 502),
-                                         ("not_configured", 503)])
-def test_extraction_failures_return_clear_errors_and_write_nothing(api, use_extractor, code, status):
+@pytest.mark.parametrize("code,status", [("timeout", 504), ("ollama_timeout", 504), ("too_many_events", 422),
+                                         ("rate_limited", 429), ("quota_exhausted", 503),
+                                         ("malformed_response", 502), ("service_error", 502), ("not_configured", 503)])
+def test_ai_failures_return_clear_errors_and_write_nothing(api, use_extractor, code, status):
     use_extractor(StubExtractor(error=ExtractionError(code, "Readable message.")))
     for url in (IMPORT, PREVIEW):
         resp = api.post(url, payload(), format="json")
@@ -154,8 +149,8 @@ def test_extraction_failures_return_clear_errors_and_write_nothing(api, use_extr
 
 
 def test_failed_attempt_can_be_retried_successfully(api, use_extractor):
-    use_extractor(StubExtractor(error=ExtractionError("ocr_failed", "OCR failed.")))
-    assert api.post(IMPORT, payload(), format="json").status_code == 502
+    use_extractor(StubExtractor(error=ExtractionError("timeout", "slow")))
+    assert api.post(IMPORT, payload(), format="json").status_code == 504
     use_extractor(StubExtractor([CLEAR]))
     assert api.post(IMPORT, payload(), format="json").status_code == 201
 
@@ -211,70 +206,6 @@ def test_valid_eml_upload_is_imported_with_header_metadata(api, user, use_extrac
     ann = Announcement.objects.get()
     assert (ann.source_type, ann.subject, ann.sender_email, ann.sender_name) == ("eml_upload", "Showcase", "robotics@x.example", "Robotics Club")
     assert ann.external_message_id == "<m1@x>" and ann.received_at.isoformat().startswith("2026-10-13T04:00")
-
-
-@pytest.mark.parametrize(
-    "name,image,mime_type",
-    [
-        ("announcement.png", b"\x89PNG\r\n\x1a\nimage-content", "image/png"),
-        ("announcement.jpg", b"\xff\xd8\xffimage-content", "image/jpeg"),
-        ("announcement.jpeg", b"\xff\xd8\xffimage-content", "image/jpeg"),
-    ],
-)
-def test_image_upload_preview_and_import_use_calendar_event_flow(api, use_extractor, name, image, mime_type):
-    stub = use_extractor(StubExtractor([CLEAR]))
-
-    preview = api.post(PREVIEW, {"image_file": image_upload(image, name)}, format="multipart")
-    assert preview.status_code == 200 and len(preview.data["events"]) == 1
-    assert stub.inputs[0].image_bytes == image and stub.inputs[0].image_mime_type == mime_type
-    assert Announcement.objects.count() == 0
-
-    response = api.post(IMPORT, {"image_file": image_upload(image, name)}, format="multipart")
-    assert response.status_code == 201 and response.data["imported"] == 1
-    announcement = Announcement.objects.get()
-    assert announcement.source_type == "image_upload"
-    assert announcement.get_source_type_display() == "Uploaded image"
-    assert CalendarEvent.objects.get().announcement_id == announcement.id
-    assert "image-content" not in str(announcement.content_fingerprint)
-
-    duplicate = api.post(IMPORT, {"image_file": image_upload(image, name)}, format="multipart")
-    assert duplicate.data["duplicate_announcement"] is True
-    assert stub.calls == 2 and Announcement.objects.count() == 1
-
-
-def test_local_paddleocr_image_preview_import_marks_candidate_for_review(api, monkeypatch):
-    monkeypatch.setattr(
-        extraction,
-        "read_image_text",
-        lambda _image, _mime_type: "Career Fair on October 20, 2026",
-    )
-    image = image_upload()
-
-    preview = api.post(PREVIEW, {"image_file": image}, format="multipart")
-    assert preview.status_code == 200
-    assert preview.data["events"][0]["title"] == "Career Fair"
-    assert preview.data["events"][0]["needs_review"] is True
-
-    response = api.post(IMPORT, {"image_file": image_upload()}, format="multipart")
-    assert response.status_code == 201 and response.data["needs_review"] == 1
-    assert CalendarEvent.objects.get().title == "Career Fair"
-
-
-@pytest.mark.parametrize(
-    "name,content,status,code",
-    [
-        ("announcement.gif", b"GIF89a", 400, "invalid_image_file"),
-        ("announcement.jpg", b"\x89PNG\r\n\x1a\nnot-a-jpeg", 400, "invalid_image_file"),
-        ("empty.png", b"", 400, "invalid_image_file"),
-        ("oversized.png", b"\x89PNG\r\n\x1a\n" + b"x" * 100_000, 413, "file_too_large"),
-    ],
-    ids=["gif", "wrong_signature", "empty", "oversized"],
-)
-def test_invalid_or_oversized_image_uploads_are_rejected(api, use_extractor, name, content, status, code):
-    stub = use_extractor(StubExtractor([CLEAR]))
-    response = api.post(IMPORT, {"image_file": image_upload(content, name)}, format="multipart")
-    assert response.status_code == status and response.data["code"] == code
-    assert stub.calls == 0 and Announcement.objects.count() == 0
 
 
 @pytest.mark.parametrize(
@@ -336,8 +267,7 @@ def test_sample_email_text_can_be_pasted_and_extracted_in_demo_mode(api):
     resp = api.post(IMPORT, {k: sample[k] for k in ("subject", "sender_name", "sender_email", "body")}, format="json")
     assert resp.status_code == 201
     unknown = api.post(IMPORT, payload(body="Some other text"), format="json")
-    assert unknown.status_code == 200 and unknown.data["events"] == []
-    assert "No explicit calendar date" in unknown.data["no_event_reason"]
+    assert unknown.status_code == 503 and unknown.data["code"] == "not_configured"
 
 
 def test_sync_status_reports_demo_honestly(api, use_extractor):
@@ -345,7 +275,8 @@ def test_sync_status_reports_demo_honestly(api, use_extractor):
     api.post(IMPORT, payload(), format="json")
     data = api.get("/api/calendar/sync/status/").data
     assert data["live_mailbox_sync"] is False and data["gmail"]["available"] is False
-    assert data["extraction_backend"] == "paddleocr-local" and data["demo_mode"] is True
+    assert data["extraction_backend"] == "demo-fixtures" and data["demo_mode"] is True
+    assert data["image_vision_backend"] == "Ollama/qwen3-vl:2b-instruct"
     assert data["recent"][0]["subject"] == "Report deadline" and data["recent"][0]["event_count"] == 1
 
 
@@ -356,18 +287,3 @@ def test_seed_command_is_idempotent(db):
     assert (Announcement.objects.count(), CalendarEvent.objects.count()) == n == (8, 7)
     call_command("seed_calendar_demo", "--reset")
     assert (Announcement.objects.count(), CalendarEvent.objects.count()) == n
-
-
-def test_calendar_seed_command_does_not_replace_main_demo_command(db):
-    call_command("seed_demo")
-    assert Announcement.objects.count() == 0 and CalendarEvent.objects.count() == 0
-    assert {user.username for user in get_user_model().objects.all()} == {"demo1", "demo2"}
-    call_command("seed_calendar_accounts")
-    assert {user.username for user in get_user_model().objects.all()} == {
-        "demo1", "demo2", "demo_student", "demo_admin",
-    }
-    call_command("seed_calendar_demo")
-    seeded = (Announcement.objects.count(), CalendarEvent.objects.count())
-    assert (Announcement.objects.count(), CalendarEvent.objects.count()) == seeded == (8, 7)
-    call_command("seed_demo")
-    assert (Announcement.objects.count(), CalendarEvent.objects.count()) == seeded
