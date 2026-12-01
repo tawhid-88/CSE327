@@ -19,6 +19,7 @@ urlpatterns = [
     path('api/calendar/', include('calendar_sync.urls')),
     path('api/lost-found/', include('lost_found.urls')),
     path('api/item-details/', include('item_details.urls')),
+    path('api/pabx/', include('pabx_directory.urls')),
     path('api/community/', include('community.urls')),
 ]
 
