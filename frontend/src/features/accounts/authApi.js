@@ -11,13 +11,23 @@ export async function getCurrentUser() {
 }
 
 export async function loginUser(identifier, password) {
-  const res = await fetch(`${ACCOUNTS}/login/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: identifier, password }),
-  })
+  let res
+  try {
+    res = await fetch(`${ACCOUNTS}/login/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: identifier, password }),
+    })
+  } catch {
+    throw new Error('Could not connect to the backend. Start Django and try again.')
+  }
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error || 'Wrong username/email or password.')
+  if (!res.ok) {
+    const fallback = res.status >= 500
+      ? 'The backend is unavailable. Check that Django is running and try again.'
+      : 'Wrong username/email or password.'
+    throw new Error(data.error || fallback)
+  }
   return data
 }
 

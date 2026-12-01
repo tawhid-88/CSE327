@@ -15,7 +15,7 @@ from .categories import EventCategory
 from .models import Announcement, CalendarEvent
 from .permissions import can_edit_event
 from .services.dates import (
-    combine_local, last_local_date_str, local_date_str, local_midnight, local_time_str, to_local,
+    calendar_tz, combine_local, last_local_date_str, local_date_str, local_midnight, local_time_str, to_local,
 )
 
 MAX_RANGE_DAYS = 100
@@ -232,18 +232,22 @@ class EventCreateSerializer(serializers.Serializer):
 
 
 class AnnouncementInputSerializer(serializers.Serializer):
-    """Preview/import input: pasted text, an .eml file, or an image (exactly one)."""
+    """Preview/import input: pasted text, an .eml file, or a PDF/image (exactly one)."""
 
     subject = serializers.CharField(max_length=255, required=False, allow_blank=True, default="")
     sender_name = serializers.CharField(max_length=255, required=False, allow_blank=True, default="")
     sender_email = serializers.EmailField(required=False, allow_blank=True, default="")
     # Naive datetimes are interpreted in the calendar zone (Asia/Dhaka) by DRF.
-    received_at = serializers.DateTimeField(required=False, allow_null=True, default=None)
+    received_at = serializers.DateTimeField(
+        required=False, allow_null=True, default=None, default_timezone=calendar_tz()
+    )
     body = serializers.CharField(
         max_length=settings.ANNOUNCEMENT_MAX_CHARS, required=False, allow_blank=True, default=""
     )
     eml_file = serializers.FileField(required=False, allow_empty_file=True)  # emptiness is reported by our own parser
     image_file = serializers.FileField(required=False, allow_empty_file=True)
+    confirmed = serializers.BooleanField(required=False, default=False)
+    extracted_events = serializers.JSONField(required=False)
     visibility = serializers.ChoiceField(choices=CalendarEvent.Visibility.choices, required=False, default="private")
 
     def validate(self, attrs):
@@ -251,5 +255,5 @@ class AnnouncementInputSerializer(serializers.Serializer):
         has_image = "image_file" in attrs
         has_text = bool(attrs.get("body", "").strip())
         if sum((has_text, has_eml, has_image)) != 1:
-            raise serializers.ValidationError("Provide announcement text, one .eml file, or one image file.")
+            raise serializers.ValidationError("Provide announcement text, one .eml file, or one PDF/image file.")
         return attrs

@@ -3,10 +3,11 @@ HTTP layer: receives requests, checks permissions, calls services, returns JSON.
 Business logic lives in services/, not here.
 """
 import logging
+import json
 
 import hashlib
 
-from django.db import transaction
+from django.db import transaction, IntegrityError
 from django.shortcuts import redirect
 from django.utils import timezone
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -42,11 +43,19 @@ from .serializers import (
 from .services import extraction
 from .services.dates import day_range_bounds, last_local_date_str, local_date_str, local_time_str
 from .services.email_providers.eml import EmlError, EmlTooLarge, parse_eml_bytes
-from .services.image_upload import ImageTooLarge, ImageUploadError, parse_image_bytes
+from .services.image_upload import (
+    ImageTooLarge, ImageUploadError, PDFExtractionUnavailable, parse_visual_upload,
+)
 from .services.email_providers.sample import SampleProvider
 from .services.extraction import ExtractionError
-from .services.importer import ImportConflict, compute_fingerprint, find_existing_announcement, import_announcement
+from .services.importer import (
+    ImportConflict, ImportResult, compute_fingerprint, event_dedup_key,
+    find_existing_announcement, import_announcement,
+)
 from .services.types import AnnouncementInput
+from .services.dates import combine_local, local_midnight, parse_date, parse_time
+from .services.types import ValidatedEvent
+from .services.validation import MAX_EVENTS_PER_ANNOUNCEMENT
 
 logger = logging.getLogger("calendar_sync")
 MAX_EVENTS_PER_RANGE = 1000
@@ -72,6 +81,8 @@ def _event_or_404(user, pk) -> CalendarEvent:
 # --------------------------------------------------------------------- events
 class EventListView(APIView):
     """GET/POST /api/calendar/events/"""
+
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
         serializer = EventCreateSerializer(data=request.data, context={"request": request})
@@ -110,6 +121,7 @@ class EventListView(APIView):
 class SyncedEventsView(ListAPIView):
     """GET /api/calendar/events/synced/ : recent events that came from announcements (paginated)."""
 
+    permission_classes = [IsAuthenticated]
     serializer_class = CalendarEventSerializer
     pagination_class = SmallPagination
 
@@ -125,6 +137,8 @@ class SyncedEventsView(ListAPIView):
 
 class EventDetailView(APIView):
     """GET / PATCH /api/calendar/events/<id>/"""
+
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, pk):
         event = _event_or_404(request.user, pk)
@@ -145,6 +159,7 @@ class EventDetailView(APIView):
 class EventDecisionView(APIView):
     """POST /api/calendar/events/<id>/confirm/  or  /reject/  : the review workflow."""
 
+    permission_classes = [IsAuthenticated]
     decision = None  # "confirm" | "reject"
 
     def post(self, request, pk):
@@ -165,6 +180,8 @@ class EventDecisionView(APIView):
 
 class SourceDetailView(APIView):
     """GET /api/calendar/sources/<announcement id>/"""
+
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, pk):
         announcement = Announcement.objects.filter(pk=pk).first()
@@ -213,11 +230,12 @@ def _read_announcement(request) -> tuple[AnnouncementInput, str]:
             raise EmlTooLarge(f"The file is too large (maximum {settings.EML_MAX_BYTES // 1000} KB).")
         data = parse_eml_bytes(upload.read(settings.EML_MAX_BYTES + 1))
     elif image_upload is not None:
-        image_bytes, mime_type = parse_image_bytes(
+        image_bytes, mime_type, image_pages, pdf_page_text = parse_visual_upload(
             image_upload.read(settings.ANNOUNCEMENT_IMAGE_MAX_BYTES + 1), image_upload.name
         )
         data = AnnouncementInput(
             body="", source_type="image_upload", image_bytes=image_bytes, image_mime_type=mime_type,
+            image_pages=image_pages, pdf_page_text=pdf_page_text,
         )
     else:
         data = AnnouncementInput(
@@ -230,6 +248,7 @@ def _read_announcement(request) -> tuple[AnnouncementInput, str]:
 class _AIView(APIView):
     """Shared behaviour for endpoints that may call the AI: rate limit + uniform error mapping."""
 
+    permission_classes = [IsAuthenticated]
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "ai_extraction"
 
@@ -238,6 +257,8 @@ class _AIView(APIView):
             return error(str(exc), "file_too_large", status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
         if isinstance(exc, ImageUploadError):
             return error(str(exc), "invalid_image_file", status.HTTP_400_BAD_REQUEST)
+        if isinstance(exc, PDFExtractionUnavailable):
+            return error(str(exc), "pdf_extraction_unavailable", status.HTTP_503_SERVICE_UNAVAILABLE)
         if isinstance(exc, EmlTooLarge):
             return error(str(exc), "file_too_large", status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
         if isinstance(exc, EmlError):
@@ -289,10 +310,147 @@ def _import_response(result) -> Response:
 
 
 class AnnouncementImportView(_AIView):
-    """POST /api/calendar/announcements/import/ : extract + validate + save (idempotent)."""
+    """POST /api/calendar/announcements/import/ : save only an explicit confirmed review."""
+
+    def _save_reviewed_image(self, request, data, visibility, fingerprint, payload_events):
+        if len(payload_events) > MAX_EVENTS_PER_ANNOUNCEMENT:
+            return error(
+                f"Review at most {MAX_EVENTS_PER_ANNOUNCEMENT} events at a time.",
+                "review_required",
+                400,
+            )
+        items = []
+        for index, payload in enumerate(payload_events):
+            event_number = index + 1
+            if not isinstance(payload, dict):
+                return error(f"Event {event_number} is invalid.", "review_required", 400)
+            title = str(payload.get("title") or "").strip()
+            if not title:
+                return error(f"Event {event_number} needs a title.", "review_required", 400)
+            start_day = parse_date(payload.get("start_date"))
+            if start_day is None:
+                return error(f"Event {event_number} needs a valid date.", "review_required", 400)
+            raw_start_time = payload.get("start_time")
+            start_time = parse_time(raw_start_time) if raw_start_time not in (None, "") else None
+            if raw_start_time not in (None, "") and start_time is None:
+                return error(f"Event {event_number} needs a valid start time.", "review_required", 400)
+            raw_end_date = payload.get("end_date")
+            end_day = parse_date(raw_end_date) if raw_end_date not in (None, "") else None
+            if raw_end_date not in (None, "") and end_day is None:
+                return error(f"Event {event_number} needs a valid end date.", "review_required", 400)
+            if end_day and end_day < start_day:
+                return error(f"Event {event_number} ends before it starts.", "review_required", 400)
+            raw_end_time = payload.get("end_time")
+            end_time = parse_time(raw_end_time) if raw_end_time not in (None, "") else None
+            if raw_end_time not in (None, "") and end_time is None:
+                return error(f"Event {event_number} needs a valid end time.", "review_required", 400)
+            if payload.get("time_ambiguous"):
+                return error(
+                    f"Event {event_number} has an uncertain time; review and confirm its start and end times.",
+                    "review_required",
+                    400,
+                )
+            if end_time and start_time is None:
+                return error(f"Event {event_number} needs a start time before its end time.", "review_required", 400)
+
+            all_day = start_time is None
+            start_at = combine_local(start_day, start_time)
+            end_at = None
+            if all_day:
+                if end_day is not None:
+                    if end_day > start_day:
+                        end_at = local_midnight(end_day)
+            elif end_time is not None:
+                end_at = combine_local(end_day or start_day, end_time)
+                if end_at < start_at:
+                    return error(f"Event {event_number} ends before it starts.", "review_required", 400)
+            items.append(ValidatedEvent(
+                title=title[:255],
+                category=payload.get("category") if payload.get("category") in EventCategory.values else EventCategory.OTHER,
+                description=str(payload.get("description") or "")[:5000],
+                start_at=start_at,
+                end_at=end_at,
+                all_day=all_day,
+                location=str(payload.get("location") or "")[:255],
+                confidence=None,
+                needs_review=False,
+                review_reasons=[],
+            ))
+        if not items:
+            return error("A reviewed event needs a title and valid date.", "review_required", 400)
+
+        try:
+            with transaction.atomic():
+                announcement = Announcement.objects.create(
+                    owner=request.user,
+                    source_type=data.source_type,
+                    sender_name=data.sender_name[:255],
+                    sender_email=data.sender_email[:254],
+                    subject=data.subject[:255],
+                    received_at=data.received_at,
+                    content_fingerprint=fingerprint,
+                    status=Announcement.Status.PROCESSED,
+                )
+                result = ImportResult(announcement=announcement)
+                for item in items:
+                    key = event_dedup_key(item, fingerprint)
+                    if CalendarEvent.objects.filter(owner=request.user, dedup_key=key).exists():
+                        result.skipped_duplicates += 1
+                        continue
+                    result.created_events.append(CalendarEvent.objects.create(
+                        owner=request.user,
+                        visibility=visibility,
+                        announcement=announcement,
+                        title=item.title,
+                        description=item.description,
+                        category=item.category,
+                        start_at=item.start_at,
+                        end_at=item.end_at,
+                        all_day=item.all_day,
+                        location=item.location,
+                        confidence=None,
+                        needs_review=False,
+                        review_reasons=[],
+                        status=CalendarEvent.Status.CONFIRMED,
+                        dedup_key=key,
+                    ))
+        except IntegrityError:
+            existing = find_existing_announcement(request.user, data, fingerprint)
+            if existing:
+                duplicate = ImportResult(announcement=existing, skipped_duplicates=existing.events.count(), duplicate_announcement=True)
+                return _import_response(duplicate)
+            raise ImportConflict("Could not save the announcement; please try again.")
+
+        response = _import_response(result)
+        response.data["events"] = CalendarEventSerializer(
+            result.created_events, many=True, context={"request": request}
+        ).data
+        return response
 
     def post(self, request):
         data, visibility = _read_announcement(request)
+        confirmed = request.data.get("confirmed") is True or request.data.get("confirmed") == "true"
+        if data.image_bytes is not None and not confirmed:
+            return error(
+                "Review the extracted event and confirm it before it is saved.",
+                "confirmation_required",
+                status.HTTP_400_BAD_REQUEST,
+            )
+        if data.image_bytes is not None:
+            payload_events = request.data.get("extracted_events")
+            if isinstance(payload_events, str):
+                try:
+                    payload_events = json.loads(payload_events)
+                except json.JSONDecodeError:
+                    payload_events = None
+            if not isinstance(payload_events, list) or not payload_events:
+                return error("Provide at least one reviewed event.", "review_required", 400)
+            fingerprint = compute_fingerprint(data)
+            existing = find_existing_announcement(request.user, data, fingerprint)
+            if existing:
+                duplicate = ImportResult(announcement=existing, skipped_duplicates=existing.events.count(), duplicate_announcement=True)
+                return _import_response(duplicate)
+            return self._save_reviewed_image(request, data, visibility, fingerprint, payload_events)
         result = import_announcement(
             user=request.user, data=data, extractor=extraction.get_extractor(), visibility=visibility
         )
@@ -307,6 +465,8 @@ class AnnouncementImportView(_AIView):
 class SyncStatusView(APIView):
     """GET /api/calendar/sync/status/ : what is configured, and what happened recently."""
 
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
         recent = (
             Announcement.objects.filter(owner=request.user)
@@ -315,6 +475,7 @@ class SyncStatusView(APIView):
         )
         return Response({
             "extraction_backend": extraction.extraction_backend_name(),  # "gemini" | "demo-fixtures" | "none"
+            "image_vision_backend": f"Ollama/{settings.OLLAMA_MODEL}",
             "demo_mode": settings.CALENDAR_DEMO_MODE,
             "live_mailbox_sync": False,  # no real mailbox provider is implemented in this build
             "gmail": {"available": False, "connected": False, "detail": "Gmail sync is not implemented in this build."},
@@ -329,6 +490,8 @@ class SyncStatusView(APIView):
 
 
 class _DemoOnly(APIView):
+    permission_classes = [IsAuthenticated]
+
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
         if not settings.CALENDAR_DEMO_MODE:

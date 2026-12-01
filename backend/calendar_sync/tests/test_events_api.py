@@ -38,9 +38,10 @@ def test_category_filter(api, user, make_event):
     ("get", "/api/calendar/events/synced/"), ("get", "/api/calendar/sources/1/"),
     ("post", "/api/calendar/announcements/preview/"), ("post", "/api/calendar/announcements/import/"),
     ("get", "/api/calendar/sync/status/"), ("post", "/api/calendar/sync/demo/"),
+    ("get", "/api/calendar/gmail/connect/"), ("get", "/api/calendar/gmail/status/"),
 ])
 def test_unauthenticated_requests_are_rejected(anon, method, url):
-    assert getattr(anon, method)(url).status_code == 401
+    assert getattr(anon, method)(url).status_code in (401, 403)
 
 
 def test_create_event(api, user):

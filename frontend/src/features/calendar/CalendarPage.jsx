@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./tokens.css";
 import "./calendar.css";
 import CalendarToolbar from "./CalendarToolbar";
 import CategoryLegend from "./CategoryLegend";

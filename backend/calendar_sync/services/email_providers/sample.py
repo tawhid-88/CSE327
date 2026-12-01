@@ -3,7 +3,7 @@ DEMO provider: built-in sample announcements. Nothing here reads a real mailbox.
 
 Dates are generated relative to today (in the calendar time zone) so the demo always
 looks current. Each sample also carries the "answer" a perfect AI would give, which the
-demo extractor (FixtureExtractor) uses when no Gemini key is configured.
+demo extractor (FixtureExtractor) uses for built-in sample announcements.
 """
 from dataclasses import dataclass
 from datetime import timedelta

@@ -44,6 +44,8 @@ def validate_event(raw: RawEvent, received_at) -> ValidatedEvent | None:
 
     if raw.date_ambiguous:
         reasons.append("ambiguous_date")
+    if raw.time_ambiguous:
+        reasons.append("ambiguous_time")
 
     confidence = None
     if isinstance(raw.confidence, (int, float)):

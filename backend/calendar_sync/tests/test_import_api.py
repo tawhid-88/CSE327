@@ -137,7 +137,8 @@ def test_two_users_can_import_the_same_email_independently(api, other, use_extra
 
 
 # 9 (through the API) ----------------------------------------------------------
-@pytest.mark.parametrize("code,status", [("timeout", 504), ("rate_limited", 429), ("quota_exhausted", 503),
+@pytest.mark.parametrize("code,status", [("timeout", 504), ("ollama_timeout", 504), ("too_many_events", 422),
+                                         ("rate_limited", 429), ("quota_exhausted", 503),
                                          ("malformed_response", 502), ("service_error", 502), ("not_configured", 503)])
 def test_ai_failures_return_clear_errors_and_write_nothing(api, use_extractor, code, status):
     use_extractor(StubExtractor(error=ExtractionError(code, "Readable message.")))
@@ -275,6 +276,7 @@ def test_sync_status_reports_demo_honestly(api, use_extractor):
     data = api.get("/api/calendar/sync/status/").data
     assert data["live_mailbox_sync"] is False and data["gmail"]["available"] is False
     assert data["extraction_backend"] == "demo-fixtures" and data["demo_mode"] is True
+    assert data["image_vision_backend"] == "Ollama/qwen3-vl:2b-instruct"
     assert data["recent"][0]["subject"] == "Report deadline" and data["recent"][0]["event_count"] == 1
 
 
