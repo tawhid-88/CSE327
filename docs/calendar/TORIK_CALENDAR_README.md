@@ -20,7 +20,7 @@ React Router (/calendar)
 
 Calendar HTTP endpoints require an authenticated account. Session authentication is used by the portal login; the shared API client also supports the configured JWT flow. Calendar logic stays in `calendar_sync/services/`, while views validate requests and return API responses.
 
-Announcement text and images are processed on the backend. Image text is read locally with PaddleOCR, and the conservative parser extracts only explicit dates and times. Extracted events are saved for review. Gmail OAuth scaffolding does not provide automatic mailbox synchronization.
+Announcement text and visual uploads are processed on the backend. PDFs use PyMuPDF for selectable text and Tesseract OCR for scanned pages; PNG/JPG images use Ollama with Qwen3-VL. The conservative parser extracts explicit dates and times, and extracted events must be reviewed before saving. Gmail OAuth scaffolding does not provide automatic mailbox synchronization.
 
 ## Run locally
 
@@ -32,8 +32,8 @@ Use Python 3.12 and Node.js 20.19+ (or 22.12+).
 cd backend
 py -3.12 -m venv venv
 .\venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-Copy-Item .env.example .env
+python -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 python manage.py migrate
 python manage.py seed_demo
 python manage.py seed_calendar_demo

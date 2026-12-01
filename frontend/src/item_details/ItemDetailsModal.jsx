@@ -14,7 +14,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { API_HOST } from '../services/api';
-import { fetchItemDetailsFromDb, fetchVerificationQuestions, verifyOwnershipClaim } from './detailsApi';
+import { fetchItemDetailsFromDb, verifyOwnershipClaim } from './detailsApi';
 import { useAuth } from '../features/accounts';
 import './ItemDetails.css';
 
@@ -29,13 +29,10 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
   const [detailedItem, setDetailedItem] = useState(item);
   const [_loadingDetails, setLoadingDetails] = useState(false);
 
-  // AI Verification State
-  const [aiQuestions, setAiQuestions] = useState([]);
-  const [loadingQuestions, setLoadingQuestions] = useState(false);
+  // Claim Verification State
   const [claimantName, setClaimantName] = useState(loggedInUser?.name || loggedInUser?.username || '');
   const [claimantEmail, setClaimantEmail] = useState(loggedInUser?.email || '');
   const [claimantId, setClaimantId] = useState(loggedInUser?.student_id || loggedInUser?.student_employee_id || '');
-  const [answers, setAnswers] = useState({});
 
   useEffect(() => {
     if (loggedInUser) {
@@ -46,7 +43,6 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
   }, [loggedInUser, isOpen]);
 
   // Evaluation & Verdict State
-  const [isEvaluating, setIsEvaluating] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
   const [submittedAnswer, setSubmittedAnswer] = useState('');
   const [verdict, setVerdict] = useState(null);
@@ -114,6 +110,12 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
         ? detailedItem.photo 
         : `${API_HOST}${detailedItem.photo}`)
     : null;
+
+  // Switch to the Claim Ownership tab
+  const handleSwitchToClaim = () => {
+    setActiveTab('claim');
+    setErrorMessage('');
+  };
 
   // Handle claim submission
   const handleVerifyClaim = async (e) => {
@@ -296,13 +298,13 @@ export default function ItemDetailsModal({ item, isOpen, onClose }) {
                     </p>
                   </div>
                 </div>
-              ) : detailedItem.item_type === 'FOUND' ? (
+              ) : detailedItem.item_type === 'FOUND' && hasSecretQuestion ? (
                 <div className="details-claim-cta">
                   <div className="cta-text">
                     <h4>Is this your missing item?</h4>
-                    <p>Answer dynamic AI verification questions to confirm your ownership and claim this product.</p>
+                    <p>Answer the founder&apos;s secret verification question to confirm your ownership and claim this item.</p>
                   </div>
-                  <button className="btn-cta-claim" onClick={handleSwitchToClaim}>
+                  <button type="button" className="btn-cta-claim" onClick={handleSwitchToClaim}>
                     <span>Claim Ownership </span>
                     <ArrowRight size={15} />
                   </button>

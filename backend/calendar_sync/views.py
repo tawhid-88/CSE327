@@ -82,6 +82,8 @@ def _event_or_404(user, pk) -> CalendarEvent:
 class EventListView(APIView):
     """GET/POST /api/calendar/events/"""
 
+    permission_classes = [IsAuthenticated]
+
     def post(self, request):
         serializer = EventCreateSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
@@ -119,6 +121,7 @@ class EventListView(APIView):
 class SyncedEventsView(ListAPIView):
     """GET /api/calendar/events/synced/ : recent events that came from announcements (paginated)."""
 
+    permission_classes = [IsAuthenticated]
     serializer_class = CalendarEventSerializer
     pagination_class = SmallPagination
 
@@ -134,6 +137,8 @@ class SyncedEventsView(ListAPIView):
 
 class EventDetailView(APIView):
     """GET / PATCH /api/calendar/events/<id>/"""
+
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, pk):
         event = _event_or_404(request.user, pk)
@@ -154,6 +159,7 @@ class EventDetailView(APIView):
 class EventDecisionView(APIView):
     """POST /api/calendar/events/<id>/confirm/  or  /reject/  : the review workflow."""
 
+    permission_classes = [IsAuthenticated]
     decision = None  # "confirm" | "reject"
 
     def post(self, request, pk):
@@ -174,6 +180,8 @@ class EventDecisionView(APIView):
 
 class SourceDetailView(APIView):
     """GET /api/calendar/sources/<announcement id>/"""
+
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, pk):
         announcement = Announcement.objects.filter(pk=pk).first()
@@ -240,6 +248,7 @@ def _read_announcement(request) -> tuple[AnnouncementInput, str]:
 class _AIView(APIView):
     """Shared behaviour for endpoints that may call the AI: rate limit + uniform error mapping."""
 
+    permission_classes = [IsAuthenticated]
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "ai_extraction"
 
@@ -456,6 +465,8 @@ class AnnouncementImportView(_AIView):
 class SyncStatusView(APIView):
     """GET /api/calendar/sync/status/ : what is configured, and what happened recently."""
 
+    permission_classes = [IsAuthenticated]
+
     def get(self, request):
         recent = (
             Announcement.objects.filter(owner=request.user)
@@ -479,6 +490,8 @@ class SyncStatusView(APIView):
 
 
 class _DemoOnly(APIView):
+    permission_classes = [IsAuthenticated]
+
     def initial(self, request, *args, **kwargs):
         super().initial(request, *args, **kwargs)
         if not settings.CALENDAR_DEMO_MODE:

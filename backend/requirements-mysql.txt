@@ -1,2 +1,0 @@
-# Only needed when DB_ENGINE=mysql. On Linux you first need: sudo apt install libmysqlclient-dev pkg-config build-essential
-mysqlclient>=2.2

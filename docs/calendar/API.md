@@ -12,8 +12,8 @@ Errors: `{ "detail": "...", "code": "..." }` (or DRF field errors for 400 valida
 | `PATCH /events/<id>/` | Edit `title, description, category, location, start_date, start_time, end_date, end_time`. |
 | `POST /events/<id>/confirm/` · `/reject/` | Review workflow (confirm needs a date). |
 | `GET /sources/<id>/` | Source announcement metadata (owner, or staff-published events). |
-| `POST /announcements/preview/` | Extract pasted text, an `.eml` file, or an image; **nothing saved**. Rate limited. |
-| `POST /announcements/import/` | Save extracted pasted text or `.eml` events; image requests require `confirmed=true` and reviewed `extracted_events`. Rate limited. |
+| `POST /announcements/preview/` | Extract pasted text, an `.eml` file, PDF, or image; **nothing saved**. Rate limited. |
+| `POST /announcements/import/` | Save extracted pasted text or `.eml` events; visual uploads require `confirmed=true` and reviewed `extracted_events`. Rate limited. |
 | `GET /sync/status/` | Text extraction backend, `image_vision_backend` (Ollama model), demo flag, `live_mailbox_sync` (always false), last 10 imports. |
 | `POST /sync/demo/` · `GET /sync/samples/` | Simulated sample sync / sample emails (only when `CALENDAR_DEMO_MODE=true`, else 404). |
 
@@ -41,18 +41,18 @@ POST /api/calendar/announcements/import/        (JSON text, or multipart with em
 → 201 { "status":"imported","announcement_id":12,"imported":1,"skipped_duplicates":0,"needs_review":0,
         "duplicate_announcement":false,"no_event_reason":"","events":[ … ] }
 ```
-Image requests use multipart form data with an `image_file` field containing `.png`, `.jpg`, or `.jpeg` (maximum 10 MB). Ollama sends the image to the configured Qwen3-VL model and returns a validated JSON event shape; Gemini is not used for image imports. The image is not stored in the database. Preview never saves. Image imports save only when `confirmed=true` and contain reviewed `extracted_events`; the server revalidates fields and uses existing deduplication. See the [project README](../../README.md) for Ollama installation, model download, and startup instructions.
+Visual uploads use multipart form data with an `image_file` field containing `.pdf`, `.png`, `.jpg`, or `.jpeg` (maximum 10 MB). PDFs are limited to 20 pages and use local PyMuPDF text extraction plus Tesseract OCR for scanned pages; they do not call Ollama or Gemini. PNG/JPG uploads use the configured local Ollama Qwen3-VL model. Uploaded files are not stored in the database. Preview never saves. Visual uploads save only when `confirmed=true` and contain reviewed `extracted_events`; the server revalidates fields and uses existing deduplication. See the [project README](../../README.md) for PDF OCR and Ollama setup.
 
 Re-sending the same message → `200 { "status":"duplicate","duplicate_announcement":true,"imported":0,"skipped_duplicates":1 }`.
 A message with no event → `200 { "status":"no_events","no_event_reason":"…" }`.
 
 | Status | Meaning |
 |---|---|
-| 400 | Invalid input, bad `.eml`/image, missing image confirmation, or invalid reviewed event. |
+| 400 | Invalid input, bad `.eml`/visual upload, missing confirmation, or invalid reviewed event. |
 | 403 | Not allowed (e.g. non-staff publishing university-wide). |
 | 404 | Not found or belongs to someone else. |
 | 413 | Upload too large (`file_too_large`). |
 | 429 | Rate limited (`rate_limited`). |
-| 502 | Malformed model response or extraction service error. |
-| 503 | Ollama unavailable/model missing, text extraction not configured, quota exhausted, or database unavailable. |
-| 504 | Extraction request timed out. |
+| 502 | Malformed model response, OCR failure, or extraction service error. |
+| 503 | Ollama unavailable/model missing, Tesseract unavailable, text extraction not configured, quota exhausted, or database unavailable. |
+| 504 | Model or OCR request timed out. |

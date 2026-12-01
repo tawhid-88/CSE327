@@ -15,8 +15,10 @@ CSE327/
 │   ├── accounts/                   # Auth & User management (Google OAuth + Session auth)
 │   ├── ai_guidance/                # Gemini-powered advising chat, memory & folders
 │   ├── calendar_sync/              # Academic calendar, notice extraction & Gmail sync
+│   ├── community/                  # Campus community posts and polls
 │   ├── lost_found/                 # Lost & Found listings with perceptual image hashing
 │   ├── item_details/               # Item details & ownership verification hook
+│   ├── pabx_directory/             # University phone extension directory
 │   ├── campusconnect_backend/      # Unified Django settings, CORS, and URL routing
 │   ├── requirements.txt            # Unified Python dependencies
 │   └── manage.py
@@ -27,8 +29,10 @@ CSE327/
 │   │   │   ├── accounts/           # Login, Signup, AuthContext, Password resets
 │   │   │   ├── ai-guidance/        # Interactive AI chat interface & memory settings
 │   │   │   ├── calendar/           # Month/Week view, event create & announcement import
+│   │   │   ├── community/          # Community feed and polls
 │   │   │   ├── home/               # Portal dashboard & quick launch cards
 │   │   │   ├── lost-found/         # Item feed, report modals, similarity match desk
+│   │   │   ├── pabx/               # University phone extension directory
 │   │   │   └── shell/              # Global AppShell navbar & user profile card
 │   │   ├── components/             # Reusable UI components (modals, cards)
 │   │   ├── shared/                 # API client & auth utilities
@@ -46,7 +50,7 @@ CSE327/
 
 ## 🚀 2. How to Run Locally
 
-Run the commands from the `CSE327` project root. If your terminal starts at `C:\Users\User\Desktop\new campus`, first run `cd .\CSE327`. Keep the backend and frontend terminals open while developing. Copy-ready Windows PowerShell instructions are also in [dummy_commands.txt](dummy_commands.txt).
+Run the commands from the `CSE327` project root. If your terminal starts in its parent folder, first run `cd .\CSE327`. Keep the backend and frontend terminals open while developing.
 
 ### Before starting: local extraction tools
 
@@ -149,12 +153,12 @@ Open your browser at **`http://localhost:5174/`** (or `http://localhost:5173/`).
 
 ### Extract events from a poster or timetable
 
-1. Make sure Ollama is running and `ollama list` shows `qwen3-vl:2b-instruct`.
+1. For scanned PDFs, install Tesseract OCR; searchable PDFs do not need it. PDF extraction is local and does not use Ollama or an AI model. For PNG/JPG images, make sure Ollama is running and `ollama list` shows `qwen3-vl:2b-instruct`.
 2. In Calendar, choose **Import announcement** → **Upload PDF/image** and select a PDF or PNG/JPEG poster or timetable (maximum 10 MB; PDFs may contain up to 20 pages).
 3. Click **Extract & Review**, then review, edit, add, or remove events. Check events marked for review carefully. If a row lists several possible class-time slots, choose the correct start and end times before confirming; the app will not guess or create duplicates for every slot.
 4. Click **Confirm / Add to Calendar** to save all remaining reviewed events together. Extraction alone never saves events.
 
-If extraction fails, check that Ollama is reachable at `http://localhost:11434` and that the configured model name matches `ollama list`. See [the calendar API guide](docs/calendar/API.md) for request details.
+If image extraction fails, check that Ollama is reachable at `http://localhost:11434` and that the configured model name matches `ollama list`. For scanned PDFs, check that Tesseract and the required language data are installed. See [the calendar API guide](docs/calendar/API.md) for request details.
 
 ---
 

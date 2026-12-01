@@ -266,8 +266,8 @@ describe("import dialog", () => {
 
     expect(await within(dialog).findByText("CSE327 Software Engineering")).toBeInTheDocument();
     expect(await within(dialog).findByText("CSE332 Computer Networks")).toBeInTheDocument();
-    expect(within(dialog).getByText(/time depends on the course's schedule/)).toBeInTheDocument();
-    expect(within(dialog).getByText(/low model confidence/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/time is uncertain; verify the correct slot/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/low extraction confidence/)).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole("button", { name: "Confirm / Add events to Calendar" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent(/several possible time slots/);
     expect(api.importAnnouncement).not.toHaveBeenCalled();

@@ -48,6 +48,8 @@ INSTALLED_APPS = [
     'item_details',
     'ai_guidance',
     'calendar_sync',
+    'pabx_directory',
+    'community',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'

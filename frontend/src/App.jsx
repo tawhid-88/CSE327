@@ -11,11 +11,12 @@ import {
   WaitForIdPage,
 } from './features/accounts';
 import { AIGuidance } from './features/ai-guidance';
-import { HomePage } from './features/home';
+import { CommunityPage } from './features/community';
 import { CalendarPage } from './features/calendar';
 import { LostFoundPage } from './features/lost-found';
 import { ProfilePage } from './features/profile';
 import { UserAdminPage } from './features/user-admin';
+import { PabxDirectoryPage } from './features/pabx';
 import { AppShell } from './features/shell';
 
 export default function App() {
@@ -32,12 +33,13 @@ export default function App() {
         <Route path="/waiting-for-id" element={<WaitForIdPage />} />
 
         {/* CampusConnect Application routes */}
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<CommunityPage />} />
         <Route path="/ai-guidance" element={<AIGuidance />} />
         <Route path="/lost-found" element={<LostFoundPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/manage-users" element={<UserAdminPage />} />
         <Route path="/calendar" element={<AppShell><CalendarPage /></AppShell>} />
+        <Route path="/pabx" element={<PabxDirectoryPage />} />
 
         {/* Catch-all redirect to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />

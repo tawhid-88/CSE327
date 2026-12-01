@@ -15,7 +15,7 @@ from .categories import EventCategory
 from .models import Announcement, CalendarEvent
 from .permissions import can_edit_event
 from .services.dates import (
-    combine_local, last_local_date_str, local_date_str, local_midnight, local_time_str, to_local,
+    calendar_tz, combine_local, last_local_date_str, local_date_str, local_midnight, local_time_str, to_local,
 )
 
 MAX_RANGE_DAYS = 100
@@ -238,7 +238,9 @@ class AnnouncementInputSerializer(serializers.Serializer):
     sender_name = serializers.CharField(max_length=255, required=False, allow_blank=True, default="")
     sender_email = serializers.EmailField(required=False, allow_blank=True, default="")
     # Naive datetimes are interpreted in the calendar zone (Asia/Dhaka) by DRF.
-    received_at = serializers.DateTimeField(required=False, allow_null=True, default=None)
+    received_at = serializers.DateTimeField(
+        required=False, allow_null=True, default=None, default_timezone=calendar_tz()
+    )
     body = serializers.CharField(
         max_length=settings.ANNOUNCEMENT_MAX_CHARS, required=False, allow_blank=True, default=""
     )
