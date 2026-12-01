@@ -1,0 +1,1463 @@
+{
+  "source": "North South University PABX Directory (Last Update: 15 November, 2026)",
+  "departments": [
+    {
+      "name": "Board of Trustees (BOT)",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mr. Aziz Al Kaiser", "designation": "Chairman", "extension_number": "" },
+        { "name": "Mr. Khalid Mohammad Sharif", "designation": "Secretary", "extension_number": "1015" },
+        { "name": "Mr. Jahidul Islam", "designation": "Senior Officer", "extension_number": "1005" },
+        { "name": "Ms. Rabita Binte Nur", "designation": "Officer (PS to Chairman)", "extension_number": "6111" },
+        { "name": "Ms. Jannatul Ferdous", "designation": "Officer", "extension_number": "6444" },
+        { "name": "BOT Office-Front Desk", "designation": "Front Desk", "extension_number": "6222" },
+        { "name": "Office Room-BOT Level-8", "designation": "Office Room", "extension_number": "1030" },
+        { "name": "Meeting Room", "designation": "BOT Meeting Room", "extension_number": "6301" }
+      ]
+    },
+    {
+      "name": "Office of the Vice-Chancellor",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Professor Abdul Hannan Chowdhury", "designation": "Vice-Chancellor", "extension_number": "1050" },
+        { "name": "Professor Abdul Hannan Chowdhury", "designation": "Vice-Chancellor (Direct)", "extension_number": "1051" },
+        { "name": "Mr. Taskin Shakib", "designation": "Executive Assistant to the VC", "extension_number": "1052" },
+        { "name": "Md. Tanvir Hossain", "designation": "Asst. to the VC (Financial Affairs)", "extension_number": "1054" },
+        { "name": "Secretary to the VC", "designation": "Secretary to the VC", "extension_number": "1056" },
+        { "name": "Mr. Syed Fardin Amin", "designation": "Senior Coordination Officer", "extension_number": "1055" },
+        { "name": "Mr. Ruman Sarwar", "designation": "Officer", "extension_number": "1058" },
+        { "name": "Md. Sirajul Islam", "designation": "Record Assistant", "extension_number": "1057" },
+        { "name": "Conference Room", "designation": "VC Conference Room", "extension_number": "1063" },
+        { "name": "Syndicate Hall", "designation": "Syndicate Hall", "extension_number": "1068" }
+      ]
+    },
+    {
+      "name": "Office of the Pro Vice-Chancellor",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Professor Nasar U. Ahmed", "designation": "Pro Vice-Chancellor", "extension_number": "1100" },
+        { "name": "Mr. Labib Mahmud", "designation": "Executive Assistant to the Pro-V.C", "extension_number": "6884" },
+        { "name": "Mr. Masum Al Mamun", "designation": "Senior Coordination Officer", "extension_number": "1104" },
+        { "name": "Md. Azizur Rahman", "designation": "Record Assistant", "extension_number": "6885" }
+      ]
+    },
+    {
+      "name": "Office of the Treasurer",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Professor Abdur Rob Khan", "designation": "Treasurer", "extension_number": "1121/1120" },
+        { "name": "Secretary to the Treasurer", "designation": "Secretary to the Treasurer", "extension_number": "1122" },
+        { "name": "Mr. Prodip Kumar Sarker", "designation": "Officer", "extension_number": "1123" }
+      ]
+    },
+    {
+      "name": "Office of Research - NSU",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. Norman K. Swazo", "designation": "Director, OR-NSU", "extension_number": "1070" },
+        { "name": "Mr. Mostafizur Rahman", "designation": "Senior Officer", "extension_number": "6465" },
+        { "name": "Mr. Md. Tahsinul Haque", "designation": "Officer (Secretary)", "extension_number": "6464" },
+        { "name": "Mr. Debanjan Gobinda Biswas", "designation": "Assistant Officer", "extension_number": "6920" }
+      ]
+    },
+    {
+      "name": "Economics Research Platform (ERP)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. A. K. M Atiqur Rahman", "designation": "Director, ERP", "extension_number": "6340" },
+        { "name": "ERP Office Desk", "designation": "Office Desk", "extension_number": "6341" }
+      ]
+    },
+    {
+      "name": "IQAC Office",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Dr. Halimur R. Khan", "designation": "Director", "extension_number": "1053" },
+        { "name": "Dr. Selim Reza", "designation": "Coordinator", "extension_number": "6851" },
+        { "name": "Ms. Hamida Mosharraf Moniea", "designation": "Coordinator", "extension_number": "6334" },
+        { "name": "Ms. Marzia Begum", "designation": "Senior Officer", "extension_number": "6028" }
+      ]
+    },
+    {
+      "name": "IRC Office",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. Farook M. Sheikh", "designation": "Director", "extension_number": "6900" },
+        { "name": "Md. Zakaria Mahmud Chowdhury", "designation": "Officer", "extension_number": "6460" },
+        { "name": "IRC-1", "designation": "IRC Desk 1", "extension_number": "6461" },
+        { "name": "IRC-2", "designation": "IRC Desk 2", "extension_number": "6462" }
+      ]
+    },
+    {
+      "name": "Office of the External Affairs",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Dr. Cynthia Mckinney", "designation": "Director", "extension_number": "1075" },
+        { "name": "Dr. Hasanuzzaman", "designation": "Assistant Director", "extension_number": "1061" },
+        { "name": "Mr. Sk. Fardin Yaman", "designation": "Senior Alumni Affairs Officer", "extension_number": "1064" },
+        { "name": "Ms. Samina Alam Miti", "designation": "Senior International Affairs Officer", "extension_number": "6029" },
+        { "name": "Ms. Tasnia Azmeri Madiha", "designation": "Senior Coordination Officer", "extension_number": "6025" },
+        { "name": "Mr. Md. Hafiz Uzzaman", "designation": "Assistant Officer", "extension_number": "6023" },
+        { "name": "Alumni Information Desk", "designation": "Information Desk", "extension_number": "6026" },
+        { "name": "Record Assistant", "designation": "Record Assistant", "extension_number": "6027" }
+      ]
+    },
+    {
+      "name": "Public Relations Office (PRO)",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mr. Syed Mansur Hashim", "designation": "Director", "extension_number": "1060" },
+        { "name": "Ms. Zarin Tasnim", "designation": "Assistant Director", "extension_number": "6030" },
+        { "name": "Mr. Md. Faijullah", "designation": "Assistant Director", "extension_number": "6467" },
+        { "name": "Ms. Jasmin Juthy", "designation": "Asst. Public Relation Officer", "extension_number": "1069" },
+        { "name": "Mr. Md. Nakib Hasan", "designation": "Assistant Officer", "extension_number": "6865" },
+        { "name": "PR Office-Helpdesk", "designation": "Helpdesk", "extension_number": "6466" }
+      ]
+    },
+    {
+      "name": "Office of the Graduate Studies",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. M. Nurul Islam", "designation": "Director", "extension_number": "1077" },
+        { "name": "Ms. Susmita Halder", "designation": "Officer", "extension_number": "6463" },
+        { "name": "Ms. Keya Akter", "designation": "Assistant Officer", "extension_number": "6777" },
+        { "name": "Ms. Anika Tasnim Rodela", "designation": "Assistant Officer", "extension_number": "6778" },
+        { "name": "Mr. Ahanaf Tahmid", "designation": "Assistant Officer", "extension_number": "6779" },
+        { "name": "Graduate Studies Office", "designation": "Front Desk", "extension_number": "1062" }
+      ]
+    },
+    {
+      "name": "Center for Social Impact and Sustainability (CSIS)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. Sharif Nurul Ahkam", "designation": "Director", "extension_number": "6880/1072" },
+        { "name": "Ms. Shabnin Rahman Shorna", "designation": "Coordinator, CSIS", "extension_number": "6445" },
+        { "name": "Ms. Afsana Arob Laboni", "designation": "Administrative Officer", "extension_number": "6447" },
+        { "name": "Ms. Sartaj Zaman", "designation": "Officer", "extension_number": "6446" }
+      ]
+    },
+    {
+      "name": "Dean Office, School of Business and Economics (SBE)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. AKM Atiqur Rahman", "designation": "Dean, SBE", "extension_number": "1700" },
+        { "name": "Dr. Muhammad Faisol Chowdhury", "designation": "Director, BBA Program", "extension_number": "1702" },
+        { "name": "Ms. Jesmin Parvin", "designation": "Senior Officer", "extension_number": "1792" },
+        { "name": "Ms. Ferdhousi Rahman", "designation": "Officer", "extension_number": "1774" },
+        { "name": "Md. Saiful Islam", "designation": "Officer", "extension_number": "6303" },
+        { "name": "Mr. Neaz Mohammad", "designation": "Assistant Officer", "extension_number": "6304" },
+        { "name": "Ms. Tawhida Nasrin", "designation": "Assistant Officer", "extension_number": "6302" },
+        { "name": "SBE Helpdesk", "designation": "Helpdesk", "extension_number": "1793" }
+      ]
+    },
+    {
+      "name": "Dean Office, School of Engineering and Physical Sciences (SEPS)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Md. Shazzad Hosain", "designation": "Dean, SEPS", "extension_number": "1500" },
+        { "name": "Ms. Nurjahan Begum", "designation": "Senior Officer", "extension_number": "1536" }
+      ]
+    },
+    {
+      "name": "Dean Office, School of Health & Life Sciences (SHLS)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Dipak Kumar Mitra", "designation": "Dean, SHLS", "extension_number": "1900" },
+        { "name": "Ms. Humayra Alam Mouly", "designation": "Department Secretary", "extension_number": "6230" },
+        { "name": "Office of Dean SHLS", "designation": "Dean Office", "extension_number": "1926" }
+      ]
+    },
+    {
+      "name": "Dean Office, School of Humanities & Social Sciences (SHSS)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Md. Rizwanul Islam", "designation": "Dean, SHSS", "extension_number": "2000" },
+        { "name": "Ms. Afsana Pervin", "designation": "Senior Officer", "extension_number": "1816" }
+      ]
+    },
+    {
+      "name": "MBA & EMBA Programs",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Nazlee Siddiqui", "designation": "Director", "extension_number": "1701" },
+        { "name": "Mr. Md. Mahbubul Alam", "designation": "Deputy Director", "extension_number": "1763" },
+        { "name": "Mr. Shahedul Haq Khan Majlish", "designation": "Senior Officer", "extension_number": "1764" },
+        { "name": "Mr. Jawhar Lal Dhar", "designation": "Officer", "extension_number": "1760" },
+        { "name": "Mr. Ahmed Imran", "designation": "Assistant Officer", "extension_number": "6307" },
+        { "name": "Ms. Nahida Arafat", "designation": "Assistant Officer", "extension_number": "6309" },
+        { "name": "MBA & EMBA Help Desk", "designation": "Help Desk", "extension_number": "6306" },
+        { "name": "Part-time Faculty", "designation": "Faculty Room", "extension_number": "6110" }
+      ]
+    },
+    {
+      "name": "Office of the Student Affairs",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Mr. Iqbalur Rahman Rokon", "designation": "Director, Student Affairs", "extension_number": "1260" },
+        { "name": "Mr. A.K.M. Motaher Hossain", "designation": "Assistant Director", "extension_number": "1205" },
+        { "name": "Mr. Kazmee Al Faruk Chowdhury", "designation": "Officer", "extension_number": "1261" },
+        { "name": "Ms. Shymun Nahar Shupta", "designation": "Assistant Officer", "extension_number": "6495" },
+        { "name": "Mr. Shepon Chowdhury", "designation": "Assistant Officer", "extension_number": "6790" },
+        { "name": "Ms. Nujhat Nawer Khan", "designation": "Assistant Officer", "extension_number": "6789" }
+      ]
+    },
+    {
+      "name": "Office of the Legal Affairs",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mr. Ahmed Iqbal Parvez", "designation": "Director", "extension_number": "6999" },
+        { "name": "Mr. Monjur Khaled Tipu", "designation": "Officer (Legal)", "extension_number": "6901" }
+      ]
+    },
+    {
+      "name": "Office of the Controller of Examinations",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Dr. K.M.A. Salam", "designation": "Controller of Examinations", "extension_number": "2210" },
+        { "name": "Ms. Nyma Pervin", "designation": "Assistant Director", "extension_number": "2211" },
+        { "name": "Mr. Md. Faruquzzaman", "designation": "Asst. Controller of Examinations", "extension_number": "2213" },
+        { "name": "Mr. Md. Imtiaz Hossain Fahad", "designation": "Officer", "extension_number": "2215" },
+        { "name": "Ms. Jannatul Mawa", "designation": "Officer", "extension_number": "6032" },
+        { "name": "Mr. Md. Alfaz Uddin", "designation": "Officer", "extension_number": "6034" },
+        { "name": "Ms. Farnaz Sharmee", "designation": "Officer", "extension_number": "6022" },
+        { "name": "Ms. Ahasan Parveen", "designation": "Officer", "extension_number": "6915" },
+        { "name": "Mr. Basudev Roy", "designation": "Assistant Officer", "extension_number": "6031" },
+        { "name": "Mr. Md. Mohaiminul Islam", "designation": "Record Assistant", "extension_number": "6033" },
+        { "name": "Front Desk", "designation": "Controller of Examinations Front Desk", "extension_number": "6830" }
+      ]
+    },
+    {
+      "name": "Proctor Office",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Dr. Md. Abdul Khaleque", "designation": "Proctor", "extension_number": "1140" },
+        { "name": "Mr. Meshbaul Hassan Chowdhury", "designation": "Assistant Proctor", "extension_number": "1141" },
+        { "name": "Ms. Tahmina Yasmin", "designation": "Assistant Proctor", "extension_number": "1141" },
+        { "name": "Mr. Syed Imamuzzaman", "designation": "Assistant Proctor", "extension_number": "1141" },
+        { "name": "Ms. Nazmun Nahar", "designation": "Assistant Proctor", "extension_number": "1141" },
+        { "name": "Mr. Rifat Ahmed Hassan", "designation": "Assistant Proctor", "extension_number": "1141" },
+        { "name": "Mr. Syed Iftekharul Huq", "designation": "Assistant Proctor", "extension_number": "1141" },
+        { "name": "Mr. Saleheen S. Ahmed", "designation": "Assistant Proctor", "extension_number": "1141" },
+        { "name": "Mr. Rakib Ahmed", "designation": "Senior Officer", "extension_number": "1142" },
+        { "name": "Ms. Sadia Sultana Hridi", "designation": "Senior Officer", "extension_number": "6767" },
+        { "name": "Proctor Office Front Desk", "designation": "Front Desk", "extension_number": "6768" }
+      ]
+    },
+    {
+      "name": "Counseling and Wellbeing Center",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Mr. Mohammad Shaphawat Hossain", "designation": "Senior Student Counselor", "extension_number": "1245" },
+        { "name": "Ms. Masuma Akter Sumi", "designation": "Student Counselor", "extension_number": "6021" },
+        { "name": "Mr. Saidul Islam", "designation": "Assistant Student Counselor", "extension_number": "6016" },
+        { "name": "Ms. Niger Sultana", "designation": "Assistant Student Counselor", "extension_number": "6017" },
+        { "name": "Ms. Umme Sulaim", "designation": "Assistant Student Counselor", "extension_number": "6020" },
+        { "name": "NSU-CWC", "designation": "Counseling & Wellbeing Desk", "extension_number": "6019" }
+      ]
+    },
+    {
+      "name": "Registrar's Office",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Dr. Ahmed Tazmeen", "designation": "Registrar", "extension_number": "1161" },
+        { "name": "Ms. Sonia Hossain", "designation": "Assistant Registrar", "extension_number": "1164" },
+        { "name": "Mr. Mohiuddin Ahmed", "designation": "Senior Officer", "extension_number": "1163" },
+        { "name": "Ms. Tahsin Sarwat", "designation": "Senior Officer", "extension_number": "6476" },
+        { "name": "Ms. Kaniz Fatima", "designation": "Officer", "extension_number": "1165" },
+        { "name": "Ms. Umme Salma Papia", "designation": "Officer", "extension_number": "1169" },
+        { "name": "Ms. Masuda Khanam", "designation": "Officer", "extension_number": "1167" },
+        { "name": "Ms. Sonia Mahbub", "designation": "Officer", "extension_number": "6024" },
+        { "name": "Ms. Zenifer Haque Ria", "designation": "Officer", "extension_number": "1166" },
+        { "name": "Mr. Mohammad Yeasin Arafat", "designation": "Officer", "extension_number": "6035" },
+        { "name": "Ms. Mohsina Ferdous Ananya", "designation": "Officer", "extension_number": "6478" },
+        { "name": "Mr. Golam Morshad", "designation": "Assistant Officer", "extension_number": "6477" },
+        { "name": "Ms. Marufa Akter", "designation": "Assistant Officer", "extension_number": "6474" },
+        { "name": "Mr. Md. Kawsar Alam", "designation": "Assistant Officer", "extension_number": "6910" },
+        { "name": "Ms. Mousume", "designation": "Record Assistant", "extension_number": "6475" },
+        { "name": "Information Desk-1", "designation": "Information Desk", "extension_number": "5004" },
+        { "name": "Information Desk-2", "designation": "Information Desk", "extension_number": "5002" },
+        { "name": "NSU Information Desk", "designation": "Hotline (Pilot Number)", "extension_number": "5000" }
+      ]
+    },
+    {
+      "name": "Faculty HR Office",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mr. A.K.M. Mahfuzur Rahman", "designation": "Deputy Director", "extension_number": "1106" },
+        { "name": "Ms. Khaleda Akter", "designation": "Senior Officer", "extension_number": "6891" },
+        { "name": "Mr. Samiul Islam", "designation": "Senior Officer", "extension_number": "1222" },
+        { "name": "Mr. Mehedi Hasan", "designation": "Senior Officer", "extension_number": "6868" },
+        { "name": "Mr. Rajdip Das", "designation": "Officer", "extension_number": "6892" },
+        { "name": "Mr. Ashraful Islam", "designation": "Officer", "extension_number": "6486" },
+        { "name": "Mr. AKM Zulquer Nain", "designation": "Assistant Officer", "extension_number": "1107" },
+        { "name": "Record Assistant", "designation": "Record Assistant", "extension_number": "6890" }
+      ]
+    },
+    {
+      "name": "Office of Admissions",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Director, Office of Admissions", "designation": "Director", "extension_number": "1180" },
+        { "name": "Mr. Md. Modasser Hossain", "designation": "Assistant Director", "extension_number": "1181" },
+        { "name": "Mr. Md. Golam Mustafa", "designation": "Assistant Officer", "extension_number": "6300" },
+        { "name": "UG Admissions HelpLine", "designation": "Admissions Helpline", "extension_number": "4001" },
+        { "name": "Admission Office", "designation": "Office Desk", "extension_number": "6299" }
+      ]
+    },
+    {
+      "name": "Department of Administration",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Brig Gen (Rtd) Md Nurul Momen Khan", "designation": "Director, Administration", "extension_number": "1201" },
+        { "name": "Mr. Md. Abdus Shaheed", "designation": "Deputy Director (A & L)", "extension_number": "1203" },
+        { "name": "Wing Commander (Retd.) Erfanul Azim", "designation": "Chief of Security", "extension_number": "1207" },
+        { "name": "Mr. Md. Reaz Uddin", "designation": "Assistant Director", "extension_number": "1235" },
+        { "name": "Mr. Mohammad Zahurul Hoque", "designation": "Assistant Director", "extension_number": "1213" },
+        { "name": "Mr. Md. Shahin Hossain", "designation": "Assistant Director", "extension_number": "1208" },
+        { "name": "Squadron Leader Kamrunnahar Khan (Retd)", "designation": "Deputy Chief of Security", "extension_number": "6812" },
+        { "name": "Dr. Khondoker Rakibul Hoque", "designation": "Medical Officer", "extension_number": "1210" },
+        { "name": "Dr. Al Beri Afifa Shifat", "designation": "Medical Officer", "extension_number": "1211" },
+        { "name": "Mr. Mohammad Navid Haque Chowdhury", "designation": "Senior Officer", "extension_number": "1250" },
+        { "name": "Mr. Md. Billal Hossain", "designation": "Senior Officer", "extension_number": "1232" },
+        { "name": "Mr. Md. Shah Alam Amin", "designation": "Administrative Officer", "extension_number": "6813" },
+        { "name": "Mr. S. M. Atiqul Islam", "designation": "Administrative Officer", "extension_number": "6473" },
+        { "name": "Mr. Md. Anowar Hossen", "designation": "Inventory Officer", "extension_number": "6038" },
+        { "name": "Mr. Mohammad Koushik Akhtar", "designation": "Personnel Officer", "extension_number": "6037" },
+        { "name": "Mr. Md. Nazrul Islam", "designation": "Administrative Officer", "extension_number": "6809" },
+        { "name": "Mr. Md. Masbaur Rahman", "designation": "Inventory Officer", "extension_number": "6036" },
+        { "name": "Mr. Md. Nabil Barket", "designation": "Assistant Administrative Officer", "extension_number": "6808" },
+        { "name": "Mr. Md. Ferdous Ahamed", "designation": "Assistant Officer", "extension_number": "6814" },
+        { "name": "Mr. Md. Nasrul Islam", "designation": "Store Keeper", "extension_number": "1226" },
+        { "name": "Mr. Md. Sohel Rana", "designation": "Store Assistant", "extension_number": "6468" },
+        { "name": "Mr. Md. Nayem Hossain", "designation": "Store Assistant", "extension_number": "6904" },
+        { "name": "Mr. Ajoy Chandra Ray", "designation": "Store Assistant", "extension_number": "6905" },
+        { "name": "Inventory Store #02", "designation": "Inventory Store", "extension_number": "6469" },
+        { "name": "Mr. Mustafizur Rahman", "designation": "Admin Assistant", "extension_number": "6210" },
+        { "name": "Dispatch Center (ADM L-1)", "designation": "Dispatcher", "extension_number": "1239" },
+        { "name": "NSU Bookshop", "designation": "NSU Bookshop", "extension_number": "1241" }
+      ]
+    },
+    {
+      "name": "Medical Center and Pathology Lab",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Dr. Khondoker Rakibul Hoque", "designation": "Medical Officer", "extension_number": "1210" },
+        { "name": "Dr. Al Beri Afifa Shifat", "designation": "Medical Officer", "extension_number": "1211" },
+        { "name": "Mr. Md. Mahiuddin Habibullah", "designation": "Medical Laboratory Technologist", "extension_number": "6895" },
+        { "name": "Mr. Md Aziz Hasan", "designation": "Medical Laboratory Technologist", "extension_number": "6895" },
+        { "name": "Ms. Mukta Akter Liza", "designation": "Medical Assistant", "extension_number": "6220" },
+        { "name": "Mr. Ropun Sarker", "designation": "Medical Assistant", "extension_number": "6810" },
+        { "name": "Ms. Arifa Sultana", "designation": "Medical Assistant", "extension_number": "6815" },
+        { "name": "Medical Center", "designation": "Medical Center Reception", "extension_number": "6220 / 6810" },
+        { "name": "Pathology Lab", "designation": "Pathology Lab", "extension_number": "6895" }
+      ]
+    },
+    {
+      "name": "Security Office",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Wing Commander (Retd.) Erfanul Azim", "designation": "Chief of Security", "extension_number": "1207" },
+        { "name": "Squadron Leader Kamrunnahar Khan (Retd)", "designation": "Deputy Chief of Security", "extension_number": "6812" },
+        { "name": "Security Office", "designation": "Security Control Office", "extension_number": "1231" },
+        { "name": "Security Desk-2", "designation": "Security Desk", "extension_number": "6042" },
+        { "name": "Security Gate -1", "designation": "Campus Gate 1", "extension_number": "6840" },
+        { "name": "Security Gate-3", "designation": "Campus Gate 3", "extension_number": "6850" },
+        { "name": "Security Gate-8", "designation": "Campus Gate 8", "extension_number": "6860" },
+        { "name": "Security Gate-9", "designation": "Campus Gate 9", "extension_number": "6870" },
+        { "name": "Car Parking", "designation": "NSU Security", "extension_number": "6844" }
+      ]
+    },
+    {
+      "name": "Office of the Internal Affairs",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mr. Borhan Uddin", "designation": "Director, Internal Affairs", "extension_number": "1270" },
+        { "name": "Deputy Director (Procurement)", "designation": "Deputy Director (Procurement)", "extension_number": "1204" },
+        { "name": "Mr. Md. Abull Basar", "designation": "Assistant Director", "extension_number": "6470" },
+        { "name": "Md. Abul Kalam Azad", "designation": "Senior Procurement Officer", "extension_number": "1209" },
+        { "name": "Mr. Aminus Sadat", "designation": "Senior Procurement Officer", "extension_number": "6471" },
+        { "name": "Mr. Nilon Talukdar", "designation": "Procurement Officer", "extension_number": "1246" },
+        { "name": "Mr. Mohiuddin Ahmed", "designation": "Procurement Officer", "extension_number": "6903" },
+        { "name": "Mr. Abu Wasim Omar Khan Chowdhury", "designation": "Procurement Officer", "extension_number": "6902" }
+      ]
+    },
+    {
+      "name": "Department of Planning & Development (PD)",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Project Director", "designation": "Project Director", "extension_number": "1240" },
+        { "name": "Mr. Md. Iqbal Mohiuddin Bhuiyan", "designation": "Senior Officer", "extension_number": "1219" },
+        { "name": "Mr. Md. Kamal Hossain", "designation": "Architect", "extension_number": "1249" },
+        { "name": "Mr. Mahbubur Rahman Khan", "designation": "Assistant Engineer (Civil)", "extension_number": "6817" },
+        { "name": "Mr. Md. Afzal Hossain", "designation": "Assistant Engineer (Electrical)", "extension_number": "1225" },
+        { "name": "Mr. Mohammad Rakibul Hassan", "designation": "Project Coordinator", "extension_number": "6807" }
+      ]
+    },
+    {
+      "name": "Department of Estate Affairs",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Lt Col Aziz Ahmed (Retd)", "designation": "Head of Estate Affairs", "extension_number": "6898" },
+        { "name": "Estate Office", "designation": "Estate Officer", "extension_number": "6818" }
+      ]
+    },
+    {
+      "name": "Department of Operation & Maintenance",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mr. A.S.M Shah Alam", "designation": "Director", "extension_number": "1202" },
+        { "name": "Mr. Sheikh Nazmul Tariq", "designation": "Deputy Director", "extension_number": "1220" },
+        { "name": "Mr. Saiful Azim", "designation": "Senior Mechanical Engineer", "extension_number": "1224" },
+        { "name": "Mr. Md. Reaz Uddin Chowdhury", "designation": "Engineer (Civil)", "extension_number": "1214" },
+        { "name": "Md. Sanwar Hossain Bhuiyan", "designation": "Engineer (Mechanical)", "extension_number": "6041" },
+        { "name": "Md. Helal Uddin", "designation": "Electrical Engineer", "extension_number": "6050" },
+        { "name": "Md. Ali Haider", "designation": "Assistant Mechanical Engineer", "extension_number": "1227" },
+        { "name": "Mr. Abu Baker Siddique", "designation": "Assistant Electrical Engineer", "extension_number": "1233 / 1251" },
+        { "name": "Engr. Satyajit Sarker", "designation": "Asst. Engineer Sound & Lighting", "extension_number": "6040" },
+        { "name": "Mr. Rejaul Haque", "designation": "Assistant Engineer Civil.", "extension_number": "6039" },
+        { "name": "Mr. Belayet Hossain", "designation": "Assistant Electrical Engineer", "extension_number": "1243" },
+        { "name": "Md. Kabil Hossain", "designation": "Sub-Asst. Engineer (Electrical)", "extension_number": "1243" },
+        { "name": "Md. Rashedul Hassan Choudhury", "designation": "Sub-Asst. Engineer (Electrical)", "extension_number": "1243" },
+        { "name": "Ms. Jannatul Ferdowshi", "designation": "Officer", "extension_number": "1229" },
+        { "name": "Mr. C.M. Zahed Iqbal", "designation": "Officer", "extension_number": "6472" },
+        { "name": "Mr. Hussain Muhammad Aman Ullah", "designation": "Assistant Officer", "extension_number": "6043" },
+        { "name": "Mr. Md. Jishan Ahmed", "designation": "Supervisor", "extension_number": "6816" },
+        { "name": "Utility Service Line", "designation": "Hotline (Helpdesk), Engineers", "extension_number": "1200" },
+        { "name": "Electricians Room (Admin L-2)", "designation": "Electricians Room (Admin L2)", "extension_number": "1238" },
+        { "name": "Chiller Plant Room", "designation": "Chiller / AC", "extension_number": "1228" },
+        { "name": "Gas Generator Room (Electrical)", "designation": "Electrical Support", "extension_number": "1243" },
+        { "name": "Fire Hydrant Pump, Basement-3", "designation": "Basement-3", "extension_number": "6804" },
+        { "name": "Water Pump House, Basement-3", "designation": "Basement-3", "extension_number": "6805" },
+        { "name": "Plumbing & Sanitary, Basement-3", "designation": "Basement-3", "extension_number": "6806" },
+        { "name": "STP, Basement-1", "designation": "Basement-1", "extension_number": "6819" },
+        { "name": "HVAC, Basement-3", "designation": "Basement-3", "extension_number": "6820" },
+        { "name": "CCTV Control Room", "designation": "Admin Level-1", "extension_number": "6906" },
+        { "name": "AUDI-801 (Mr. Mamun & Mr. Masud)", "designation": "Auditorium 801", "extension_number": "6802" },
+        { "name": "Main Auditorium (Mr. Mamun & Mr. Masud)", "designation": "Main Audi Control Room", "extension_number": "6803" },
+        { "name": "NSU Sports & Fitness Center", "designation": "Level-1 (Gym)", "extension_number": "6801" },
+        { "name": "Western Cleaning Office", "designation": "Basement-1", "extension_number": "6048" },
+        { "name": "SAC Class Room (Level 3)", "designation": "Class Support Staff", "extension_number": "6700" },
+        { "name": "SAC Class Room (Level 6)", "designation": "Class Support Staff", "extension_number": "6701" },
+        { "name": "NAC Class Room (Level 2)", "designation": "Class Support Staff", "extension_number": "6800" },
+        { "name": "NAC Class Room (Level 5)", "designation": "Class Support Staff", "extension_number": "6811" }
+      ]
+    },
+    {
+      "name": "Department of Finance & Accounts",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mohammad Syed Ahmed, FCA", "designation": "Director", "extension_number": "1301" },
+        { "name": "Mohammad Fokhrul Islam", "designation": "Assistant Director", "extension_number": "6483" },
+        { "name": "Md. Ramiz Uddin Khan", "designation": "Assistant Director", "extension_number": "1302" },
+        { "name": "Md. Saiful Islam", "designation": "Assistant Director", "extension_number": "1306" },
+        { "name": "Mr. Sushanta Kumar Sarker", "designation": "Assistant Director", "extension_number": "1307" },
+        { "name": "Md. Khorshed Alam", "designation": "Senior Accounts Officer", "extension_number": "6479" },
+        { "name": "Md. Nazmul Hossen Moral", "designation": "Senior Accounts Officer", "extension_number": "6480" },
+        { "name": "Md. Tanvir Ahmed Khan", "designation": "Senior Accounts Officer", "extension_number": "1309" },
+        { "name": "Md. Amin Sharif", "designation": "Accounts Officer", "extension_number": "1316" },
+        { "name": "Ms. Shilpi Ara Yeasmin", "designation": "Accounts Officer", "extension_number": "1310" },
+        { "name": "Mr. Mostafizur Rahman Chowdhury", "designation": "Accounts Officer", "extension_number": "6484" },
+        { "name": "Md. Maruf Al Mahmud", "designation": "Accounts Officer", "extension_number": "1311" },
+        { "name": "Mr. Yasin Bhuyan", "designation": "Accounts Officer", "extension_number": "1315" },
+        { "name": "Mr. S.M. Khalid Hossain", "designation": "Accounts Officer", "extension_number": "1317" },
+        { "name": "Ms. Nurzahan Monika", "designation": "Accounts Officer", "extension_number": "6481" },
+        { "name": "Md. Hossain Chowdhury", "designation": "Accounts Officer", "extension_number": "6482" },
+        { "name": "Mr. Shalla Uddin Chowdhury", "designation": "Assistant Accounts Officer", "extension_number": "6047" },
+        { "name": "Md. Zahirul Haque", "designation": "Record Assistant", "extension_number": "1312" },
+        { "name": "Help Desk Accounts & Finance", "designation": "Help Desk", "extension_number": "6485" }
+      ]
+    },
+    {
+      "name": "Department of Internal Audit",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Mr. Mohammad Alamgir Hossain", "designation": "Deputy Director", "extension_number": "1066" },
+        { "name": "Md. Nazmul Hossain", "designation": "Senior Officer", "extension_number": "1071" }
+      ]
+    },
+    {
+      "name": "NSU Library",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Dr. Md. Zahid Hossain Shoeb", "designation": "University Librarian", "extension_number": "1351" },
+        { "name": "Mr. M. M. Shoeb", "designation": "Sr. Assistant Librarian", "extension_number": "1352" },
+        { "name": "Mr. Md. Abdul Hakim", "designation": "Assistant Librarian", "extension_number": "1353" },
+        { "name": "Mr. Rajiv Mahmud", "designation": "Assistant Director, Library", "extension_number": "1363" },
+        { "name": "Ms. Dilruba Nasrin", "designation": "Senior Officer, Library", "extension_number": "6489" },
+        { "name": "Mr. Md. Tanveer Ahsan", "designation": "Senior Library Officer", "extension_number": "1357" },
+        { "name": "Mr. Md. Ziaur Rahman", "designation": "Library Officer", "extension_number": "1362" },
+        { "name": "Mr. Md. Remon Talukder", "designation": "Officer, Library", "extension_number": "6494" },
+        { "name": "Ms. Sumaiya Kainat Bintey Kohinoor", "designation": "Library Officer", "extension_number": "6496" },
+        { "name": "Mr. Md. Ashikuzzaman", "designation": "Library Officer", "extension_number": "6295" },
+        { "name": "Ms. Amrita Rani Dash", "designation": "Assistant Library Officer", "extension_number": "6499" },
+        { "name": "Ms. Sumaiya Khanam", "designation": "Assistant Library Officer", "extension_number": "6492" },
+        { "name": "Mr. Badhan Hubert Corraya", "designation": "Assistant Library Officer", "extension_number": "6497" },
+        { "name": "Mr. Abu Sadat Md. Sayem", "designation": "Assistant Library Officer", "extension_number": "6497" },
+        { "name": "Mr. Rifat Mahmud", "designation": "Assistant Library Officer", "extension_number": "6498" },
+        { "name": "Mr. Miron Khan", "designation": "Assistant Library Officer", "extension_number": "6493" },
+        { "name": "Md. Shofiqul Islam", "designation": "Record Assistant", "extension_number": "6491" },
+        { "name": "Library Circulation Desk", "designation": "Circulation Desk", "extension_number": "1360" },
+        { "name": "Cyber Center", "designation": "Library Cyber Center", "extension_number": "6498" },
+        { "name": "Reference Section", "designation": "Library Reference Section", "extension_number": "6497" },
+        { "name": "Top Mezzanine Section", "designation": "Library Section", "extension_number": "6493" },
+        { "name": "Study Hall", "designation": "Library Study Hall", "extension_number": "6490" }
+      ]
+    },
+    {
+      "name": "Office of Information Technology (IT)",
+      "category": "IT & Technical Services",
+      "contacts": [
+        { "name": "Mr. S.M. Faisal Mamun", "designation": "Director (In Charge)", "extension_number": "1444" },
+        { "name": "Mr. Animesh Kumar Sarker", "designation": "Co-ordinator, Hardware Eng.", "extension_number": "1403" },
+        { "name": "Mr. Ashraful Haq Sarker", "designation": "Deputy Systems Manager", "extension_number": "1409" },
+        { "name": "Mr. Md. Azim Ul Hoque", "designation": "Sr. Network Manager", "extension_number": "1404" },
+        { "name": "Mr. Md. Shawkat Hassan", "designation": "Assistant Director", "extension_number": "6000" },
+        { "name": "Ms. Tahmina Akter", "designation": "Department Secretary", "extension_number": "1417" }
+      ]
+    },
+    {
+      "name": "IT Helpdesk Service",
+      "category": "IT & Technical Services",
+      "contacts": [
+        { "name": "Mr. Md. Mujibar Rahman", "designation": "Senior IT Officer", "extension_number": "1406" },
+        { "name": "Mr. Mohammad Mohsin", "designation": "Senior IT Officer", "extension_number": "6001" },
+        { "name": "Mr. Md. Mosharaf Hossain", "designation": "Officer", "extension_number": "1407" },
+        { "name": "Mr. Tareq Bashar", "designation": "Assistant IT Officer", "extension_number": "1422" },
+        { "name": "Mr. Md. Rashidul Hasan", "designation": "Assistant IT Officer", "extension_number": "6013" },
+        { "name": "Mr. Md. Takbir Alam", "designation": "Assistant IT Officer", "extension_number": "6009" },
+        { "name": "Ms. Tazrin Rahman", "designation": "Assistant Officer", "extension_number": "6015" },
+        { "name": "Mr. Rajesh Barua", "designation": "IT Technician", "extension_number": "6014" },
+        { "name": "Mr. Md. Saiful Islam", "designation": "IT Technician", "extension_number": "6003" },
+        { "name": "Mr. Yeasin Arafat", "designation": "IT Technician", "extension_number": "6005" },
+        { "name": "IT Support Team", "designation": "IT Support", "extension_number": "6004" },
+        { "name": "RFID Print Zone", "designation": "Print Zone", "extension_number": "6897" },
+        { "name": "Student Helpdesk (Resource Center)", "designation": "Student Helpdesk", "extension_number": "1407" },
+        { "name": "IT Helpdesk", "designation": "Hotline Number", "extension_number": "1400" }
+      ]
+    },
+    {
+      "name": "Software Development Service",
+      "category": "IT & Technical Services",
+      "contacts": [
+        { "name": "Mr. Mahmudul Hasan", "designation": "Sr. Software Engineer", "extension_number": "1421" },
+        { "name": "Mr. Ishmam Haque", "designation": "Software Engineer", "extension_number": "6007" },
+        { "name": "Mr. Md. Nurul Momen", "designation": "Software Engineer", "extension_number": "6794" },
+        { "name": "Mr. Md. Tarek Hasan", "designation": "Software Engineer", "extension_number": "6008" },
+        { "name": "Mr. Maudud Ahmed", "designation": "Asst. Software Engineer", "extension_number": "6012" },
+        { "name": "Mr. A.M. Ishtiaque Hossain", "designation": "Asst. Software Engineer", "extension_number": "6795" },
+        { "name": "Mr. Iftekher Mahbub Rafi", "designation": "IT Officer", "extension_number": "6793" },
+        { "name": "Mr. Md. Mahbub Anam", "designation": "Software Assistant", "extension_number": "6896" }
+      ]
+    },
+    {
+      "name": "Web Development Service",
+      "category": "IT & Technical Services",
+      "contacts": [
+        { "name": "Mr. Md. Atiur Rahman", "designation": "Web Developer", "extension_number": "6799" },
+        { "name": "Mr. Khandaker Shoukatur Rahman", "designation": "Web Developer", "extension_number": "6010" },
+        { "name": "Mr. Md. Aktaruzzaman Razu", "designation": "IT Officer", "extension_number": "1214" },
+        { "name": "Mr. Fahmid Ahmed Chowdhury", "designation": "Web Designer", "extension_number": "6798" }
+      ]
+    },
+    {
+      "name": "Network, Telephone & Wi-Fi Service",
+      "category": "IT & Technical Services",
+      "contacts": [
+        { "name": "Mr. Md. Azim Ul Hoque", "designation": "Team Leader", "extension_number": "1404" },
+        { "name": "Mr. Surja Kumar Das", "designation": "IT Officer (PABX Maintenance)", "extension_number": "6006" },
+        { "name": "Mr. Md. Shahin Mia", "designation": "Technician (LAN & Electrical)", "extension_number": "" }
+      ]
+    },
+    {
+      "name": "Computer Hardware Maintenance Service",
+      "category": "IT & Technical Services",
+      "contacts": [
+        { "name": "Mr. Animesh Kumar Sarker", "designation": "Team Lead", "extension_number": "1403" },
+        { "name": "Ms. Kaniz Tamanna Afsari", "designation": "IT Officer", "extension_number": "1423" },
+        { "name": "Mr. Md. Shamim Reza", "designation": "IT Technician", "extension_number": "6002" },
+        { "name": "Mr. Tayel Rahman", "designation": "Support Staff", "extension_number": "6797" }
+      ]
+    },
+    {
+      "name": "PABX Operator",
+      "category": "IT & Technical Services",
+      "contacts": [
+        { "name": "Ms. Afroja Riffat Ara", "designation": "Officer (PABX)", "extension_number": "0" }
+      ]
+    },
+    {
+      "name": "Career and Placement Center (CPC)",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Dr Farzana Nahid", "designation": "Director", "extension_number": "1767" },
+        { "name": "Ms. Sharifa Tuz Jahan", "designation": "Officer", "extension_number": "6045" },
+        { "name": "Ms. Adiba Ibnat Bushra", "designation": "Department Secretary", "extension_number": "2124" },
+        { "name": "Mr. Abdul Ahad", "designation": "Assistant Officer (IT)", "extension_number": "6046" },
+        { "name": "Mr. Md. Shafiqul Haque Bhuiyan", "designation": "Assistant Officer", "extension_number": "2122" },
+        { "name": "Mohammad Salim", "designation": "Record Assistant", "extension_number": "6780" }
+      ]
+    },
+    {
+      "name": "Financial Aid Office",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Mr. Mohammad Shafiqul Islam", "designation": "Deputy Director", "extension_number": "6785" },
+        { "name": "Mr. Md. Raquibul Islam", "designation": "Senior Officer", "extension_number": "2183" },
+        { "name": "Mr. Nagib Niloy", "designation": "Assistant Officer", "extension_number": "6487" },
+        { "name": "Financial Aid Office", "designation": "Front Desk", "extension_number": "6018" },
+        { "name": "Mr. Abdul Kaium", "designation": "Record Assistant", "extension_number": "6488" }
+      ]
+    },
+    {
+      "name": "Accreditation Project Team (APT)",
+      "category": "Administrative",
+      "contacts": [
+        { "name": "Professor Sakib Bin Amin", "designation": "Director, APT", "extension_number": "6338" },
+        { "name": "Ms. Syeda Humayra Abedin", "designation": "Member Secretary, APT", "extension_number": "6063" },
+        { "name": "Ms. Tanya Ahmed", "designation": "School Coordinator, APT", "extension_number": "1781" },
+        { "name": "Mr. Md. Al Khaled", "designation": "Assistant Officer APT", "extension_number": "6337" },
+        { "name": "Office of the APT", "designation": "Accreditation Project Team", "extension_number": "6336" }
+      ]
+    },
+    {
+      "name": "NSU Startups Next",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Mr. Samuel Mursalin", "designation": "Director (In-Charge)", "extension_number": "6710" },
+        { "name": "Coordinator", "designation": "Program Coordinator", "extension_number": "6711" },
+        { "name": "Coordinator", "designation": "Program Coordinator", "extension_number": "6713" },
+        { "name": "Ms. Nusrat Aziz", "designation": "Assistant Officer", "extension_number": "6712" },
+        { "name": "Mr. Reaz Mahmud", "designation": "Admin Assistant", "extension_number": "6714" }
+      ]
+    },
+    {
+      "name": "Department of Accounting & Finance",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. F J Mohaimen", "designation": "Associate Professor & Chair", "extension_number": "1704/6062" },
+        { "name": "Dr. AKM Waresul Karim", "designation": "Professor", "extension_number": "6052" },
+        { "name": "Dr. Sharif Nurul Ahkam", "designation": "Professor", "extension_number": "1072" },
+        { "name": "Dr. Muhammad Al Mamun", "designation": "Professor", "extension_number": "6065" },
+        { "name": "Dr. Munim Kumar Barai", "designation": "Professor", "extension_number": "6067" },
+        { "name": "Dr. Md. Nurul Kabir", "designation": "Associate Professor", "extension_number": "6054" },
+        { "name": "Dr. Mohammad Hafizur Rahman Arman", "designation": "Associate Professor", "extension_number": "1776" },
+        { "name": "Dr. Tanvir Nabi Khan", "designation": "Assistant Professor", "extension_number": "1722" },
+        { "name": "Dr. Farhana Islam", "designation": "Assistant Professor", "extension_number": "6053" },
+        { "name": "Dr. Mohammad Islam Biswas", "designation": "Assistant Professor", "extension_number": "6056" },
+        { "name": "Mr. Mokhdum Morshed", "designation": "Senior Lecturer", "extension_number": "1794" },
+        { "name": "Ms. Sanila Taneem", "designation": "Senior Lecturer", "extension_number": "1750" },
+        { "name": "Ms. Nazmun Nahar", "designation": "Senior Lecturer", "extension_number": "1738" },
+        { "name": "Mr. Muin Uddin Ahmed", "designation": "Senior Lecturer", "extension_number": "1745" },
+        { "name": "Mr. Mirza M. Ferdous", "designation": "Senior Lecturer", "extension_number": "1757" },
+        { "name": "Mr. Hasan A. Mamun", "designation": "Senior Lecturer", "extension_number": "1746" },
+        { "name": "Mr. M. Golam Rabbani", "designation": "Senior Lecturer", "extension_number": "1736" },
+        { "name": "Mr. Shahran Abu Sayeed", "designation": "Senior Lecturer", "extension_number": "1734" },
+        { "name": "Mr. Iftear Ahmed Chowdhury", "designation": "Senior Lecturer", "extension_number": "6064" },
+        { "name": "Ms. Syeda Humayra Abedin", "designation": "Senior Lecturer", "extension_number": "6063" },
+        { "name": "Ms. Humaira Haque", "designation": "Senior Lecturer", "extension_number": "1756" },
+        { "name": "Mr. Syed Asif Hossain", "designation": "Senior Lecturer", "extension_number": "1732" },
+        { "name": "Mr. Sheikh Mohammad Rabby", "designation": "Senior Lecturer", "extension_number": "6058" },
+        { "name": "Ms. Trisha Ahmed", "designation": "Senior Lecturer", "extension_number": "6055" },
+        { "name": "Mr. Taskin Shakib", "designation": "Senior Lecturer", "extension_number": "6059" },
+        { "name": "Mr. Hasan Mohammed Sami", "designation": "Senior Lecturer", "extension_number": "6066" },
+        { "name": "Mr. Muhammed Ahsanur Rahim", "designation": "Lecturer", "extension_number": "6061" },
+        { "name": "Mr. Abdullah Al Mamun", "designation": "Lecturer", "extension_number": "1769" },
+        { "name": "Mr. Rezwanul Mumtahin Husain", "designation": "Lecturer", "extension_number": "6057" },
+        { "name": "Ms. Sadia Afrin", "designation": "Officer", "extension_number": "6305" },
+        { "name": "Mr. Enamul Karim Mazumder", "designation": "Officer", "extension_number": "1770" }
+      ]
+    },
+    {
+      "name": "Department of Management",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. M. Khasro Miah", "designation": "Professor", "extension_number": "1717" },
+        { "name": "Dr. Mahmud A. Shareef", "designation": "Professor", "extension_number": "1772" },
+        { "name": "Dr. Jashim Uddin Ahmed", "designation": "Professor", "extension_number": "1790" },
+        { "name": "Dr. Nazlee Siddiqui", "designation": "Prof. & Director MBA/EMBA Program", "extension_number": "1701" },
+        { "name": "Dr. Farooq M. Sheikh", "designation": "Professor", "extension_number": "6074" },
+        { "name": "Dr. Sheikh Mohammed Rafiul Haque", "designation": "Professor", "extension_number": "6072" },
+        { "name": "Dr. Atikur Rahman Khan", "designation": "Professor", "extension_number": "6070" },
+        { "name": "Dr. S.S.M. Sadrul Huda", "designation": "Associate Professor", "extension_number": "6326" },
+        { "name": "Dr. Ziaul Haq Adnan", "designation": "Associate Professor & Chair", "extension_number": "1705/6079" },
+        { "name": "Dr. Ummaha Tul Hazra", "designation": "Associate Professor", "extension_number": "6325" },
+        { "name": "Dr. Muslima Zahan", "designation": "Associate Professor", "extension_number": "1731" },
+        { "name": "Dr. Mehe Zebunnesa Rahman", "designation": "Associate Professor", "extension_number": "6327" },
+        { "name": "Dr. Alima Aktar", "designation": "Associate Professor", "extension_number": "6323" },
+        { "name": "Dr. Muhammad Faisul Chowdhury", "designation": "Asso. Prof. & Director BBA Program", "extension_number": "1702" },
+        { "name": "Dr. Noman H. Chowdhury", "designation": "Associate Professor", "extension_number": "6109" },
+        { "name": "Dr. Mohammad Salahuddin", "designation": "Associate Professor", "extension_number": "" },
+        { "name": "Dr. A.K.M. Mominul Haque Talukder", "designation": "Associate Professor", "extension_number": "6926" },
+        { "name": "Dr. Md. Shahedul Alam", "designation": "Assistant Professor", "extension_number": "6925" },
+        { "name": "Dr. Zulkarin Jahangir", "designation": "Assistant Professor", "extension_number": "6321" },
+        { "name": "Dr. Zerin Tasnim", "designation": "Assistant Professor", "extension_number": "6077" },
+        { "name": "Dr. Jubaer Ahmed", "designation": "Assistant Professor", "extension_number": "6073" },
+        { "name": "Dr. Saad Md. Maroof Hossain", "designation": "Assistant Professor", "extension_number": "6317" },
+        { "name": "Dr. Md. Taimur Ahad", "designation": "Assistant Professor", "extension_number": "6071" },
+        { "name": "Dr. Mahmud Parvez", "designation": "Assistant Professor", "extension_number": "6316" },
+        { "name": "Dr. Tasfia Mazid", "designation": "Assistant Professor", "extension_number": "6318" },
+        { "name": "Mr. Gibran Mahmood", "designation": "Assistant Professor", "extension_number": "6921" },
+        { "name": "Dr. Sahadat Hossain", "designation": "Assistant Professor", "extension_number": "6315" },
+        { "name": "Dr. Faisal Nurnoby", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Mr. Md. Hannan Miah", "designation": "Senior Lecturer", "extension_number": "1748" },
+        { "name": "Mr. Md Shahid Hossain", "designation": "Senior Lecturer", "extension_number": "1714" },
+        { "name": "Mr. Ashik Imran Khan", "designation": "Senior Lecturer", "extension_number": "6076" },
+        { "name": "Mr. M Nawaz Ameen", "designation": "Senior Lecturer", "extension_number": "1739" },
+        { "name": "Mr. Md. Al-Amin", "designation": "Senior Lecturer", "extension_number": "6083" },
+        { "name": "Mr. Sahafquat Rafiul Alam", "designation": "Senior Lecturer", "extension_number": "6082" },
+        { "name": "Mr. Quazi Tafsirul Islam", "designation": "Senior Lecturer", "extension_number": "6322" },
+        { "name": "Ms. Shabnin Rahman Shorna", "designation": "Senior Lecturer", "extension_number": "6320" },
+        { "name": "Ms. Tanya Ahmed", "designation": "Senior Lecturer", "extension_number": "1781" },
+        { "name": "Ms. Fasseha Zabir", "designation": "Senior Lecturer", "extension_number": "6084" },
+        { "name": "Mr. Md. Asif Hossain", "designation": "Senior Lecturer", "extension_number": "6075" },
+        { "name": "Ms. Hamida Mosharraf Moniea", "designation": "Senior Lecturer", "extension_number": "6334" },
+        { "name": "Mr. Md. Mofassel Hossain", "designation": "Senior Lecturer", "extension_number": "6085" },
+        { "name": "Mr. Kabid Md. Surid", "designation": "Senior Lecturer", "extension_number": "6086" },
+        { "name": "Mr. Samuel Mursalin", "designation": "Senior Lecturer", "extension_number": "6710" },
+        { "name": "Mr. Syed Imamuzzaman", "designation": "Senior Lecturer", "extension_number": "6335" },
+        { "name": "Mr. Shabab Absarul Islam", "designation": "Senior Lecturer", "extension_number": "6080" },
+        { "name": "Mr. Meshbaul Hassan Chowdhury", "designation": "Senior Lecturer", "extension_number": "6319" },
+        { "name": "Ms. Amreen Talukder", "designation": "Senior Lecturer", "extension_number": "6089" },
+        { "name": "Mr. Tajuddin Ahmed", "designation": "Lecturer", "extension_number": "6328" },
+        { "name": "Mr. Adeyl Khan", "designation": "Lecturer", "extension_number": "1780" },
+        { "name": "Ms. Rahnuma Sanjana", "designation": "Lecturer", "extension_number": "6081" },
+        { "name": "Ms. Looksina Khan", "designation": "Lecturer", "extension_number": "6324" },
+        { "name": "Ms. Tasnim Tarannum", "designation": "Lecturer", "extension_number": "6329" },
+        { "name": "Ms. Umme Hani Mim", "designation": "Lecturer", "extension_number": "6332" },
+        { "name": "Mr. Yasir Arefin", "designation": "Lecturer", "extension_number": "6078" },
+        { "name": "Mr. Basir Ashhab Khan", "designation": "Lecturer", "extension_number": "6330" },
+        { "name": "Mr. Raguib Raihan", "designation": "Lecturer", "extension_number": "6331" },
+        { "name": "Ms. Umma Jakia", "designation": "Officer", "extension_number": "6924" },
+        { "name": "Mr Israfil Ur Rahman", "designation": "Officer", "extension_number": "6087" },
+        { "name": "Ms. Afifa Chowdhury", "designation": "Assistant Officer", "extension_number": "6923" },
+        { "name": "Helpdesk-MGT", "designation": "Department Helpdesk", "extension_number": "6922" }
+      ]
+    },
+    {
+      "name": "Department of Marketing & Int'l Business",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Khandker Md. Nahin Mamun", "designation": "Assistant Professor & Chair", "extension_number": "1703 / 6102" },
+        { "name": "Dr. Tamgid Ahmed Chowdhoury", "designation": "Professor", "extension_number": "1787" },
+        { "name": "Dr. Muhammad Sabbir Rahman", "designation": "Professor", "extension_number": "1786" },
+        { "name": "Dr. Rafiuddin Ahmed", "designation": "Professor", "extension_number": "6313" },
+        { "name": "Dr. Md. Abu Saleh", "designation": "Professor", "extension_number": "6310" },
+        { "name": "Dr. Tareq Mahbub", "designation": "Associate Professor", "extension_number": "6108" },
+        { "name": "Dr. Farzana Nahid", "designation": "Associate Professor", "extension_number": "6094" },
+        { "name": "Dr. Mahmud Hassan", "designation": "Associate Professor", "extension_number": "6098" },
+        { "name": "Dr. Mehree Iqbal", "designation": "Assistant Professor", "extension_number": "6095" },
+        { "name": "Dr. Md. Tamhid Ul Islam", "designation": "Assistant Professor", "extension_number": "6090" },
+        { "name": "Dr. Nekmahmud Argon", "designation": "Assistant Professor", "extension_number": "6872" },
+        { "name": "Dr. Md. Manirujjaman", "designation": "Assistant Professor", "extension_number": "6104" },
+        { "name": "Dr. Mahafuz Mannan", "designation": "Assistant Professor", "extension_number": "1782" },
+        { "name": "Ms. Zarjina Tarana Khalil", "designation": "Senior Lecturer", "extension_number": "1755" },
+        { "name": "Ms. Ishrat Jahan Synthia", "designation": "Senior Lecturer", "extension_number": "1740" },
+        { "name": "Mr. Rafsan Elahi", "designation": "Senior Lecturer", "extension_number": "1735" },
+        { "name": "Ms. Sherina Idrish", "designation": "Senior Lecturer", "extension_number": "1721" },
+        { "name": "Mr. Mahmud Habib Zaman", "designation": "Senior Lecturer", "extension_number": "6105" },
+        { "name": "Ms. Shahneela Naheed", "designation": "Senior Lecturer", "extension_number": "6091" },
+        { "name": "Mr. Omar Nasif Abdullah", "designation": "Senior Lecturer", "extension_number": "6873" },
+        { "name": "Ms. Farhana Habib Zinnia", "designation": "Senior Lecturer", "extension_number": "1711" },
+        { "name": "Mr. Mahtab Muntazeri", "designation": "Senior Lecturer", "extension_number": "6092" },
+        { "name": "Mr. Faiz Ibne Hossain", "designation": "Senior Lecturer", "extension_number": "6107" },
+        { "name": "Mr. Ehfaz Nowman", "designation": "Senior Lecturer", "extension_number": "6100" },
+        { "name": "Ms. Tilka Farzana", "designation": "Senior Lecturer", "extension_number": "1758" },
+        { "name": "Ms. Samira Rahman", "designation": "Senior Lecturer", "extension_number": "6871" },
+        { "name": "Ms. Nilufer Yasmin", "designation": "Senior Lecturer", "extension_number": "6096" },
+        { "name": "Ms. Farzana Choudhury", "designation": "Lecturer", "extension_number": "6106" },
+        { "name": "Ms. Fairuze Chowdhury", "designation": "Lecturer", "extension_number": "6103" },
+        { "name": "Mr. Fahad Feroz", "designation": "Lecturer", "extension_number": "6099" },
+        { "name": "Mr. Shadman Sahir", "designation": "Lecturer", "extension_number": "6093" },
+        { "name": "Ms. Mehnaaz Samantha Kamal", "designation": "Lecturer", "extension_number": "6101" },
+        { "name": "Ms. Afrida Mashnoon", "designation": "Lecturer", "extension_number": "6097" },
+        { "name": "Ms. Fatama Tuzzohura Tonni", "designation": "Senior Program Officer", "extension_number": "6314" },
+        { "name": "Mr. Md. Wahid Ulla", "designation": "Officer", "extension_number": "1773" }
+      ]
+    },
+    {
+      "name": "Department of Economics",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. A. K. M Atiqur Rahman", "designation": "Professor", "extension_number": "1801" },
+        { "name": "Dr. Gour Gobinda Goswami", "designation": "Professor", "extension_number": "6116" },
+        { "name": "Dr. A. F. M. Ataur Rahman", "designation": "Professor", "extension_number": "1805" },
+        { "name": "Dr. Gazi Mainul Hassan", "designation": "Professor", "extension_number": "6117" },
+        { "name": "Dr. Sakib Bin Amin", "designation": "Professor & Director APT", "extension_number": "1818" },
+        { "name": "Dr. Mamta B. Chowdhury", "designation": "Professor", "extension_number": "6773" },
+        { "name": "Dr. Nazrul Islam", "designation": "Visiting Professor", "extension_number": "6114 / 6888" },
+        { "name": "Dr. Asad Karim Khan Priyo", "designation": "Associate Professor", "extension_number": "1812" },
+        { "name": "Dr. Mainul Islam Chowdhury", "designation": "Associate Professor", "extension_number": "6119" },
+        { "name": "Dr. Syed Mortuza Asif Ehsan", "designation": "Associate Professor & Chair", "extension_number": "1800" },
+        { "name": "Dr. Syeed-Uz-Zaman Khan", "designation": "Associate Professor", "extension_number": "6121" },
+        { "name": "Dr. Tapas Kumar Paul", "designation": "Assistant Professor", "extension_number": "6122" },
+        { "name": "Dr. Md. Javed Hossain", "designation": "Assistant Professor", "extension_number": "6124" },
+        { "name": "Dr. Rafayal Ahmed", "designation": "Assistant Professor", "extension_number": "6123" },
+        { "name": "Dr. Saima Khan", "designation": "Assistant Professor", "extension_number": "6125" },
+        { "name": "Dr. Ahmed Sadek Yousuf", "designation": "Assistant Professor", "extension_number": "6120" },
+        { "name": "Dr. Sifat Adiya", "designation": "Assistant Professor", "extension_number": "1803" },
+        { "name": "Dr. Md. Maksudur Rahman", "designation": "Assistant Professor", "extension_number": "6115" },
+        { "name": "Dr. Sibbir Ahmad", "designation": "Assistant Professor", "extension_number": "6771" },
+        { "name": "Dr. Rushde Akbar", "designation": "Assistant Professor", "extension_number": "6772" },
+        { "name": "Mr. Syed Iftekharul Huq", "designation": "Senior Lecturer", "extension_number": "1806" },
+        { "name": "Ms. Raisa Afsana", "designation": "Senior Lecturer", "extension_number": "1820" },
+        { "name": "Mr. Abdul Mumit", "designation": "Senior Lecturer", "extension_number": "1807" },
+        { "name": "Ms. Chowdhury Nawsheen Farooqui", "designation": "Senior Lecturer", "extension_number": "1810" },
+        { "name": "Ms. Parisa Shakur", "designation": "Senior Lecturer", "extension_number": "1809" },
+        { "name": "Ms. Azreen Benazir Abdullah", "designation": "Senior Lecturer", "extension_number": "1821" },
+        { "name": "Ms. Mahnaz Aftabi Atique", "designation": "Senior Lecturer", "extension_number": "6118" },
+        { "name": "Ms. Nazneen Imam", "designation": "Lecturer", "extension_number": "1808" },
+        { "name": "Mr. Asif Chowdhury", "designation": "Lecturer", "extension_number": "1825" },
+        { "name": "Md. Atiqur Rahman", "designation": "Lecturer", "extension_number": "6112" },
+        { "name": "Ms. Chamon Afroz", "designation": "Assistant Director", "extension_number": "1814" },
+        { "name": "Ms. Adiba Atiq", "designation": "Senior Officer", "extension_number": "1815" },
+        { "name": "Mr. Mostafizur Rahman", "designation": "Research Officer", "extension_number": "6887" }
+      ]
+    },
+    {
+      "name": "Department of English and Modern Languages",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Nazia Manzoor", "designation": "Associate Professor & Chair", "extension_number": "2001" },
+        { "name": "Dr. AQMA Rahman Bhuiyan", "designation": "Professor", "extension_number": "2003" },
+        { "name": "Dr. Halimur Rashid Khan", "designation": "Professor", "extension_number": "1053" },
+        { "name": "Dr. Mohammad Shamsuzzaman", "designation": "Associate Professor", "extension_number": "2002" },
+        { "name": "Dr. Sukanto Roy", "designation": "Associate Professor", "extension_number": "6131" },
+        { "name": "Dr. Shakila Nur", "designation": "Associate Professor", "extension_number": "6344" },
+        { "name": "Dr. Nasrin Jabin", "designation": "Associate Professor", "extension_number": "6345" },
+        { "name": "Mr. Mohammad Shahedul Haque", "designation": "Assistant Professor", "extension_number": "2008" },
+        { "name": "Dr. Shapla Parveen", "designation": "Assistant Professor", "extension_number": "6133" },
+        { "name": "Dr. Samira Aziz", "designation": "Assistant Professor", "extension_number": "2019" },
+        { "name": "Dr. S.M. Rubyat", "designation": "Assistant Professor", "extension_number": "6762" },
+        { "name": "Dr. Imani Khaled", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Ms. Sakiba Ferdousy", "designation": "Senior Lecturer", "extension_number": "2006" },
+        { "name": "Ms. Nasrin Pervin", "designation": "Senior Lecturer", "extension_number": "2013" },
+        { "name": "Ms. Musharrat Hussain", "designation": "Senior Lecturer", "extension_number": "2015" },
+        { "name": "M. Shakhaowat Hossain", "designation": "Senior Lecturer", "extension_number": "6126" },
+        { "name": "Ms. Sabeeha Saleque", "designation": "Senior Lecturer", "extension_number": "6130" },
+        { "name": "Ms. Nausheen Saba Siraj", "designation": "Senior Lecturer", "extension_number": "2016" },
+        { "name": "Ms. Tania Rahman", "designation": "Senior Lecturer", "extension_number": "6134" },
+        { "name": "Mr. Md. Mehedi Hasan", "designation": "Senior Lecturer", "extension_number": "6132" },
+        { "name": "Most. Rumana Akter", "designation": "Senior Lecturer", "extension_number": "6136" },
+        { "name": "Ms. Farjana Afrin", "designation": "Senior Lecturer", "extension_number": "2023" },
+        { "name": "Mr. Saleheen S Ahmed", "designation": "Senior Lecturer", "extension_number": "6760" },
+        { "name": "Ms. Farzana Mohsin", "designation": "Lecturer", "extension_number": "2017" },
+        { "name": "Ms. Nasreen Sultana Rahman", "designation": "Lecturer", "extension_number": "6127" },
+        { "name": "Mr. Atanu Bhuiyan", "designation": "Lecturer", "extension_number": "6129" },
+        { "name": "Ms. Sumaiya Tasneem Haque", "designation": "Lecturer", "extension_number": "6139" },
+        { "name": "Ms. Ashrafun Nahar", "designation": "Lecturer", "extension_number": "6135" },
+        { "name": "Ms. Farhana Islam Tani", "designation": "Lecturer", "extension_number": "6143" },
+        { "name": "Mr. Labib Mahmud", "designation": "Lecturer", "extension_number": "6142" },
+        { "name": "Ms. Khadiza Naznin Huda", "designation": "Lecturer", "extension_number": "6144" },
+        { "name": "Ms. Syeda Maisha Ali", "designation": "Lecturer", "extension_number": "6343" },
+        { "name": "Ms. Moonsharin Ahmed", "designation": "Lecturer", "extension_number": "6346" },
+        { "name": "Ms. Poroma Subha Mostafiz", "designation": "Lecturer", "extension_number": "6342" },
+        { "name": "Ms. Nafisa Afsara Chowdhury", "designation": "Lecturer", "extension_number": "6761" },
+        { "name": "Mr. Mehrul Bari S. Chowdhury", "designation": "Lecturer", "extension_number": "2004" },
+        { "name": "Ms. Tasnia Shahrin", "designation": "Lecturer", "extension_number": "6763" },
+        { "name": "Ms. Ariha Arif", "designation": "Lecturer", "extension_number": "6764" },
+        { "name": "Mr. Rabiul Islam", "designation": "Lecturer", "extension_number": "6875" },
+        { "name": "Ms. Sara Kabir", "designation": "Lecturer", "extension_number": "6876" },
+        { "name": "Ms. Shanjida Nowshin Chowdhury", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Tansim Zannat", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Nawshaba Ahmed", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Tazreen Jahan Bari", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Faria Nourin Ansaree", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Sarah Asefa Zaman", "designation": "Junior Lecturer", "extension_number": "2018" },
+        { "name": "Ms. Munira Nasreen Khan", "designation": "Junior Lecturer", "extension_number": "2022" },
+        { "name": "Ms. Sayma Ahmed", "designation": "Junior Lecturer", "extension_number": "6137" },
+        { "name": "Mr. Tareq Arafat", "designation": "Junior Lecturer", "extension_number": "6140" },
+        { "name": "Ms. Shireen Akhter Ruby", "designation": "Deputy Director", "extension_number": "2020" },
+        { "name": "Mr. Md. Masum Hossain", "designation": "Senior Officer", "extension_number": "2012" },
+        { "name": "Ms. Tanjia Azmeen", "designation": "Officer", "extension_number": "2021" },
+        { "name": "Mr. Joynal Abedin", "designation": "Officer", "extension_number": "6145" }
+      ]
+    },
+    {
+      "name": "NSU Writing Center",
+      "category": "Student Services",
+      "contacts": [
+        { "name": "Coordinator, NSU Writing Center", "designation": "Coordinator", "extension_number": "6765" },
+        { "name": "Secretary, NSU Writing Center", "designation": "Secretary", "extension_number": "6766" }
+      ]
+    },
+    {
+      "name": "Department of Political Science & Sociology (PSS)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Rizwan Khair", "designation": "Professor & Chair", "extension_number": "2104 / 6360" },
+        { "name": "Dr. Mahbubur Rahman", "designation": "Professor", "extension_number": "2106" },
+        { "name": "Dr. SK. Tawfique M. Haque", "designation": "Professor & Director SIPG", "extension_number": "2162" },
+        { "name": "Dr. Mohammed Nuruzzaman", "designation": "Professor", "extension_number": "6150" },
+        { "name": "Dr. M Jashim Uddin", "designation": "Professor & Director CPS", "extension_number": "6155" },
+        { "name": "Dr. Mohammad Bulbul Ashraf Siddiqi", "designation": "Professor & Director C.I", "extension_number": "6146" },
+        { "name": "Dr. S.M Rezwan Ul Alam", "designation": "Associate Professor", "extension_number": "6154" },
+        { "name": "Dr. Selim Reza", "designation": "Associate Professor", "extension_number": "6851" },
+        { "name": "Dr. Ishrat Zakia Sultana", "designation": "Associate Professor", "extension_number": "6355" },
+        { "name": "Dr. Hasan Muhammad Baniamin", "designation": "Associate Professor", "extension_number": "6147" },
+        { "name": "Dr. Abdul Wohab", "designation": "Associate Professor", "extension_number": "6351" },
+        { "name": "Dr. Mohammad Jalal Uddin Sikder", "designation": "Associate Professor", "extension_number": "6156" },
+        { "name": "Dr. Shahzad Rokon Firoz", "designation": "Assistant Professor", "extension_number": "6852" },
+        { "name": "Dr. Rajmoni Singha", "designation": "Assistant Professor", "extension_number": "6854" },
+        { "name": "Dr. Noor Mohammad Sarker", "designation": "Assistant Professor", "extension_number": "6157" },
+        { "name": "Dr. Adila Majeed", "designation": "Assistant Professor", "extension_number": "6862" },
+        { "name": "Dr. Md. Abdus Sabur", "designation": "Assistant Professor", "extension_number": "6864" },
+        { "name": "Dr. Mohammed Abdul Baten", "designation": "Assistant Professor", "extension_number": "6718" },
+        { "name": "Dr. Shafiqul Islam", "designation": "Assistant Professor", "extension_number": "6159" },
+        { "name": "Dr. Nasrin Siraj Annie", "designation": "Assistant Professor", "extension_number": "6721" },
+        { "name": "Dr. Chowdhury Manarat Mahfuza", "designation": "Assistant Professor", "extension_number": "6863" },
+        { "name": "Ms. Tata Zafar", "designation": "Senior Lecturer", "extension_number": "6861" },
+        { "name": "Mr. Sayed Nurullah Azad", "designation": "Senior Lecturer", "extension_number": "6858" },
+        { "name": "Ms. Tasmia Nower", "designation": "Lecturer", "extension_number": "6356" },
+        { "name": "Mr. Muhammed Zahidul Islam Miaji", "designation": "Lecturer", "extension_number": "6722" },
+        { "name": "Ms. Ishrar Habib", "designation": "Lecturer", "extension_number": "6723" },
+        { "name": "Ms. Tasnim A. Ema", "designation": "Lecturer", "extension_number": "6724" },
+        { "name": "Mr. Mahboob Rasheed", "designation": "Assistant Director", "extension_number": "2102" },
+        { "name": "Mr. Mahmud Bin Morshad", "designation": "Program Officer", "extension_number": "6715" },
+        { "name": "Mr. Muhammad Asaduzzaman Nur", "designation": "Faculty Assistant", "extension_number": "6354" },
+        { "name": "Ms. Romana Nasrin", "designation": "Department Secretary", "extension_number": "6717" },
+        { "name": "Ms. Khairun Nahar", "designation": "Admin Assistant", "extension_number": "6160" }
+      ]
+    },
+    {
+      "name": "Department of Media, Communication and Journalism (DMCJ)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Harisur Rahman", "designation": "Associate Professor & Chairman", "extension_number": "6148" },
+        { "name": "Dr. S.M Rezwan Ul Alam", "designation": "Associate Professor", "extension_number": "6154" },
+        { "name": "Dr. Md. Towfique E. Elahi", "designation": "Associate Professor", "extension_number": "6153" },
+        { "name": "Dr. Soumik Pal", "designation": "Assistant Professor", "extension_number": "6853" },
+        { "name": "Dr. Shariful Islam", "designation": "Assistant Professor", "extension_number": "6149" },
+        { "name": "Mr Gazi Nafis Ahmed", "designation": "Senior Lecturer", "extension_number": "6940" },
+        { "name": "Ms. Zarin Tasnim", "designation": "Lecturer", "extension_number": "6856" },
+        { "name": "Ms. Nusrat Islam", "designation": "Lecturer", "extension_number": "6857" },
+        { "name": "Ms. Mrittika Anan Rahman", "designation": "Lecturer", "extension_number": "6719" },
+        { "name": "Ms. Nahaly Nafiza Khan", "designation": "Lecturer", "extension_number": "6941" },
+        { "name": "Mr. Sourav Biswas", "designation": "Program Officer", "extension_number": "6151" }
+      ]
+    },
+    {
+      "name": "NSU TV, Radio & Digital Lab",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Ms. Nusrat Naher Naznin", "designation": "Videographer", "extension_number": "6348" },
+        { "name": "Mr. Sourav Roy", "designation": "Video Editor", "extension_number": "6349" }
+      ]
+    },
+    {
+      "name": "South Asian Institute of Policy and Governance (SIPG)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Professor Salahuddin M Aminuzzaman Ph.D", "designation": "Adviser", "extension_number": "2161" },
+        { "name": "Professor Sk. Tawfique M. Haque, Ph.D", "designation": "Director", "extension_number": "2162" },
+        { "name": "Dr. Rizwan Khair", "designation": "Professor & Chair PSS", "extension_number": "6360" },
+        { "name": "Professor M. A. Rashid", "designation": "Senior Research Fellow", "extension_number": "6859" },
+        { "name": "Amb. Mohammad Sufiur Rahman", "designation": "Senior Research Fellow", "extension_number": "6720" },
+        { "name": "Mr. Md. Mainul Haque Khan", "designation": "Senior Program Officer", "extension_number": "2164" },
+        { "name": "Mr. Riyasad Iqbal", "designation": "Research Assistant", "extension_number": "6358" },
+        { "name": "SANPA Office", "designation": "Office Desk", "extension_number": "6352" },
+        { "name": "RA-SIPG", "designation": "Research Assistants Desk", "extension_number": "6855" }
+      ]
+    },
+    {
+      "name": "Department of History & Philosophy",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Md. Pervejur Rahman", "designation": "Assistant Professor & Chair", "extension_number": "2110 / 6727" },
+        { "name": "Dr. Norman K. Swazo", "designation": "Professor & Director, OR-NSU", "extension_number": "1070" },
+        { "name": "Dr. Salimullah Khan", "designation": "Professor", "extension_number": "6726" },
+        { "name": "Dr. Zerina Shabnaz Akkas", "designation": "Assistant Professor", "extension_number": "6163" },
+        { "name": "Dr. Saleh Md Shahriar", "designation": "Assistant Professor", "extension_number": "6168" },
+        { "name": "Dr. Mushfiqul Anwar Siraji", "designation": "Assistant Professor", "extension_number": "6369" },
+        { "name": "Dr. Ahmed Abidur Razzaque Khan", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Taimur Reza", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Mr. Muhammad Asiful Basar", "designation": "Senior Lecturer", "extension_number": "6164" },
+        { "name": "Mr. Md. Ezazul Karim", "designation": "Senior Lecturer", "extension_number": "6368" },
+        { "name": "Ms. Fahria Karim", "designation": "Senior Lecturer", "extension_number": "6165" },
+        { "name": "Ms. Ashma Rahman", "designation": "Lecturer", "extension_number": "6161" },
+        { "name": "Ms. Raihana Sharmin", "designation": "Lecturer", "extension_number": "6166" },
+        { "name": "Ms. Samila Nowshin", "designation": "Lecturer", "extension_number": "6169" },
+        { "name": "Mr. Mohammad Afzalur Rahman", "designation": "Lecturer", "extension_number": "6725" },
+        { "name": "Ms. Irtifa Zaman", "designation": "Lecturer", "extension_number": "6728" },
+        { "name": "Ms. Munira Binte Hasan", "designation": "Lecturer", "extension_number": "6367" },
+        { "name": "Ms. Marzan Bintey Kamal", "designation": "Junior Lecturer", "extension_number": "6162" },
+        { "name": "Ms. Mahmuda Begum", "designation": "Officer", "extension_number": "2121" },
+        { "name": "Ms. Rifa Sanjida", "designation": "Assistant Officer", "extension_number": "6366" }
+      ]
+    },
+    {
+      "name": "Confucius Institute",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. Mohammad Bulbul A. Siddiqi", "designation": "Director C.I", "extension_number": "2140" },
+        { "name": "Ma Xiaoyan", "designation": "Chinese Director", "extension_number": "6881" },
+        { "name": "Mr. Md. Meahadi Mamun", "designation": "Officer", "extension_number": "2142" },
+        { "name": "Ms. Irin Akter", "designation": "Assistant Officer", "extension_number": "6350" }
+      ]
+    },
+    {
+      "name": "Department of Law",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Ishtiaque Ahmed", "designation": "Professor & Chair", "extension_number": "2100 / 6179" },
+        { "name": "Dr. Md. Rizwanul Islam", "designation": "Professor & Dean SHSS", "extension_number": "6177" },
+        { "name": "Dr. Abu Noman M. Atahar Ali", "designation": "Professor", "extension_number": "6171" },
+        { "name": "Mr. Md. Rajab Ali", "designation": "Senior Lecturer", "extension_number": "1754" },
+        { "name": "Ms. Nasmin Jabin Noor", "designation": "Senior Lecturer", "extension_number": "6174" },
+        { "name": "Mr. Saquib Rahman", "designation": "Senior Lecturer", "extension_number": "6176" },
+        { "name": "Mr. Md Lokman Hussain", "designation": "Senior Lecturer", "extension_number": "6170" },
+        { "name": "Ms. Tasnim Hasan Saara", "designation": "Senior Lecturer", "extension_number": "6361" },
+        { "name": "Mr. Nafiz Ahmed", "designation": "Senior Lecturer", "extension_number": "6180" },
+        { "name": "Ms. Atia Marzia Seen", "designation": "Lecturer", "extension_number": "6175" },
+        { "name": "Ms. Zeba Farah Haque", "designation": "Lecturer", "extension_number": "6173" },
+        { "name": "Barrister Kazi Tamrin Rashed", "designation": "Lecturer", "extension_number": "6172" },
+        { "name": "Mr. Ahmed Ragib Chowdhury", "designation": "Lecturer", "extension_number": "6178" },
+        { "name": "Ms. Mobashera Jahan", "designation": "Assistant Director", "extension_number": "6365" },
+        { "name": "Ms. Fatama Islam Keya", "designation": "Officer", "extension_number": "2150" },
+        { "name": "Ms. Ishrat Kabir Annya", "designation": "Officer", "extension_number": "6363" },
+        { "name": "Mst. Shohagi Akter", "designation": "Record Assistant", "extension_number": "6705" },
+        { "name": "Center for Legal Research", "designation": "Research Center", "extension_number": "6706" },
+        { "name": "Moot Court", "designation": "Law Moot Court", "extension_number": "6364" }
+      ]
+    },
+    {
+      "name": "Department of Electrical & Computer Engineering (ECE)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Shazzad Hosain", "designation": "Professor & Dean", "extension_number": "1500 / 1534" },
+        { "name": "Dr. Mohammad Abdul Matin", "designation": "Professor & Chair", "extension_number": "1501/1541" },
+        { "name": "Dr. M. Rokonuzzaman", "designation": "Professor", "extension_number": "1510" },
+        { "name": "Dr. Kazi Mohd. Abdus Salam", "designation": "Professor", "extension_number": "1509" },
+        { "name": "Dr. Mohammad Rashedur Rahman", "designation": "Professor", "extension_number": "6195" },
+        { "name": "Dr. Hafiz Abdur Rahman", "designation": "Professor", "extension_number": "1535/6229" },
+        { "name": "Dr. Nova Ahmed", "designation": "Professor", "extension_number": "1524/6439" },
+        { "name": "Dr. Rajesh Palit", "designation": "Professor", "extension_number": "6741" },
+        { "name": "Dr. Salekul Islam", "designation": "Professor", "extension_number": "6377" },
+        { "name": "Dr. Atiqur Rahman", "designation": "Professor", "extension_number": "1517" },
+        { "name": "Dr. Lamia Iftekhar", "designation": "Professor", "extension_number": "6371" },
+        { "name": "Dr. Mohammad Monirujjaman Khan", "designation": "Professor", "extension_number": "1565" },
+        { "name": "Dr. Mahdy Rahman Chowdhury", "designation": "Professor & Director, NSU Center of Quantum Computing", "extension_number": "6190" },
+        { "name": "Dr. Sifat Momen", "designation": "Professor", "extension_number": "6181" },
+        { "name": "Dr. Nemai Chandra Karmakar", "designation": "Professor", "extension_number": "6189" },
+        { "name": "Dr. Nabeel Mohammed", "designation": "Professor", "extension_number": "6202" },
+        { "name": "Dr. FM Atiqur Rahman", "designation": "Professor", "extension_number": "6203" },
+        { "name": "Dr. Abul Lais M. S Haque", "designation": "Visiting Professor", "extension_number": "6194" },
+        { "name": "Dr. Miftahur Rahman", "designation": "Visiting Professor", "extension_number": "6740" },
+        { "name": "Dr. Aynal Haque", "designation": "Visiting Professor", "extension_number": "6742" },
+        { "name": "Dr. Ahsanur Rahman", "designation": "Associate Professor", "extension_number": "1566" },
+        { "name": "Dr. Tanzilur Rahman", "designation": "Associate Professor", "extension_number": "6191" },
+        { "name": "Dr. Shahnewaz Siddique", "designation": "Associate Professor", "extension_number": "1515" },
+        { "name": "Dr. Mohammad Ashrafuzzaman Khan", "designation": "Associate Professor", "extension_number": "6184" },
+        { "name": "Dr. Md. Shahriar Karim", "designation": "Associate Professor", "extension_number": "6373" },
+        { "name": "Dr. Riasat Khan", "designation": "Associate Professor", "extension_number": "6382" },
+        { "name": "Dr. Nafisa Noor", "designation": "Associate Professor", "extension_number": "6188" },
+        { "name": "Dr. Shafin Rahman", "designation": "Associate Professor", "extension_number": "6187" },
+        { "name": "Dr. Md. Mansur Ul Mulk", "designation": "Associate Professor", "extension_number": "6966" },
+        { "name": "Dr. ASM Jahid Hasan", "designation": "Assistant Professor", "extension_number": "6185" },
+        { "name": "Dr. Mohammad Abdul Qayum", "designation": "Assistant Professor", "extension_number": "6186" },
+        { "name": "Dr. Mohammad Shifat E Rabbi", "designation": "Assistant Professor", "extension_number": "6372" },
+        { "name": "Dr. Mohsin Sajjad", "designation": "Assistant Professor", "extension_number": "6381" },
+        { "name": "Dr. M. Maksud Alam", "designation": "Assistant Professor", "extension_number": "6744" },
+        { "name": "Dr. Nusrat Jahan Lisa", "designation": "Assistant Professor", "extension_number": "6745" },
+        { "name": "Dr. Jilan Samiuddin", "designation": "Assistant Professor", "extension_number": "6746" },
+        { "name": "Dr. Sumaiya Tabassum Nimi", "designation": "Assistant Professor", "extension_number": "6747" },
+        { "name": "Dr. Md. Adnan Arefeen", "designation": "Assistant Professor", "extension_number": "6748" },
+        { "name": "Dr. Safat Siddiqui", "designation": "Assistant Professor", "extension_number": "6743" },
+        { "name": "Dr. Nabil Bin Hannan", "designation": "Assistant Professor", "extension_number": "6182" },
+        { "name": "Dr. Mohammad Faqrul Alam Chowdhury", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Md. Shaifur Rahman", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Mr. Iqbalur Rahman Rokon", "designation": "Senior Lecturer", "extension_number": "1518" },
+        { "name": "Mr. Mirza Mohammad Lutfe Elahi", "designation": "Senior Lecturer", "extension_number": "1513" },
+        { "name": "Ms. Silvia Ahmed", "designation": "Senior Lecturer", "extension_number": "6207" },
+        { "name": "Md. Naqib Imtiaz Hussain", "designation": "Senior Lecturer", "extension_number": "6374" },
+        { "name": "Ms. Tanjila Farah", "designation": "Senior Lecturer", "extension_number": "6370" },
+        { "name": "Md. Shahriar Hussain", "designation": "Senior Lecturer", "extension_number": "6375" },
+        { "name": "Ms. Syeda Sarita Hassan", "designation": "Senior Lecturer", "extension_number": "6378" },
+        { "name": "Mr. Intisar Tahmid Naheen", "designation": "Senior Lecturer", "extension_number": "6387" },
+        { "name": "Ms. Tanzilah Noor Shabnam", "designation": "Senior Lecturer", "extension_number": "6388" },
+        { "name": "Md. Abu Obaidah", "designation": "Senior Lecturer", "extension_number": "1514" },
+        { "name": "Mr. Syed Fateh Al Kastur", "designation": "Lecturer", "extension_number": "1512" },
+        { "name": "Mr. Rifat Ahmed Hassan", "designation": "Lecturer", "extension_number": "6204" },
+        { "name": "Mr. Muhammad Shafayat Oshman", "designation": "Lecturer", "extension_number": "6376" },
+        { "name": "Mr. A.K.M Iqtidar Newaz", "designation": "Lecturer", "extension_number": "6197" },
+        { "name": "Mr. Omar Ibne Shahid", "designation": "Lecturer", "extension_number": "6384" },
+        { "name": "Mr. Shaurov Das", "designation": "Lecturer", "extension_number": "6385" },
+        { "name": "Md. Raqibur Rahman", "designation": "Lecturer", "extension_number": "6965" },
+        { "name": "Mr. Mohammad Shafayet Hossain", "designation": "Lecturer", "extension_number": "6964" },
+        { "name": "Mr. Kazi Safkat Taaseen", "designation": "Lecturer", "extension_number": "6749" },
+        { "name": "Ms. Reeshoon Sayera", "designation": "Lecturer", "extension_number": "6960" },
+        { "name": "Mr. Md. Salman Shamil", "designation": "Lecturer", "extension_number": "6961" },
+        { "name": "Mr. Farhan Tanvir Khan", "designation": "Lecturer", "extension_number": "6962" },
+        { "name": "Mr. Acramul Haque Kabir", "designation": "Lecturer", "extension_number": "6963" },
+        { "name": "Mr. Arvid Chowdhury", "designation": "Lecturer", "extension_number": "6968" },
+        { "name": "Ms. Suri Dipannita Sayeed", "designation": "Lecturer", "extension_number": "6967" },
+        { "name": "Mr. Md. Mohaiminul Islam", "designation": "Lecturer", "extension_number": "6198" },
+        { "name": "Mr. Saidur Rahman", "designation": "Assistant Director", "extension_number": "1526" },
+        { "name": "Ms. Atiqun Noor Kanta", "designation": "Officer", "extension_number": "1527" },
+        { "name": "Mr. Sheikh Farid Akter", "designation": "Officer", "extension_number": "6183" },
+        { "name": "Mr. Sazzad Chowdhury", "designation": "Department Secretary", "extension_number": "1530" },
+        { "name": "Md. Rabiul Karim Khan", "designation": "Senior Lab Instructor", "extension_number": "1531" },
+        { "name": "Mr. Mehrab Hossain Likhon", "designation": "Senior Lab Instructor", "extension_number": "6196" },
+        { "name": "Ms. Farzana Islam", "designation": "Senior Lab Instructor", "extension_number": "6380" },
+        { "name": "Mr. Sk. Raziul Ahasan", "designation": "Lab Instructor", "extension_number": "6199" },
+        { "name": "Mr. Shitangshu Shekhar Halder", "designation": "Lab Instructor", "extension_number": "6200" },
+        { "name": "Md. Esrafil Alam", "designation": "Lab Attendant", "extension_number": "6205" },
+        { "name": "Kazi Wahiduzzaman", "designation": "Record Assistant", "extension_number": "6206" },
+        { "name": "ECE Conference Room", "designation": "Conference Room", "extension_number": "1550" },
+        { "name": "Front Desk of ECE Dept.", "designation": "Department Front Desk", "extension_number": "6385" }
+      ]
+    },
+    {
+      "name": "Department of Mathematics & Physics",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Md. Mamun Molla", "designation": "Professor & Chair", "extension_number": "6757/1519" },
+        { "name": "Dr. Md. Sahadet Hossain", "designation": "Professor", "extension_number": "6201" },
+        { "name": "Dr. Mohammad Monir Uddin", "designation": "Professor", "extension_number": "6212" },
+        { "name": "Dr. Hasina Akter", "designation": "Professor", "extension_number": "6393" },
+        { "name": "Dr. Subir Chandra Ghosh", "designation": "Associate Professor", "extension_number": "1563" },
+        { "name": "Dr. Muhammad Asad Uz Zaman", "designation": "Associate Professor", "extension_number": "6211" },
+        { "name": "Dr. Preetom Nag", "designation": "Associate Professor", "extension_number": "6219" },
+        { "name": "Dr. Zaid Bin Mahbub", "designation": "Associate Professor", "extension_number": "6216" },
+        { "name": "Dr. Abul Kalam Al Azad", "designation": "Associate Professor", "extension_number": "6392" },
+        { "name": "Dr. Md. Harunur Rashid", "designation": "Associate Professor", "extension_number": "6397" },
+        { "name": "Dr. Atia Afroz", "designation": "Associate Professor", "extension_number": "6213" },
+        { "name": "Dr. Rubaiyet Iftekharul Haque", "designation": "Assistant Professor", "extension_number": "6398" },
+        { "name": "Dr. Md. Sumon Hossain", "designation": "Assistant Professor", "extension_number": "6391" },
+        { "name": "Dr. Md Salah Uddin", "designation": "Assistant Professor", "extension_number": "6751" },
+        { "name": "Dr. Md Alamin", "designation": "Assistant Professor (On Leave)", "extension_number": "6750" },
+        { "name": "Mr. Md. Ahsanul Haque", "designation": "Assistant Professor", "extension_number": "6753" },
+        { "name": "Dr. M. Niaz Murshed", "designation": "Assistant Professor", "extension_number": "6754" },
+        { "name": "Dr. Hasibul Hasan", "designation": "Assistant Professor", "extension_number": "6394" },
+        { "name": "Mr. Muhammed Mustak Mia", "designation": "Senior Lecturer", "extension_number": "6218" },
+        { "name": "Mr. Zasim U Mozumder", "designation": "Senior Lecturer", "extension_number": "1522" },
+        { "name": "Mr. Mahboob Shaheen", "designation": "Senior Lecturer", "extension_number": "6214" },
+        { "name": "Mr. Md. Zahangir Hossain", "designation": "Senior Lecturer", "extension_number": "6215" },
+        { "name": "Ms. Rahnuma Shahrin Rista", "designation": "Lecturer (On Leave)", "extension_number": "6752" },
+        { "name": "Mr. Arnab Chakraborty", "designation": "Lecturer (On Leave)", "extension_number": "6755" },
+        { "name": "Ms. Sumiya Hasan Trisha", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Farjana Abedin", "designation": "Senior Officer", "extension_number": "1560" },
+        { "name": "Ms. Nahid Sanjana", "designation": "Senior Program Officer", "extension_number": "1561" },
+        { "name": "Mr. Md. Rokibul Islam", "designation": "Officer", "extension_number": "6389" },
+        { "name": "Mr. Sadman Sajid Dewan", "designation": "Lab Instructor", "extension_number": "6399" },
+        { "name": "Mr. Mohammad Kamrul Hasan", "designation": "Lab Instructor", "extension_number": "6400" },
+        { "name": "Mr. Motakabber", "designation": "Assistant Officer Lab", "extension_number": "6217" },
+        { "name": "Conference Room", "designation": "Department Conference Room", "extension_number": "6390" },
+        { "name": "CACS", "designation": "Center for Applied & Computational Sciences", "extension_number": "6770" }
+      ]
+    },
+    {
+      "name": "Department of Environmental Science & Management (DESM)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Mohammad Sujauddin", "designation": "Professor & Chair", "extension_number": "2050 / 2056" },
+        { "name": "Dr. Md. Jakariya", "designation": "Professor", "extension_number": "2057" },
+        { "name": "Prof. Nazmul Ahsan Khan", "designation": "Professor", "extension_number": "6736" },
+        { "name": "Dr. Kamrun Nahar", "designation": "Professor", "extension_number": "2054" },
+        { "name": "Dr. Mohammad Moshiur Rahman", "designation": "Associate Professor", "extension_number": "2063" },
+        { "name": "Dr. S.M Asik Ullah", "designation": "Associate Professor", "extension_number": "6224" },
+        { "name": "Dr. Mohammad Jobayer Hossain", "designation": "Assistant Professor", "extension_number": "6223" },
+        { "name": "Ms. Haniyum Maria Khan", "designation": "Senior Lecturer", "extension_number": "6430" },
+        { "name": "Mr. Md Shiyan Sadik", "designation": "Lecturer", "extension_number": "6228" },
+        { "name": "Ms. Lazina Ibnat Zaman", "designation": "Lecturer", "extension_number": "6730" },
+        { "name": "Mr. Rafid Mahmud Khan", "designation": "Lecturer", "extension_number": "6732" },
+        { "name": "Mr. Yasin Kabir", "designation": "Lecturer", "extension_number": "6733" },
+        { "name": "Mr. Ehsan Ahmed Ashrafi", "designation": "Lecturer", "extension_number": "6734" },
+        { "name": "Mr. Khayrul Hasan", "designation": "Lecturer", "extension_number": "6731" },
+        { "name": "Ms. Rania Jamal", "designation": "Lecturer", "extension_number": "6221" },
+        { "name": "Ms. Arifa Rahman", "designation": "Assistant Director", "extension_number": "2059" },
+        { "name": "Mr. Md. Mijanur Rahman", "designation": "Senior Laboratory Officer", "extension_number": "6226" },
+        { "name": "Mr. Md. Sajadul Alam Saimon", "designation": "Senior Officer (GIS Analyst)", "extension_number": "2060" },
+        { "name": "Mr. Ahsan Ulla", "designation": "Officer", "extension_number": "2202" },
+        { "name": "MREM Resource Center", "designation": "Resource Center", "extension_number": "6227" }
+      ]
+    },
+    {
+      "name": "Department of Civil & Environmental Engineering (DCEE)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. S.M. Ashfaqul Hoq", "designation": "Associate Professor & Chair", "extension_number": "1980/6443" },
+        { "name": "Dr. Md. Sirajul Islam", "designation": "Professor", "extension_number": "2053" },
+        { "name": "Dr. Javed Bari", "designation": "Professor", "extension_number": "1981" },
+        { "name": "Dr. Mohammad Nazmul Islam", "designation": "Professor", "extension_number": "6233" },
+        { "name": "Dr. Nazmun Nahar", "designation": "Professor", "extension_number": "6440" },
+        { "name": "Dr. Md. Shoaib Chowdhury", "designation": "Professor", "extension_number": "6231" },
+        { "name": "Dr. Nehreen Majed", "designation": "Professor", "extension_number": "6238" },
+        { "name": "Dr. Shama E Haque", "designation": "Professor", "extension_number": "6232" },
+        { "name": "Dr. Minhaz Mohammad Shahriar", "designation": "Associate Professor", "extension_number": "6441" },
+        { "name": "Dr. Tanvir Mustafy", "designation": "Associate Professor", "extension_number": "6235" },
+        { "name": "Dr. Nur Mohammad Shuman", "designation": "Assistant Professor", "extension_number": "6236" },
+        { "name": "Dr. Asef Mohammad Redwan", "designation": "Assistant Professor", "extension_number": "6237" },
+        { "name": "Dr. Samrin Ahmed Kusum", "designation": "Assistant Professor", "extension_number": "6442" },
+        { "name": "Ms. Tafannum Torsha", "designation": "Lecturer", "extension_number": "6234" },
+        { "name": "Mr. Md. Arif Istiaque Khan", "designation": "Lecturer", "extension_number": "6243" },
+        { "name": "Ms. Jannatul Ferdous Susmita", "designation": "Senior Program Officer", "extension_number": "1990" },
+        { "name": "Md. Zabedur Rahman", "designation": "Officer", "extension_number": "1991" },
+        { "name": "Ms. Khadiza Akter", "designation": "Senior Lab Instructor", "extension_number": "6239" },
+        { "name": "Mr. Md. Abdul Jalil", "designation": "Assistant Officer (Lab)", "extension_number": "6242" },
+        { "name": "Mr. Anwar Hossain", "designation": "Assistant Officer (Lab)", "extension_number": "6244" },
+        { "name": "Mr. Kazi Mahamudul Hasan Khadem", "designation": "Assistant Officer (Lab)", "extension_number": "6241" }
+      ]
+    },
+    {
+      "name": "Department of Architecture",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. M. Mahbubur Rahman", "designation": "Professor", "extension_number": "6448" },
+        { "name": "Dr. Saiful Islam", "designation": "Professor", "extension_number": "1852" },
+        { "name": "Dr. Sharif Shams Imon", "designation": "Professor", "extension_number": "6457" },
+        { "name": "Mr. Mujtaba Ahsan", "designation": "Professor", "extension_number": "1854" },
+        { "name": "Ms. Shaila Joarder", "designation": "Associate Professor", "extension_number": "1861" },
+        { "name": "Dr. Nandini Awal", "designation": "Associate Professor", "extension_number": "6452" },
+        { "name": "Dr. Nabanita Islam", "designation": "Associate Professor", "extension_number": "6458" },
+        { "name": "Mr. Shahriar Iqbal Raj", "designation": "Associate Professor & Chair", "extension_number": "1865/1855" },
+        { "name": "Mr. Maruf Hossain", "designation": "Associate Professor", "extension_number": "6453" },
+        { "name": "Mr. Sujaul Islam khan", "designation": "Assistant Professor", "extension_number": "6249" },
+        { "name": "Ms. Shanjida Fatema Shamma", "designation": "Senior Lecturer", "extension_number": "6246" },
+        { "name": "Ms. Amity Kundu", "designation": "Senior Lecturer", "extension_number": "1857" },
+        { "name": "Ms. Mehnaj Tabassum", "designation": "Senior Lecturer", "extension_number": "6451" },
+        { "name": "Mr. AKM Saleh Ahmed Anik", "designation": "Senior Lecturer", "extension_number": "6459" },
+        { "name": "Ms. Aida Hossain", "designation": "Lecturer", "extension_number": "6248" },
+        { "name": "Mr. Rishaad Mohammad Yusuf", "designation": "Lecturer", "extension_number": "6247" },
+        { "name": "Mr. Md. Muhtasim Galib", "designation": "Lecturer", "extension_number": "6456" },
+        { "name": "Kh. Md. Monirul Islam", "designation": "Sr. IT Officer", "extension_number": "6990" },
+        { "name": "Ms. Farzana Haque", "designation": "Senior Program Officer", "extension_number": "6454" },
+        { "name": "Mr. Anowar Hossain", "designation": "Officer", "extension_number": "6245" },
+        { "name": "Mr. Ahsan Habib", "designation": "Computer Lab Assistant", "extension_number": "1864" },
+        { "name": "Mr. Md. Delower Hossain", "designation": "Library Attendant", "extension_number": "1860" },
+        { "name": "Mr. Rakibul Islam", "designation": "Library Attendant", "extension_number": "6449" },
+        { "name": "Architecture Office", "designation": "Department Office", "extension_number": "6450" },
+        { "name": "Workshop", "designation": "Architecture Workshop", "extension_number": "6455" }
+      ]
+    },
+    {
+      "name": "Department of Public Health",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Azaz Bin Sharif", "designation": "Associate Professor & Chair", "extension_number": "1901/6423" },
+        { "name": "Dr. Dipak Kumar Mitra", "designation": "Professor & Dean SHLS", "extension_number": "1900/6250" },
+        { "name": "Dr. Md. Delwer Hossain Hawlader", "designation": "Professor", "extension_number": "2297" },
+        { "name": "Dr. S.M Saidur Rahman Mashreky", "designation": "Professor", "extension_number": "6254" },
+        { "name": "Dr. Mohammad Zahirul Islam", "designation": "Associate Professor", "extension_number": "6426" },
+        { "name": "Dr. Mohammad Hayatun Nabi", "designation": "Assistant Professor", "extension_number": "1908" },
+        { "name": "Dr. Barnali Chakraborty", "designation": "Assistant Professor", "extension_number": "6427" },
+        { "name": "Dr. Sabrina Ahmed", "designation": "Assistant Professor", "extension_number": "6429" },
+        { "name": "Dr. Rishad Choudhury Robin", "designation": "Assistant Professor", "extension_number": "6434" },
+        { "name": "Ms. Shahanaz Parveen", "designation": "Senior Lecturer", "extension_number": "6425" },
+        { "name": "Dr. Shaouki Munir", "designation": "Senior Lecturer", "extension_number": "6253" },
+        { "name": "Dr. Md. Imteaz Mahmud", "designation": "Senior Lecturer", "extension_number": "6251" },
+        { "name": "Dr. Zeeba Zahra Sultana", "designation": "Lecturer", "extension_number": "6255" },
+        { "name": "Dr. Sumaiya Khaled", "designation": "Lecturer", "extension_number": "6432" },
+        { "name": "Dr. Sarker Mohammad Nasrullah", "designation": "Lecturer", "extension_number": "6433" },
+        { "name": "Ms. Aishi Aratrika", "designation": "Lecturer", "extension_number": "6435" },
+        { "name": "Dr. Shomik Maruf", "designation": "Lecturer", "extension_number": "6437" },
+        { "name": "Ms. Segufta Dilshad", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Rehana Parvin Roshnee", "designation": "Lecturer", "extension_number": "6431" },
+        { "name": "Dr. Shaikh Abdus Salam", "designation": "Junior Lecturer", "extension_number": "1913" },
+        { "name": "Mr. Md. Tanvir Ahmed", "designation": "Officer", "extension_number": "6422" },
+        { "name": "Ms. Marvina Rahman Ritu", "designation": "Program Officer", "extension_number": "6428" },
+        { "name": "Ms. Farjana Akter Shila", "designation": "Department Secretary", "extension_number": "6420" },
+        { "name": "Ms. Afsana Jabin Shusmita", "designation": "Lab Assistant", "extension_number": "6252" }
+      ]
+    },
+    {
+      "name": "NSU Global Health Institute (NGHI)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. Md. Delwer Hossain Hawlader", "designation": "Director", "extension_number": "1905" },
+        { "name": "Mr. A.B.M. Nahid Hasan", "designation": "Research Associate", "extension_number": "6292" },
+        { "name": "NGHI Conference Room", "designation": "Conference Room", "extension_number": "6285" }
+      ]
+    },
+    {
+      "name": "Department of Biochemistry and Biotechnology (BBT)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Md. Mainul Hossain", "designation": "Professor & Chair", "extension_number": "1910 / 1920" },
+        { "name": "Dr. Abdul Khaleque", "designation": "Professor", "extension_number": "1904" },
+        { "name": "Dr. Kazi Nadim Hasan", "designation": "Professor", "extension_number": "1916" },
+        { "name": "Dr. Sohidul Islam", "designation": "Professor", "extension_number": "1921" },
+        { "name": "Dr. Muktadir Shahid Hossain", "designation": "Professor", "extension_number": "1919" },
+        { "name": "Dr. Chaman Ara Keya", "designation": "Professor", "extension_number": "1917" },
+        { "name": "Dr. Hafizur Rahman", "designation": "Professor", "extension_number": "6256" },
+        { "name": "Dr. Sabbir Rahman Shuvo", "designation": "Associate Professor", "extension_number": "6263" },
+        { "name": "Dr. Ishrat Jabeen", "designation": "Associate Professor", "extension_number": "6259" },
+        { "name": "Dr. Mohammed Kabir Uddin", "designation": "Associate Professor", "extension_number": "6257" },
+        { "name": "Dr. Morshedul Alam", "designation": "Associate Professor", "extension_number": "6842" },
+        { "name": "Dr. Mahbuba Rahman", "designation": "Associate Professor", "extension_number": "6839" },
+        { "name": "Dr. Sayad Md. Didarul Alam", "designation": "Assistant Professor", "extension_number": "6411" },
+        { "name": "Dr. Md. Asaduzzaman Khan", "designation": "Assistant Professor", "extension_number": "6845" },
+        { "name": "Dr. Ariful Islam", "designation": "Assistant Professor", "extension_number": "6846" },
+        { "name": "Dr. Oly Ahmed", "designation": "Assistant Professor", "extension_number": "6847" },
+        { "name": "Dr. Md. Hasan Al Amin", "designation": "Assistant Professor", "extension_number": "6838" },
+        { "name": "Dr. Adhip Rahman", "designation": "Assistant Professor", "extension_number": "6837" },
+        { "name": "Dr. Md. Istiak Hossain", "designation": "Assistant Professor", "extension_number": "6836" },
+        { "name": "Dr. Most. Naoshia Tasnin", "designation": "Assistant Professor", "extension_number": "6835" },
+        { "name": "Dr. Eusra Mohammad", "designation": "Assistant Professor", "extension_number": "6289" },
+        { "name": "Dr. Md. Muntasir Ali", "designation": "Assistant Professor", "extension_number": "6293" },
+        { "name": "Dr. Sazia Iftekhar", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Aurchie Rahman", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Mirza Ashikul Beg", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Tahmina Tabassum", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Muntasir Kamal", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Shanaz Parvin", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Dr. Sumaiya Afrin Soha", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Mr. Fahd Bin Zahed", "designation": "Senior Lecturer", "extension_number": "6416" },
+        { "name": "Ms. Preyanka Nath", "designation": "Senior Lecturer", "extension_number": "6413" },
+        { "name": "Ms. Nusrat Zahan Rouf", "designation": "Senior Lecturer", "extension_number": "6409" },
+        { "name": "Ms. Tasnia Hossain", "designation": "Lecturer", "extension_number": "6260" },
+        { "name": "Ms. Tahrima Saiha Huq", "designation": "Lecturer", "extension_number": "6843" },
+        { "name": "Mr. Md Wasim Hossain", "designation": "Officer", "extension_number": "1915" },
+        { "name": "Ms. Farhana Sheuly", "designation": "Dept. Secretary", "extension_number": "6262" },
+        { "name": "Mr. Swapan Kumar Biswas", "designation": "Lab. Officer", "extension_number": "6288" },
+        { "name": "Ms. Jerin-E-Gulshan", "designation": "Lab Officer", "extension_number": "6261" },
+        { "name": "Mr. Mahtab Hossain", "designation": "Lab Officer", "extension_number": "6831" }
+      ]
+    },
+    {
+      "name": "Department of Microbiology (MIC)",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Nayeema Bulbul", "designation": "Professor & Chairman", "extension_number": "6833 / 1925" },
+        { "name": "Dr. S.M Mostafa Kamal Khan", "designation": "Professor", "extension_number": "1907" },
+        { "name": "Dr. Jinath Sultana Jime", "designation": "Professor", "extension_number": "1923" },
+        { "name": "Dr. Muhammad Maqsud Hossain", "designation": "Professor & Director NGRI", "extension_number": "1903" },
+        { "name": "Dr. Fariza Shams", "designation": "Associate Professor", "extension_number": "6410" },
+        { "name": "Dr. Md. Fakruddin", "designation": "Associate Professor", "extension_number": "6415" },
+        { "name": "Dr. S M Bakhtiar Ul Islam", "designation": "Associate Professor", "extension_number": "6418" },
+        { "name": "Dr. Md. Sazzad Hossen Toushik", "designation": "Assistant Professor", "extension_number": "6841" },
+        { "name": "Dr. Farzana Hossain", "designation": "Assistant Professor", "extension_number": "6848" },
+        { "name": "Dr. Kazi Md. Mostafizur Rahman", "designation": "Assistant Professor", "extension_number": "6849" },
+        { "name": "Dr. Anica Tasnim Orotity", "designation": "Assistant Professor", "extension_number": "6419" },
+        { "name": "Dr. Mohammad Tarequl Islam", "designation": "Assistant Professor", "extension_number": "" },
+        { "name": "Ms. Kazi Fahmida Rahman", "designation": "Senior Lecturer", "extension_number": "1912" },
+        { "name": "Ms. Kazi Samia Pial", "designation": "Senior Lecturer", "extension_number": "6412" },
+        { "name": "Ms. Kazi Sumaita Nahar", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Ms. Anan Nashra", "designation": "Lecturer", "extension_number": "" },
+        { "name": "Mr. Suman Bhowmik", "designation": "Lab Officer", "extension_number": "6264" },
+        { "name": "Mr. Rocktim Barua", "designation": "Lab Officer", "extension_number": "6290" },
+        { "name": "Mr. Md. Enayet Ullah", "designation": "Lab Officer", "extension_number": "6265" },
+        { "name": "Mr. Mizanur Rahman", "designation": "Faculty Assistant", "extension_number": "6417" }
+      ]
+    },
+    {
+      "name": "NSU Genome Research Institute (NGRI)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. Muhammad Maqsud Hossain", "designation": "Director", "extension_number": "1903" },
+        { "name": "Mr. Md. Abdus Sadique", "designation": "Assistant Director", "extension_number": "6291" },
+        { "name": "Mr. Md. Mashiur Rahaman", "designation": "Research Officer", "extension_number": "6258" },
+        { "name": "Ms. Aziza Afrin", "designation": "Research Officer", "extension_number": "6294" },
+        { "name": "Mr. Fahad Khan", "designation": "Research Officer", "extension_number": "6296" }
+      ]
+    },
+    {
+      "name": "Department of Pharmaceutical Sciences",
+      "category": "Academic",
+      "contacts": [
+        { "name": "Dr. Mohammad Hossain Shariare", "designation": "Professor & Chair", "extension_number": "1902 / 1953" },
+        { "name": "Dr. Hasan Mahmud Reza", "designation": "Professor", "extension_number": "1954" },
+        { "name": "Dr. Preeti Jain", "designation": "Professor", "extension_number": "1958" },
+        { "name": "Dr. G. M. Sayedur Rahman", "designation": "Professor", "extension_number": "1956" },
+        { "name": "Dr. Md. Nurul Islam", "designation": "Professor", "extension_number": "1964" },
+        { "name": "Dr. Asim Kumar Bepari", "designation": "Professor", "extension_number": "6826" },
+        { "name": "Dr. Md. Ashraful Alam", "designation": "Professor", "extension_number": "1963" },
+        { "name": "Dr. Murad Hossain", "designation": "Professor", "extension_number": "1961" },
+        { "name": "Dr. Md. Mahbubur Rahman", "designation": "Professor", "extension_number": "1971" },
+        { "name": "Dr. Nusrat Subhan", "designation": "Professor", "extension_number": "6267" },
+        { "name": "Dr. Manik Chandra Shill", "designation": "Associate Professor", "extension_number": "6269" },
+        { "name": "Dr. Ferdous Khan", "designation": "Associate Professor", "extension_number": "6270" },
+        { "name": "Dr. Shazid Md. Sharker", "designation": "Associate Professor", "extension_number": "6402" },
+        { "name": "Dr. M. Hasanuzzaman Shohag", "designation": "Associate Professor", "extension_number": "1962" },
+        { "name": "Dr. Abdullah Al Masum", "designation": "Associate Professor", "extension_number": "6403" },
+        { "name": "Dr. Md. Borhan Uddin", "designation": "Associate Professor", "extension_number": "6273" },
+        { "name": "Dr. Md. Shaki Mostaid", "designation": "Associate Professor", "extension_number": "6436" },
+        { "name": "Dr. Rezwana Ahmed", "designation": "Associate Professor", "extension_number": "6271" },
+        { "name": "Dr. Reatul Karim", "designation": "Associate Professor", "extension_number": "6272" },
+        { "name": "Dr. Mohammad Burhan Uddin", "designation": "Associate Professor", "extension_number": "6268" },
+        { "name": "Dr. Muhammed Mahfuzur Rahman", "designation": "Assistant Professor", "extension_number": "6274" },
+        { "name": "Dr. Tabinda Islam", "designation": "Assistant Professor", "extension_number": "6401" },
+        { "name": "Dr. Nadia Saffoon", "designation": "Assistant Professor", "extension_number": "6277" },
+        { "name": "Ms. Tahmina Yasmin", "designation": "Senior Lecturer", "extension_number": "1970" },
+        { "name": "Mr. Md. Adit Muktadir Pavel", "designation": "Senior Lecturer", "extension_number": "1957" },
+        { "name": "Ms. Sabrin Islam Khan", "designation": "Senior Lecturer", "extension_number": "6281" },
+        { "name": "Mr. Javed Ibne Hasan", "designation": "Senior Lecturer", "extension_number": "6404" },
+        { "name": "Mr. Junayet Hossain Khan", "designation": "Senior Lecturer", "extension_number": "6406" },
+        { "name": "Mr. Md. Zahidul Islam Zahid", "designation": "Senior Lecturer", "extension_number": "6405" },
+        { "name": "Ms. Anika Tabassum Birsty", "designation": "Senior Lecturer", "extension_number": "6821" },
+        { "name": "Ms. Sadia Shabnam", "designation": "Senior Lecturer", "extension_number": "6823" },
+        { "name": "Ms. Mahinoor Fairooz", "designation": "Lecturer", "extension_number": "6282" },
+        { "name": "Ms. Umarah Miazi", "designation": "Lecturer", "extension_number": "6276" },
+        { "name": "Ms. Nadia Afrin", "designation": "Lecturer", "extension_number": "6275" },
+        { "name": "Ms. Sharmin Sultana", "designation": "Senior Laboratory Officer", "extension_number": "6278" },
+        { "name": "Ms. Umme Salma", "designation": "Senior Laboratory Officer", "extension_number": "6279" },
+        { "name": "Md. Delower Hossain", "designation": "Senior Laboratory Officer", "extension_number": "6280" },
+        { "name": "Mr. Mithun Saha", "designation": "Senior Laboratory Officer", "extension_number": "6298" },
+        { "name": "Mr. Shaiful Alam", "designation": "Senior Laboratory Officer", "extension_number": "6286" },
+        { "name": "Ms. Sadia Binte Aziz", "designation": "Senior Pharmacist", "extension_number": "6283" },
+        { "name": "Mr. Syed Abdul Kuddus", "designation": "Laboratory Officer", "extension_number": "6287" },
+        { "name": "Ms. Astrid Mukta Biswas", "designation": "Laboratory Officer", "extension_number": "6408" },
+        { "name": "Ms. Nushrat Jahan", "designation": "Laboratory Officer", "extension_number": "6824" },
+        { "name": "Mr. Anik Kumar Saha", "designation": "Laboratory Officer", "extension_number": "6825" },
+        { "name": "Mr. Tushar Emran", "designation": "Laboratory Officer", "extension_number": "6829" },
+        { "name": "Ms. Sharmin Alam Shilu", "designation": "Senior Officer", "extension_number": "1967" },
+        { "name": "Mr. Md. Jasim Uddin", "designation": "Senior Officer", "extension_number": "6266" },
+        { "name": "Mr. Mehedi Masud Sumon", "designation": "Senior Program Officer", "extension_number": "6827" },
+        { "name": "Ms. Sharmin Sultana", "designation": "Asst. Officer (Seminar Library)", "extension_number": "6284" },
+        { "name": "Animal Research Lab", "designation": "Research Lab", "extension_number": "6828" },
+        { "name": "NSU Model Pharmacy", "designation": "Model Pharmacy", "extension_number": "6283" }
+      ]
+    },
+    {
+      "name": "KGF",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Prof. Dr. Nazrul Islam", "designation": "Director, ACE", "extension_number": "6888" },
+        { "name": "KGF Office", "designation": "KGF Office", "extension_number": "6889" }
+      ]
+    },
+    {
+      "name": "A.I and Robotics Research Laboratory, House#225",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "NSU Intelligent Robotics Lab", "designation": "Research Laboratory", "extension_number": "6791" },
+        { "name": "Machine Intelligence Lab", "designation": "Research Laboratory", "extension_number": "6792" }
+      ]
+    },
+    {
+      "name": "Center for Peace Studies (CPS)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. M. Jashim Uddin", "designation": "Director", "extension_number": "6155" },
+        { "name": "Mr. Shahadat Hossain", "designation": "Research Associate", "extension_number": "6716" }
+      ]
+    },
+    {
+      "name": "Advanced Bioscience Research Center (ABRC)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Prof. Dr. Muktadir S. Hossain", "designation": "In-Charge (ABRC)", "extension_number": "6985" },
+        { "name": "Mr. Md. Ismail Hossain", "designation": "Research Associate", "extension_number": "6986" },
+        { "name": "Ms. Tajreen Naziba Islam", "designation": "Research Associate", "extension_number": "6987" },
+        { "name": "Mr. Tangerul Alam", "designation": "Research Associate", "extension_number": "6988" }
+      ]
+    },
+    {
+      "name": "Center for Climate Change and Disaster Resilience (CDR)",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Director, CDR", "designation": "Director", "extension_number": "6737" },
+        { "name": "Office of the CDR", "designation": "Office Desk", "extension_number": "6738" }
+      ]
+    },
+    {
+      "name": "SPM, HEAT Sub-Project",
+      "category": "Research & Centers",
+      "contacts": [
+        { "name": "Dr. Mohammad Monir Uddin", "designation": "Director, TTO", "extension_number": "6781" },
+        { "name": "Dr. Rajesh Palit", "designation": "Director, Cyber Security", "extension_number": "6782" },
+        { "name": "Dr. Md. Mansur Ul Mulk", "designation": "Director, Industry Liaison Office", "extension_number": "6783" },
+        { "name": "Mr. Md. Fazle Rabby Foysal", "designation": "Program Coordinator", "extension_number": "6784" }
+      ]
+    }
+  ]
+}
