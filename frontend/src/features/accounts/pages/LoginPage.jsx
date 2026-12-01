@@ -116,7 +116,7 @@ export default function LoginPage() {
         <Link to="/forgot-password" className="auth-forgot">Forgotten password?</Link>
 
 
-        {googleConfig?.client_id && (
+        {googleConfig?.client_id ? (
           <>
             <div className="auth-divider">or</div>
             <GoogleSignInButton
@@ -125,7 +125,11 @@ export default function LoginPage() {
               onError={setError}
             />
           </>
-        )}
+        ) : googleConfig === null ? (
+          <div className="auth-error" role="status">
+            Google sign-in is unavailable. Check the backend connection and Google client configuration.
+          </div>
+        ) : null}
 
         <p className="auth-switch">
           New here? <Link to="/signup">Create an account</Link>

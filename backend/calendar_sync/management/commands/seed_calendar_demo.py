@@ -6,14 +6,13 @@ pipeline. Dates are relative to today. Safe to run repeatedly (imports are idemp
     python manage.py seed_calendar_demo --reset    # wipe the demo users' data first
 """
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
 from calendar_sync.models import Announcement, CalendarEvent
 from calendar_sync.services.email_providers.sample import SampleProvider
 from calendar_sync.services.extraction import FixtureExtractor
 from calendar_sync.services.importer import import_announcement
-
-DEMO_PASSWORD = "demo12345"  # demo accounts only: never reuse this anywhere real
 
 
 class Command(BaseCommand):
@@ -23,20 +22,16 @@ class Command(BaseCommand):
         parser.add_argument("--reset", action="store_true", help="Delete the demo users' calendar data first.")
 
     def handle(self, *args, **options):
+        call_command("seed_calendar_accounts", stdout=self.stdout, stderr=self.stderr)
         User = get_user_model()
-        student, _ = User.objects.get_or_create(username="demo_student")
-        admin, _ = User.objects.get_or_create(username="demo_admin", defaults={"is_staff": True})
-        for user in (student, admin):
-            user.set_password(DEMO_PASSWORD)
-            user.is_staff = user.username == "demo_admin"
-            user.save()
-
+        student = User.objects.get(username="demo_student")
+        admin = User.objects.get(username="demo_admin")
         if options["reset"]:
             CalendarEvent.objects.filter(owner__in=[student, admin]).delete()
             Announcement.objects.filter(owner__in=[student, admin]).delete()
 
         provider = SampleProvider()
-        extractor = FixtureExtractor(provider.fixtures())  # always offline: never calls Gemini
+        extractor = FixtureExtractor(provider.fixtures())  # always offline: uses built-in fixtures
         for user, visibility in ((admin, "university"), (student, "private")):
             for message in provider.fetch_messages(user):
                 try:
@@ -46,6 +41,4 @@ class Command(BaseCommand):
                 label = "duplicate (skipped)" if result.duplicate_announcement else f"{result.imported} event(s)"
                 self.stdout.write(f"  [{user.username}] {message.subject}: {label}")
 
-        self.stdout.write(self.style.SUCCESS(
-            f"Done. SAMPLE data only. Log in as demo_student or demo_admin, password: {DEMO_PASSWORD}"
-        ))
+        self.stdout.write(self.style.SUCCESS("Done. SAMPLE data only."))

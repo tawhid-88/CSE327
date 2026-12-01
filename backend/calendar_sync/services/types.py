@@ -17,6 +17,8 @@ class AnnouncementInput:
     original_link: str = ""  # set by trusted providers only
     image_bytes: bytes | None = None
     image_mime_type: str | None = None
+    image_pages: list[bytes] = field(default_factory=list)
+    pdf_page_text: list[str] = field(default_factory=list)
 
 
 @dataclass

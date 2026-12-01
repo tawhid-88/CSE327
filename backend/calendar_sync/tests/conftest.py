@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, time
+from datetime import datetime
 from types import SimpleNamespace
 
 import pytest
@@ -85,8 +85,6 @@ def raw_json(events=(), no_event_reason=None):
 
 
 class FakeGeminiClient:
-    """Stands in for google.genai.Client: no network, no key."""
-
     def __init__(self, text=None, exc=None):
         self.text, self.exc, self.calls = text, exc, []
         self.models = self
@@ -105,9 +103,11 @@ class StubExtractor:
         self.payload = json.loads(raw_json(events, no_event_reason))
         self.error = error
         self.calls = 0
+        self.inputs = []
 
     def extract(self, data):
         self.calls += 1
+        self.inputs.append(data)
         if self.error:
             raise self.error
         return validate_extraction(RawExtraction.model_validate(self.payload), data)

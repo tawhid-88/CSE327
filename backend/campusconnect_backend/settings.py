@@ -87,7 +87,7 @@ WSGI_APPLICATION = 'campusconnect_backend.wsgi.application'
 
 # Database Configuration
 # Supports MySQL (as specified in project architecture) with SQLite local development fallback.
-USE_MYSQL = os.environ.get('USE_MYSQL', 'True').lower() in ('true', '1', 'yes') or os.environ.get('DB_ENGINE', '').lower() == 'mysql'
+USE_MYSQL = os.environ.get('USE_MYSQL', '').lower() in ('true', '1', 'yes') or os.environ.get('DB_ENGINE', '').lower() == 'mysql'
 
 if USE_MYSQL:
     DATABASES = {
@@ -190,6 +190,14 @@ EML_MAX_BYTES = int(os.getenv('EML_MAX_BYTES', '1000000'))
 ANNOUNCEMENT_IMAGE_MAX_BYTES = int(os.getenv('ANNOUNCEMENT_IMAGE_MAX_BYTES', '10000000'))
 ANNOUNCEMENT_MAX_CHARS = 20_000
 REVIEW_CONFIDENCE_THRESHOLD = 0.6
+
+# Local Ollama image event extraction
+OLLAMA_BASE_URL = os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434')
+OLLAMA_MODEL = os.getenv('OLLAMA_MODEL', 'qwen3-vl:2b-instruct')
+OLLAMA_TIMEOUT_SECONDS = int(os.getenv('OLLAMA_TIMEOUT_SECONDS', '240'))
+TESSERACT_CMD = os.getenv('TESSERACT_CMD', '')
+PDF_OCR_LANGUAGES = os.getenv('PDF_OCR_LANGUAGES', 'eng')
+PDF_OCR_TIMEOUT_SECONDS = int(os.getenv('PDF_OCR_TIMEOUT_SECONDS', '60'))
 
 GOOGLE_OAUTH_CLIENT_ID = os.getenv('GOOGLE_OAUTH_CLIENT_ID', '')
 GOOGLE_OAUTH_CLIENT_SECRET = os.getenv('GOOGLE_OAUTH_CLIENT_SECRET', '')

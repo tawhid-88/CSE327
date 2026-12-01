@@ -1,15 +1,15 @@
-# Real-user testing before the shared login is implemented
+# Real-user testing with the shared CampusConnect login
 
 This is a **local development/testing** guide for the Academic Calendar & Email-Announced Event Sync module. It does not create a public registration system or connect a real university identity provider.
 
 ## What can be tested today?
 
-- **A real person using a local test account:** Yes. The standalone app has a temporary `DevLogin` screen, and Django accounts can be created locally. This is not the final CampusConnect login page.
+- **A real person using a local test account:** Yes. Sign in through the shared `/login` route; calendar data uses the unified `accounts.User` model.
 - **Separate users and permissions:** Yes. The backend requires an authenticated user and keeps private events scoped to their owner. A second account can be used to test that another student's private events are not visible.
 - **Real announcement text or an exported `.eml` file:** Only when `GEMINI_API_KEY` and a valid `GEMINI_MODEL` are configured in `backend/.env`. The server sends the announcement content to Gemini for extraction. Use only messages you are permitted to test with; do not use private mail containing personal data for a classroom demo.
 - **Demo samples without an AI key:** Yes. With `CALENDAR_DEMO_MODE=true`, the built-in sample messages use fixed demo extractions; arbitrary real announcement text will not be reliably parsed.
 - **Automatic Gmail/university mailbox sync:** No. The current build imports pasted text or uploaded `.eml` files manually. The Gmail provider is a placeholder; OAuth-related pieces are not an end-to-end mailbox sync implementation.
-- **University SSO / production authentication:** No. The standalone login is for local development only. Integrate with the team's shared authentication when that task is assigned. Do not remove API authentication or create an unauthenticated bypass just to avoid the temporary screen; user identity is needed for owner-based access-control tests.
+- **Institutional SSO / production identity:** Configure and verify the shared account provider for the target environment. Do not remove API authentication; user identity is required for owner-based access-control tests.
 
 ## Create a second local test student
 
@@ -42,4 +42,4 @@ These credentials are only for a local demo. Never use a real university passwor
 
 ## Important distinction
 
-A **real human tester** can use a local development account now. A **real university user authenticated by the university**, and automatic syncing from their mailbox, cannot be supported until shared authentication and the live mail-provider workflow are implemented and reviewed.
+A **real human tester** can use the unified app's local account flow now. Institutional authentication depends on the configured provider, and automatic mailbox syncing is not implemented.

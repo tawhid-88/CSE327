@@ -125,6 +125,21 @@ def test_no_explicit_time_means_all_day_never_an_invented_time():
     assert e.all_day is True and e.start_at == dhaka(2026, 10, 20) and not e.needs_review
 
 
+def test_low_confidence_exam_time_is_reviewed_without_being_marked_ambiguous():
+    e = ev(
+        category="exam",
+        start_date="2026-10-20",
+        start_time="09:00",
+        end_date="2026-10-20",
+        end_time="12:00",
+        confidence=0.3,
+    )
+
+    assert e.needs_review and "low_confidence" in e.review_reasons
+    assert "ambiguous_time" not in e.review_reasons
+    assert e.start_at.strftime("%H:%M") == "09:00"
+
+
 def test_multi_day_all_day_event_keeps_last_day():
     e = ev(start_date="2026-10-26", end_date="2026-10-30")
     assert e.start_at == dhaka(2026, 10, 26) and e.end_at == dhaka(2026, 10, 30)
