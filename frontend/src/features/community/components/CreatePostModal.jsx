@@ -5,6 +5,18 @@ import { COMMUNITY_CATEGORIES } from '../utils'
 const POST_TOPICS = COMMUNITY_CATEGORIES.filter((item) => item.key !== 'all')
 const MAX_POLL_OPTIONS = 6
 
+const getSafeImageUrl = (value) => {
+  if (typeof value !== 'string') return ''
+  try {
+    const url = new URL(value, window.location.origin)
+    if (url.protocol === 'blob:' && url.origin === window.location.origin) return url.href
+    if (url.origin === window.location.origin && url.pathname.startsWith('/media/')) return url.href
+  } catch {
+    return ''
+  }
+  return ''
+}
+
 export default function CreatePostModal({ onClose, onSubmit, initialPost = null }) {
   const isEditing = Boolean(initialPost)
   const [title, setTitle] = useState(initialPost?.title || '')
@@ -18,6 +30,7 @@ export default function CreatePostModal({ onClose, onSubmit, initialPost = null 
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const blobUrlRef = useRef('')
+  const safePreviewUrl = getSafeImageUrl(previewUrl)
 
   useEffect(() => {
     return () => {
@@ -176,9 +189,9 @@ export default function CreatePostModal({ onClose, onSubmit, initialPost = null 
               Image <span className="community-optional">(optional, max 5 MB)</span>
             </span>
 
-            {previewUrl ? (
+            {safePreviewUrl ? (
               <div className="community-upload-preview">
-                <img src={previewUrl} alt="Post upload preview" />
+                <img src={safePreviewUrl} alt="Post upload preview" />
                 <button
                   type="button"
                   className="community-remove-image-btn"
