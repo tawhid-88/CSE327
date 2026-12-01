@@ -11,7 +11,7 @@ import {
   WaitForIdPage,
 } from './features/accounts';
 import { AIGuidance } from './features/ai-guidance';
-import { HomePage } from './features/home';
+import { CommunityPage } from './features/community';
 import { CalendarPage } from './features/calendar';
 import { LostFoundPage } from './features/lost-found';
 import { ProfilePage } from './features/profile';
@@ -32,7 +32,7 @@ export default function App() {
         <Route path="/waiting-for-id" element={<WaitForIdPage />} />
 
         {/* CampusConnect Application routes */}
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<CommunityPage />} />
         <Route path="/ai-guidance" element={<AIGuidance />} />
         <Route path="/lost-found" element={<LostFoundPage />} />
         <Route path="/profile" element={<ProfilePage />} />

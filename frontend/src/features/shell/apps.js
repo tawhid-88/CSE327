@@ -3,7 +3,7 @@
 // To connect an app: add its route in App.jsx, and make "path" here the SAME address.
 // "icon" must match a name in components/ShellIcon.jsx.
 export const SHELL_APPS = [
-  { name: 'Home', path: '/', icon: 'home' },
+  { name: 'Community', path: '/', icon: 'users' },
   { name: 'AI Guidance', path: '/ai-guidance', icon: 'sparkles' },
   { name: 'Lost & Found', path: '/lost-found', icon: 'search' },
   { name: 'PABX Directory', path: '/pabx', icon: 'phone' },
