@@ -3,7 +3,7 @@
 -- Database: campusconnect_db
 -- Compatibility: MySQL 5.7+, MySQL 8.0+, MariaDB 10.3+ / phpMyAdmin
 -- Character Set: utf8mb4 / utf8mb4_unicode_ci
--- Generated for full project: Accounts, AI Guidance, Calendar & Events, Lost & Found
+-- Generated for full project: Accounts, AI Guidance, Calendar & Events, Community, Lost & Found
 -- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS `campusconnect_db`
@@ -410,6 +410,98 @@ CREATE TABLE `lost_found_item` (
   KEY `lost_found_item_date_idx` (`date_lost_or_found`)
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ---------------------------------------------------------------------
+-- Table: `community_post`
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS `community_post`;
+CREATE TABLE `community_post` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) NOT NULL,
+  `body` longtext NOT NULL,
+  `category` varchar(32) NOT NULL DEFAULT 'general',
+  `image` varchar(100) DEFAULT NULL,
+  `is_pinned` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` datetime(6) NOT NULL DEFAULT current_timestamp(6),
+  `updated_at` datetime(6) NOT NULL DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6),
+  `author_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `community_post_category_idx` (`category`),
+  KEY `community_post_is_pinned_idx` (`is_pinned`),
+  KEY `community_post_created_at_idx` (`created_at`),
+  KEY `community_post_author_id_fk` (`author_id`),
+  CONSTRAINT `fk_community_post_author` FOREIGN KEY (`author_id`) REFERENCES `accounts_user` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- Table: `community_comment`
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS `community_comment`;
+CREATE TABLE `community_comment` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `body` longtext NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT current_timestamp(6),
+  `author_id` bigint(20) NOT NULL,
+  `parent_id` bigint(20) DEFAULT NULL,
+  `post_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `community_comment_author_id_fk` (`author_id`),
+  KEY `community_comment_parent_id_fk` (`parent_id`),
+  KEY `community_comment_post_id_fk` (`post_id`),
+  CONSTRAINT `fk_community_comment_author` FOREIGN KEY (`author_id`) REFERENCES `accounts_user` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_community_comment_parent` FOREIGN KEY (`parent_id`) REFERENCES `community_comment` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_community_comment_post` FOREIGN KEY (`post_id`) REFERENCES `community_post` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- Table: `community_postvote`
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS `community_postvote`;
+CREATE TABLE `community_postvote` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `value` smallint(6) NOT NULL,
+  `created_at` datetime(6) NOT NULL DEFAULT current_timestamp(6),
+  `post_id` bigint(20) NOT NULL,
+  `user_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_community_post_vote` (`post_id`,`user_id`),
+  KEY `community_postvote_user_id_fk` (`user_id`),
+  CONSTRAINT `fk_community_postvote_post` FOREIGN KEY (`post_id`) REFERENCES `community_post` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_community_postvote_user` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- Table: `community_polloption`
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS `community_polloption`;
+CREATE TABLE `community_polloption` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `text` varchar(120) NOT NULL,
+  `position` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `post_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `community_polloption_post_id_fk` (`post_id`),
+  CONSTRAINT `fk_community_polloption_post` FOREIGN KEY (`post_id`) REFERENCES `community_post` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------
+-- Table: `community_pollvote`
+-- ---------------------------------------------------------------------
+DROP TABLE IF EXISTS `community_pollvote`;
+CREATE TABLE `community_pollvote` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `created_at` datetime(6) NOT NULL DEFAULT current_timestamp(6),
+  `option_id` bigint(20) NOT NULL,
+  `post_id` bigint(20) NOT NULL,
+  `user_id` bigint(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_community_poll_vote` (`post_id`,`user_id`),
+  KEY `community_pollvote_option_id_fk` (`option_id`),
+  KEY `community_pollvote_user_id_fk` (`user_id`),
+  CONSTRAINT `fk_community_pollvote_option` FOREIGN KEY (`option_id`) REFERENCES `community_polloption` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_community_pollvote_post` FOREIGN KEY (`post_id`) REFERENCES `community_post` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_community_pollvote_user` FOREIGN KEY (`user_id`) REFERENCES `accounts_user` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- =====================================================================
 -- Seed Data & Initial Records
 -- =====================================================================
@@ -457,6 +549,42 @@ INSERT INTO `calendar_sync_calendarevent` (`id`, `visibility`, `title`, `descrip
 (6, 'private', 'Pre-registration advising', '', 'advising', '2026-11-24 04:00:00', '2026-11-24 07:00:00', 0, 'Room 512', 0.95, 0, '[]', 'confirmed', 'd2d39746b7aa2a3a9199a5623e2b4863ba60b6b08f839eac11e5a5d156771039', '2026-11-16 17:17:59.542092', '2026-11-16 17:17:59.542096', 6, 4),
 (7, 'private', 'Resume workshop', '', 'other', NULL, NULL, 1, '', 0.4, 1, '["missing_or_invalid_date", "ambiguous_date", "low_confidence"]', 'pending_review', '836cb30a33497686d7dcf2525f5a6fd61ddbcdb0260d5329474864df72bef9cc', '2026-11-16 17:17:59.545484', '2026-11-16 17:17:59.545492', 7, 4);
 
+-- Data for `community_post`
+INSERT INTO `community_post` (`id`, `author_id`, `title`, `body`, `category`, `image`, `is_pinned`, `created_at`, `updated_at`) VALUES
+(1, 3, 'Welcome to the CampusConnect Community Feed!', 'Use this space to ask course questions, share study resources, review campus spots, and post student announcements. Please pick the right topic flair and keep discussions respectful.', 'announcements', NULL, 1, '2026-11-28 09:00:00.000000', '2026-11-28 09:00:00.000000'),
+(2, 1, 'CSE327 Software Engineering: Best practices for Git & PR reviews?', 'Our team is working across separate feature folders this week. Any tips for keeping migrations clean and avoiding merge conflicts before final demo?', 'courses', NULL, 0, '2026-11-30 14:20:00.000000', '2026-11-30 14:20:00.000000'),
+(3, 3, 'Quiet study spots on campus before final exams?', 'Central Library 4th floor gets packed after 11 AM. Where do you usually go for quiet group or solo study sessions?', 'academics', NULL, 0, '2026-11-30 18:45:00.000000', '2026-11-30 18:45:00.000000'),
+(4, 1, 'New coffee counter near the Plaza — quick review', 'Tried the iced latte between classes today. Fast service and student-friendly prices compared to off-campus cafes.', 'campus_life', NULL, 0, '2026-12-01 08:15:00.000000', '2026-12-01 08:15:00.000000'),
+(5, 3, 'How does Lost & Found ownership verification work?', 'I saw a lost item listed on the Lost & Found desk. Do I need to visit the admin office first, or answer the verification question online?', 'questions', NULL, 0, '2026-12-01 10:30:00.000000', '2026-12-01 10:30:00.000000'),
+(6, 1, 'Looking for 2 study partners for Algorithms & DBMS prep', 'Planning to meet twice a week in the library study rooms to solve past papers together. Drop a comment if you want to join!', 'general', NULL, 0, '2026-12-01 12:10:00.000000', '2026-12-01 12:10:00.000000');
+
+-- Data for `community_postvote`
+INSERT INTO `community_postvote` (`id`, `post_id`, `user_id`, `value`, `created_at`) VALUES
+(1, 1, 3, 1, '2026-11-28 09:05:00.000000'),
+(2, 2, 3, 1, '2026-11-30 14:30:00.000000'),
+(3, 3, 1, 1, '2026-11-30 19:00:00.000000'),
+(4, 4, 3, 1, '2026-12-01 08:25:00.000000'),
+(5, 5, 1, 1, '2026-12-01 10:40:00.000000');
+
+-- Data for `community_comment`
+INSERT INTO `community_comment` (`id`, `post_id`, `author_id`, `parent_id`, `body`, `created_at`) VALUES
+(1, 2, 3, NULL, 'Keep each feature inside its own Django app and React feature folder, and always pull main into your branch before opening a PR.', '2026-11-30 15:00:00.000000'),
+(2, 2, 1, 1, 'Thanks! That makes merging way cleaner.', '2026-11-30 15:12:00.000000'),
+(3, 3, 1, NULL, 'NAC 5th floor empty classrooms between 2 PM and 4 PM are usually super quiet.', '2026-11-30 19:10:00.000000'),
+(4, 5, 1, NULL, 'Open the item card, switch to the Claim tab, and answer the finder verification question directly online.', '2026-12-01 10:45:00.000000');
+
+-- Data for `community_polloption`
+INSERT INTO `community_polloption` (`id`, `post_id`, `text`, `position`) VALUES
+(1, 3, 'Central Library 4th Floor', 0),
+(2, 3, 'NAC 5th Floor Empty Classrooms', 1),
+(3, 3, 'SAC Study Lounge', 2),
+(4, 3, 'Campus Plaza Tables', 3);
+
+-- Data for `community_pollvote`
+INSERT INTO `community_pollvote` (`id`, `post_id`, `option_id`, `user_id`, `created_at`) VALUES
+(1, 3, 2, 1, '2026-11-30 19:15:00.000000'),
+(2, 3, 1, 3, '2026-11-30 19:20:00.000000');
+
 -- Data for `django_migrations`
 INSERT INTO `django_migrations` (`id`, `app`, `name`, `applied`) VALUES
 (1, 'contenttypes', '0001_initial', '2026-11-01 16:31:37.953210'),
@@ -485,7 +613,9 @@ INSERT INTO `django_migrations` (`id`, `app`, `name`, `applied`) VALUES
 (27, 'calendar_sync', '0002_gmailconnection', '2026-11-16 16:57:19.074945'),
 (28, 'calendar_sync', '0003_gmailoauthstate', '2026-11-16 16:57:19.103606'),
 (29, 'sessions', '0001_initial', '2026-11-16 16:57:28.246410'),
-(30, 'calendar_sync', '0004_alter_announcement_source_type', '2026-11-16 16:58:05.817598');
+(30, 'calendar_sync', '0004_alter_announcement_source_type', '2026-11-16 16:58:05.817598'),
+(31, 'community', '0001_initial', '2026-12-01 07:20:00.000000'),
+(32, 'community', '0002_polloption_pollvote', '2026-12-01 15:57:00.000000');
 
 SET FOREIGN_KEY_CHECKS = 1;
 
