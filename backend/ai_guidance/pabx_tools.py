@@ -46,8 +46,8 @@ def searchPabxDirectory(user, args):
             | Q(extension_number__icontains=word)
             | Q(department__name__icontains=word)
         )
-    if departmentWord:
-        contacts = contacts.filter(department__name__icontains=departmentWord)
+    for word in departmentWord.split()[:MAX_PABX_WORDS]:
+        contacts = contacts.filter(department__name__icontains=word)
     if category:
         contacts = contacts.filter(department__category=category)
 
