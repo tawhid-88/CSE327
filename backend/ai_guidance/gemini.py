@@ -5,6 +5,7 @@ from google.genai import types
 
 from .memory_tools import TOOLS, MEMORY_SYSTEM_NOTE, memory_enabled, run_tool
 from .calendar_tools import CALENDAR_DECLARATIONS, CALENDAR_TOOL_NAMES, calendar_system_note, run_calendar_tool
+from .pabx_tools import PABX_DECLARATIONS, PABX_SYSTEM_NOTE, PABX_TOOL_NAMES, run_pabx_tool
 
 # Tried in this order. If one fails for any reason (quota, overloaded, error),
 # the next one is used. Limits are per model, so each has its own allowance.
@@ -57,8 +58,8 @@ def build_contents(chat):
 def build_config(chat):
     # The calendar tool is always on. The memory tools only when memory is on.
     memory_on = not getattr(chat, "memory_off", False) and memory_enabled(chat.user)
-    notes = [SYSTEM_PROMPT, calendar_system_note()]
-    declarations = list(CALENDAR_DECLARATIONS)
+    notes = [SYSTEM_PROMPT, calendar_system_note(), PABX_SYSTEM_NOTE]
+    declarations = list(CALENDAR_DECLARATIONS) + list(PABX_DECLARATIONS)
     if memory_on:
         notes.append(MEMORY_SYSTEM_NOTE)
         declarations += TOOLS[0].function_declarations
@@ -97,7 +98,9 @@ def reply_with_model(client, model, chat, config):
         contents.append(model_content)
         result_parts = []
         for call in calls:
-            if call.name in CALENDAR_TOOL_NAMES:
+            if call.name in PABX_TOOL_NAMES:
+                result = run_pabx_tool(chat.user, call.name, dict(call.args or {}))
+            elif call.name in CALENDAR_TOOL_NAMES:
                 result = run_calendar_tool(chat.user, call.name, dict(call.args or {}), chat)
             else:
                 result = run_tool(chat.user, call.name, dict(call.args or {}))
