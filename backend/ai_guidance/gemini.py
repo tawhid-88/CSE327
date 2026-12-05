@@ -75,6 +75,7 @@ def build_config(chat):
 def reply_with_model(client, model, chat, config):
     """Ask one model for a reply. If Gemini asks for a memory tool, run it and ask again."""
     contents = build_contents(chat)
+    chat.pending_action = None  # set by a tool when the screen should open something
 
     for _ in range(MAX_TOOL_ROUNDS + 1):
         response = client.models.generate_content(
@@ -97,7 +98,7 @@ def reply_with_model(client, model, chat, config):
         result_parts = []
         for call in calls:
             if call.name in CALENDAR_TOOL_NAMES:
-                result = run_calendar_tool(chat.user, call.name, dict(call.args or {}))
+                result = run_calendar_tool(chat.user, call.name, dict(call.args or {}), chat)
             else:
                 result = run_tool(chat.user, call.name, dict(call.args or {}))
             result_parts.append(

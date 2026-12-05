@@ -161,3 +161,36 @@ export async function editMessage(chatId, messageId, text) {
   if (!res.ok) throw new Error(data.error || 'Could not edit the message')
   return data
 }
+
+export async function calendarImportRead(attachmentId) {
+  const form = new FormData()
+  form.append('attachment_id', attachmentId)
+  const res = await fetch(`${BASE}/calendar-import/read/`, {
+    method: 'POST',
+    body: form,
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    const err = new Error(data.error || 'Could not read the file')
+    err.status = res.status
+    throw err
+  }
+  return data
+}
+
+export async function calendarImportSave(rows) {
+  const res = await fetch(`${BASE}/calendar-import/save/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ rows }),
+  })
+  const data = await res.json().catch(() => ({}))
+  // 400 with an errors list is a normal answer: the window shows each error next to its row
+  if (res.status === 400 && Array.isArray(data.errors)) return data
+  if (!res.ok) {
+    const err = new Error(data.error || 'Could not save the events')
+    err.status = res.status
+    throw err
+  }
+  return data
+}

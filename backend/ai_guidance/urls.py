@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import calendar_import_views, views
 
 urlpatterns = [
     path("chats/", views.ChatListCreate.as_view()),
@@ -15,4 +15,6 @@ urlpatterns = [
     path("memory/setting/", views.MemorySettingView.as_view()),
     path("memory/delete-many/", views.MemoryDeleteMany.as_view()),
     path("memory/<int:pk>/", views.MemoryDetail.as_view()),
+    path("calendar-import/read/", calendar_import_views.CalendarImportRead.as_view()),
+    path("calendar-import/save/", calendar_import_views.CalendarImportSave.as_view()),
 ]

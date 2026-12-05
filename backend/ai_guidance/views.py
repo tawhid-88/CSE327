@@ -90,6 +90,7 @@ class ChatSend(BaseAIView, APIView):
                 "chat": ChatSerializer(chat).data,
                 "user_message": MessageSerializer(user_msg).data,
                 "reply": MessageSerializer(reply).data,
+                "action": getattr(chat, "pending_action", None),
             },
             status=status.HTTP_201_CREATED,
         )
@@ -231,5 +232,6 @@ class MessageEdit(BaseAIView, APIView):
             {
                 "user_message": MessageSerializer(message).data,
                 "reply": MessageSerializer(reply).data,
+                "action": getattr(chat, "pending_action", None),
             }
         )
