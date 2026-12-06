@@ -39,8 +39,8 @@ export default function CalendarPage() {
   }
 
   function handleChanged(updated, action) {
-    setSelected(action === "rejected" ? null : updated);
-    setBanner(action === "saved" ? "Event updated." : action === "confirmed" ? "Event confirmed." : "Event rejected and removed.");
+    setSelected(action === "rejected" || action === "deleted" ? null : updated);
+    setBanner(action === "saved" ? "Event updated." : action === "confirmed" ? "Event confirmed." : action === "deleted" ? "Event deleted." : "Event rejected and removed.");
     refreshAll();
   }
 
@@ -49,6 +49,8 @@ export default function CalendarPage() {
     setBanner(
       result.duplicate_announcement
         ? "That announcement was already imported."
+        : result.imported === 0 && !result.skipped_duplicates
+          ? "No events were found in that announcement."
         : `Imported ${result.imported} event(s)${result.needs_review ? `, ${result.needs_review} need your review` : ""}.`
     );
     refreshAll();

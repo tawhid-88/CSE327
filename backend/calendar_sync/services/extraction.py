@@ -44,7 +44,7 @@ class ExtractionError(Exception):
         "ollama_model_unavailable": 503,
         "ollama_unavailable": 503,
         "ollama_timeout": 504,
-        "too_many_events": 422,
+        "invalid_image_file": 400,
     }
 
     def __init__(self, code: str, message: str):

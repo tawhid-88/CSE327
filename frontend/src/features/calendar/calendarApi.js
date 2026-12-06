@@ -1,5 +1,5 @@
 /** All calendar HTTP calls live here. Components never call fetch() directly. */
-import { api } from "../../shared/apiClient";
+import { api, request } from "../../shared/apiClient";
 
 const BASE = "/api/calendar";
 
@@ -21,3 +21,6 @@ export const importAnnouncement = (payload) => api.post(`${BASE}/announcements/i
 export const getSyncStatus = () => api.get(`${BASE}/sync/status/`);
 export const runDemoSync = () => api.post(`${BASE}/sync/demo/`);
 export const getSampleEmails = () => api.get(`${BASE}/sync/samples/`);
+
+/** Owner (or staff for university events) removes an event. The server answers 204 with no body. */
+export const deleteEvent = (id) => request(`${BASE}/events/${id}/`, { method: "DELETE" });

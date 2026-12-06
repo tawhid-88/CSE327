@@ -119,3 +119,12 @@ def use_extractor(monkeypatch):
         monkeypatch.setattr(extraction, "get_extractor", lambda: stub)
         return stub
     return _use
+
+
+import pytest as _pytest_keys
+
+
+@_pytest_keys.fixture(autouse=True)
+def block_real_gemini_key(settings):
+    """Tests must never use the real Gemini key from backend/.env (a test that needs one sets its own)."""
+    settings.GEMINI_API_KEY = ''

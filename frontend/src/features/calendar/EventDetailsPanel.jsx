@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { categoryStyle, getCategory } from "./categoryConfig";
-import { confirmEvent, rejectEvent } from "./calendarApi";
+import { confirmEvent, deleteEvent, rejectEvent } from "./calendarApi";
 import { describeWhen } from "./dateUtils";
 import EventEditForm from "./EventEditForm";
 import SourceInfo from "./SourceInfo";
@@ -19,6 +19,7 @@ export default function EventDetailsPanel({ event, onBack, onChanged }) {
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const category = getCategory(event.category);
   const pending = event.status === "pending_review";
 
@@ -31,6 +32,19 @@ export default function EventDetailsPanel({ event, onBack, onChanged }) {
     } catch (err) {
       setError(err.message);
     } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove() {
+    setBusy(true);
+    setError("");
+    try {
+      await deleteEvent(event.id);
+      onChanged(event, "deleted");
+    } catch (err) {
+      setError(err.message);
+      setConfirmingDelete(false);
       setBusy(false);
     }
   }
@@ -81,6 +95,15 @@ export default function EventDetailsPanel({ event, onBack, onChanged }) {
       {event.can_edit && (
         <div className="actions">
           <button type="button" className="btn" onClick={() => setEditing(true)} disabled={busy}>Edit</button>
+          {confirmingDelete ? (
+            <>
+              <span className="muted">Delete this event?</span>
+              <button type="button" className="btn btn--danger" disabled={busy} onClick={remove}>Yes, delete</button>
+              <button type="button" className="btn" disabled={busy} onClick={() => setConfirmingDelete(false)}>Keep it</button>
+            </>
+          ) : (
+            <button type="button" className="btn btn--danger" disabled={busy} onClick={() => setConfirmingDelete(true)}>Delete</button>
+          )}
           {pending && (
             <>
               <button type="button" className="btn btn--primary" disabled={busy || !event.start_date} onClick={() => decide(confirmEvent)}>

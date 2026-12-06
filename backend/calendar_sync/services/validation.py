@@ -67,7 +67,11 @@ def validate_event(raw: RawEvent, received_at) -> ValidatedEvent | None:
         end_time = parse_time(raw.end_time) if raw.end_time else None
         if end_day:
             if all_day:
-                candidate = local_midnight(end_day) if end_day > start_day else None
+                if end_day < start_day:
+                    reasons.append("end_before_start")
+                    candidate = None
+                else:
+                    candidate = local_midnight(end_day) if end_day > start_day else None
             elif end_time is not None:
                 candidate = combine_local(end_day, end_time)
             else:

@@ -55,7 +55,7 @@ from .services.importer import (
 from .services.types import AnnouncementInput
 from .services.dates import combine_local, local_midnight, parse_date, parse_time
 from .services.types import ValidatedEvent
-from .services.validation import MAX_EVENTS_PER_ANNOUNCEMENT
+from .services.validation import MAX_EVENTS_PER_ANNOUNCEMENT, _clean
 
 logger = logging.getLogger("calendar_sync")
 MAX_EVENTS_PER_RANGE = 1000
@@ -154,6 +154,13 @@ class EventDetailView(APIView):
             setattr(event, field, value)
         event.save()
         return Response(CalendarEventSerializer(event, context={"request": request}).data)
+
+    def delete(self, request, pk):
+        event = _event_or_404(request.user, pk)
+        if not can_edit_event(request.user, event):
+            raise PermissionDenied("You cannot delete this event.")
+        event.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class EventDecisionView(APIView):
@@ -324,7 +331,7 @@ class AnnouncementImportView(_AIView):
             event_number = index + 1
             if not isinstance(payload, dict):
                 return error(f"Event {event_number} is invalid.", "review_required", 400)
-            title = str(payload.get("title") or "").strip()
+            title = _clean(str(payload.get("title") or ""), 255)
             if not title:
                 return error(f"Event {event_number} needs a title.", "review_required", 400)
             start_day = parse_date(payload.get("start_date"))
@@ -367,11 +374,11 @@ class AnnouncementImportView(_AIView):
             items.append(ValidatedEvent(
                 title=title[:255],
                 category=payload.get("category") if payload.get("category") in EventCategory.values else EventCategory.OTHER,
-                description=str(payload.get("description") or "")[:5000],
+                description=_clean(str(payload.get("description") or ""), 5000),
                 start_at=start_at,
                 end_at=end_at,
                 all_day=all_day,
-                location=str(payload.get("location") or "")[:255],
+                location=_clean(str(payload.get("location") or ""), 255),
                 confidence=None,
                 needs_review=False,
                 review_reasons=[],

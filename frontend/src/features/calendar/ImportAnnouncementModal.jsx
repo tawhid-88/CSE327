@@ -38,15 +38,17 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
   const [samples, setSamples] = useState([]);
   const firstField = useRef(null);
   const imagePreviewRef = useRef("");
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose; // always the latest function, without re-running the effect
 
   useEffect(() => {
     firstField.current?.focus();
     getSyncStatus().then(setSync).catch(() => {});
     getSampleEmails().then(setSamples).catch(() => setSamples([])); // 404 when demo mode is off: fine
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => e.key === "Escape" && onCloseRef.current();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, []);
 
   useEffect(() => () => {
     if (imagePreviewRef.current) URL.revokeObjectURL(imagePreviewRef.current);
