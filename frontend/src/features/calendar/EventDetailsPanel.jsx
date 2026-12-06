@@ -67,10 +67,10 @@ export default function EventDetailsPanel({ event, onBack, onChanged }) {
 
   return (
     <section aria-label="Event details">
-      <button type="button" className="link-btn" onClick={onBack}>← Back to synced events</button>
+      <button type="button" className="link-btn" onClick={onBack}>← Back to imported events</button>
       <div className="details__badges">
         <span className="badge" style={categoryStyle(event.category)}>{category.label}</span>
-        {event.synced_from_email && <span className="badge badge--synced">Synced from email</span>}
+        {event.synced_from_email && <span className="badge badge--synced">Imported from announcement</span>}
         {event.visibility === "university" && <span className="badge badge--uni">University-wide</span>}
       </div>
       <h3 className="panel__title">{event.title}</h3>

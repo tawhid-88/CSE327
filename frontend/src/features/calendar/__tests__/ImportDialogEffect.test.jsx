@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,7 +15,7 @@ beforeEach(() => {
 describe("import dialog setup", () => {
   it("loads its data once, even when the parent re-renders with a new onClose", async () => {
     const { rerender } = render(<ImportAnnouncementModal onClose={() => {}} onImported={() => {}} />);
-    await screen.findByText(/Text and email extraction/);
+    await waitFor(() => expect(api.getSyncStatus).toHaveBeenCalled());
     rerender(<ImportAnnouncementModal onClose={() => {}} onImported={() => {}} />);
     rerender(<ImportAnnouncementModal onClose={() => {}} onImported={() => {}} />);
     expect(api.getSyncStatus).toHaveBeenCalledTimes(1);

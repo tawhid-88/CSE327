@@ -220,6 +220,12 @@ class ImageAwareExtractor:
             except PDFExtractionError as exc:
                 raise ExtractionError(exc.code, exc.message) from exc
         try:
+            if settings.GEMINI_API_KEY:  # pictures go to Gemini; without a key the old Ollama reader runs
+                from .image_gemini import ImageGeminiError, extract_image_events
+                try:
+                    return extract_image_events(data)
+                except ImageGeminiError as exc:
+                    raise ExtractionError(exc.code, exc.message) from exc
             return extract_poster_event(data)
         except ImageExtractionError as exc:
             raise ExtractionError(exc.code, exc.message) from exc

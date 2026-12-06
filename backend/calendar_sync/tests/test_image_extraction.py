@@ -1,3 +1,4 @@
+from calendar_sync.services.validation import MAX_EVENTS_PER_ANNOUNCEMENT
 from io import BytesIO
 import json
 
@@ -173,7 +174,7 @@ def test_ollama_rejects_more_events_than_review_flow_supports(monkeypatch, setti
                 message = type(
                     "Message",
                     (),
-                    {"content": json.dumps({"events": [event] * 21, "no_event_reason": None})},
+                    {"content": json.dumps({"events": [event] * (MAX_EVENTS_PER_ANNOUNCEMENT + 1), "no_event_reason": None})},
                 )()
             return Response()
 

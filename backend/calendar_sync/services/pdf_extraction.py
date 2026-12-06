@@ -183,8 +183,81 @@ def _has_clock_time(text: str, fallback_year: int | None) -> bool:
     return bool(_TIME_RE.search(without_dates))
 
 
+_TABLE_DATE_RE = re.compile(r"^(\d{1,2})-([A-Za-z]{3,9})-(\d{2}|\d{4})$")
+_WEEKDAYS = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+
+
+_TABLE_DEADLINE_RE = re.compile(
+    r"\b(last day|ends?|begins?|deadline|payment|tuition|registration|add\s*/\s*drop|drop|withdraw|submission)\b",
+    re.IGNORECASE,
+)
+
+
+def _table_category(title: str) -> str:
+    category = _category(title)
+    if category == "other" and _TABLE_DEADLINE_RE.search(title) and not re.search(r"\b(holiday|no classes)\b", title, re.IGNORECASE):
+        return "deadline"
+    return category
+
+
+def _events_from_table(text: str) -> list[RawEvent]:
+    """Calendar tables with one row per date: a 'DD-Mon-YY' line, a weekday line, then one event per line."""
+    rows = []
+    current = None
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        match = _TABLE_DATE_RE.match(line)
+        if match:
+            month = _MONTHS.get(match.group(2).casefold())
+            year = int(match.group(3))
+            year = year + 2000 if year < 100 else year
+            try:
+                day = date(year, month, int(match.group(1))) if month else None
+            except ValueError:
+                day = None
+            current = (day, [])
+            rows.append(current)
+            continue
+        if current is None or line.casefold() in _WEEKDAYS:
+            continue
+        current[1].append(line)
+    if sum(1 for day, _ in rows if day) < 2:
+        return []
+    events = []
+    for day, titles in rows:
+        if day is None:
+            continue
+        for title in titles:
+            events.append(RawEvent(
+                title=title[:255],
+                description="Extracted from a PDF table; verify the details before confirming.",
+                category=_table_category(title),
+                start_date=day.isoformat(),
+                start_time=None,
+                end_date=day.isoformat(),
+                end_time=None,
+                all_day=True,
+                location=None,
+                date_ambiguous=False,
+                ambiguity_note=None,
+                time_ambiguous=False,
+                confidence=0.8,
+            ))
+    return events
+
+
 def _events_from_text(text: str) -> list[RawEvent]:
     text = _normalise_text(text)
+    table_events = _events_from_table(text)
+    if table_events:
+        if len(table_events) > MAX_EVENTS_PER_ANNOUNCEMENT:
+            raise PDFExtractionError(
+                "too_many_events",
+                f"This PDF contains more than {MAX_EVENTS_PER_ANNOUNCEMENT} event rows. Split it into smaller PDFs.",
+            )
+        return table_events
     years = {int(value) for value in _YEAR_RE.findall(text)}
     fallback_year = next(iter(years)) if len(years) == 1 else None
     document_category = _category(text)

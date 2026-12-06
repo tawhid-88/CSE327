@@ -13,9 +13,12 @@ from .models import Announcement, CalendarEvent
 
 
 def visible_events(user):
-    return CalendarEvent.objects.filter(
-        Q(owner=user) | Q(visibility=CalendarEvent.Visibility.UNIVERSITY, status=CalendarEvent.Status.CONFIRMED)
-    ).select_related("announcement")
+    allowed = Q(owner=user) | Q(
+        visibility=CalendarEvent.Visibility.UNIVERSITY, status=CalendarEvent.Status.CONFIRMED
+    )
+    if getattr(user, "is_staff", False):
+        allowed |= Q(visibility=CalendarEvent.Visibility.UNIVERSITY)  # admins also see pending university events
+    return CalendarEvent.objects.filter(allowed).select_related("announcement")
 
 
 def can_edit_event(user, event: CalendarEvent) -> bool:
@@ -26,6 +29,10 @@ def can_edit_event(user, event: CalendarEvent) -> bool:
 
 def can_view_source(user, announcement: Announcement) -> bool:
     if announcement.owner_id == user.id:
+        return True
+    if getattr(user, "is_staff", False) and announcement.events.filter(
+        visibility=CalendarEvent.Visibility.UNIVERSITY
+    ).exists():
         return True
     return announcement.events.filter(
         visibility=CalendarEvent.Visibility.UNIVERSITY, status=CalendarEvent.Status.CONFIRMED

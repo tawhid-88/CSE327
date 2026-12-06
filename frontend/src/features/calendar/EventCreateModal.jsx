@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CATEGORIES } from "./categoryConfig";
 import { createEvent } from "./calendarApi";
+import { useIsAdmin } from "./useIsAdmin";
 
 export default function EventCreateModal({ date, onClose, onCreated }) {
   const [form, setForm] = useState({
@@ -14,6 +15,8 @@ export default function EventCreateModal({ date, onClose, onCreated }) {
     end_time: "",
   });
   const [saving, setSaving] = useState(false);
+  const isAdmin = useIsAdmin();
+  const [university, setUniversity] = useState(false);
   const [error, setError] = useState("");
   const set = (key) => (e) => setForm((current) => ({ ...current, [key]: e.target.value }));
 
@@ -27,6 +30,7 @@ export default function EventCreateModal({ date, onClose, onCreated }) {
         start_time: form.start_time || null,
         end_date: form.end_date || null,
         end_time: form.end_time || null,
+        ...(isAdmin && university ? { visibility: "university" } : {}),
       });
       onCreated(created);
     } catch (err) {
@@ -60,6 +64,12 @@ export default function EventCreateModal({ date, onClose, onCreated }) {
           <p className="hint">Leave the start time empty for an all-day event.</p>
           <label>Location<input value={form.location} onChange={set("location")} maxLength={255} /></label>
           <label>Description<textarea rows={3} value={form.description} onChange={set("description")} /></label>
+          {isAdmin && (
+            <label className="check">
+              <input type="checkbox" checked={university} onChange={(e) => setUniversity(e.target.checked)} />
+              Publish university-wide
+            </label>
+          )}
           {error && <p className="notice notice--error" role="alert">{error}</p>}
           <div className="actions">
             <button type="submit" className="btn btn--primary" disabled={saving}>{saving ? "Saving…" : "Add event"}</button>

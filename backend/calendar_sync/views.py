@@ -67,12 +67,7 @@ def error(detail: str, code: str, http_status: int) -> Response:
 
 def _event_or_404(user, pk) -> CalendarEvent:
     # Own events (any status) + published university events. Everything else is a 404.
-    event = (
-        CalendarEvent.objects.select_related("announcement")
-        .filter(Q(owner=user) | Q(visibility=CalendarEvent.Visibility.UNIVERSITY, status=CalendarEvent.Status.CONFIRMED))
-        .filter(pk=pk)
-        .first()
-    )
+    event = visible_events(user).filter(pk=pk).first()
     if event is None:
         raise Http404
     return event
@@ -150,6 +145,8 @@ class EventDetailView(APIView):
             raise PermissionDenied("You cannot edit this event.")
         serializer = EventUpdateSerializer(data=request.data, partial=True, context={"event": event})
         serializer.is_valid(raise_exception=True)
+        if serializer.validated_data.get("visibility", event.visibility) != event.visibility and not request.user.is_staff:
+            raise PermissionDenied("Only admins can change who sees an event.")
         for field, value in serializer.validated_data.items():
             setattr(event, field, value)
         event.save()

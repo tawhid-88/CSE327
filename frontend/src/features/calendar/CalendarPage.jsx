@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./tokens.css";
 import "./calendar.css";
+import "./calendarPolish.css";
 import CalendarToolbar from "./CalendarToolbar";
 import CategoryLegend from "./CategoryLegend";
 import EventDetailsPanel from "./EventDetailsPanel";
@@ -63,6 +64,7 @@ export default function CalendarPage() {
     refreshAll();
   }
 
+  const reviewCount = events.filter((e) => e.status === "pending_review").length;
   const periodLabel = view === "week" ? weekLabel(anchor) : monthLabel(anchor);
 
   return (
@@ -79,6 +81,10 @@ export default function CalendarPage() {
       </header>
 
       {banner && <p className="notice notice--ok" role="status">{banner}</p>}
+
+      {reviewCount > 0 && (
+        <p className="notice notice--warn review-count">{reviewCount} event(s) in this view are waiting for your check.</p>
+      )}
 
       <div className="layout">
         <section className="card card--calendar" aria-busy={status === "loading"}>
@@ -119,7 +125,7 @@ export default function CalendarPage() {
             <EventDetailsPanel key={selected.id} event={selected} onBack={() => setSelected(null)} onChanged={handleChanged} />
           ) : (
             <>
-              <h3 className="panel__title">Synced from email</h3>
+              <h3 className="panel__title">Imported events</h3>
               <SyncedEventsList {...synced} onSelect={selectEvent} />
             </>
           )}

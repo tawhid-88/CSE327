@@ -9,7 +9,7 @@ function senderLabel(event) {
 
 /** The "Synced from email" card contents: date tile + title + where it came from. */
 export default function SyncedEventsList({ status, events, error, onSelect }) {
-  if (status === "loading" && events.length === 0) return <p className="muted" role="status">Loading synced events…</p>;
+  if (status === "loading" && events.length === 0) return <p className="muted" role="status">Loading imported events…</p>;
   if (status === "error") return <p className="notice notice--error" role="alert">{error}</p>;
   if (events.length === 0) {
     return <p className="muted">Nothing synced yet. Use “Import announcement” to add events from an email.</p>;

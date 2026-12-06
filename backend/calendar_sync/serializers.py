@@ -38,7 +38,7 @@ def source_payload(announcement: Announcement | None, user, *, shared: bool) -> 
         "is_demo": announcement.source_type == Announcement.SourceType.SAMPLE,
         "subject": announcement.subject,
         "sender_name": announcement.sender_name,
-        "sender_email": announcement.sender_email,
+        "sender_email": announcement.sender_email if is_owner else "",
         "received_at": announcement.received_at,
         "original_link": announcement.original_link if is_owner else "",
     }
@@ -119,6 +119,8 @@ class EventUpdateSerializer(serializers.Serializer):
     end_date = serializers.DateField(required=False, allow_null=True)
     end_time = serializers.TimeField(required=False, allow_null=True, input_formats=["%H:%M", "%H:%M:%S"])
 
+    visibility = serializers.ChoiceField(choices=CalendarEvent.Visibility.choices, required=False)
+
     DATE_KEYS = ("start_date", "start_time", "end_date", "end_time")
 
     def validate_title(self, value):
@@ -174,7 +176,9 @@ class EventUpdateSerializer(serializers.Serializer):
 
 
 class EventCreateSerializer(serializers.Serializer):
-    """Create a private, confirmed event owned by the signed-in user."""
+    """Create a confirmed event owned by the signed-in user (private, unless an admin chooses university)."""
+
+    visibility = serializers.ChoiceField(choices=CalendarEvent.Visibility.choices, required=False, default="private")
 
     title = serializers.CharField(max_length=255)
     description = serializers.CharField(max_length=5000, required=False, allow_blank=True, default="")
@@ -191,6 +195,8 @@ class EventCreateSerializer(serializers.Serializer):
         return value.strip()
 
     def validate(self, attrs):
+        if attrs.get("visibility") == "university" and not getattr(self.context["request"].user, "is_staff", False):
+            raise serializers.ValidationError({"visibility": "Only admins can publish university-wide events."})
         start_date = attrs["start_date"]
         start_time = attrs.get("start_time")
         end_date = attrs.get("end_date")
