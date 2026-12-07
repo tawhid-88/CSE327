@@ -12,7 +12,7 @@ from .dates import combine_local, local_midnight, parse_date, parse_time, to_loc
 from .schemas import RawEvent, RawExtraction
 from .types import AnnouncementInput, ExtractionOutcome, ValidatedEvent
 
-MAX_EVENTS_PER_ANNOUNCEMENT = 20
+MAX_EVENTS_PER_ANNOUNCEMENT = 60
 MAX_PLAUSIBLE_GAP_DAYS = 366  # an event > 1 year from the email date is suspicious
 
 
@@ -67,7 +67,11 @@ def validate_event(raw: RawEvent, received_at) -> ValidatedEvent | None:
         end_time = parse_time(raw.end_time) if raw.end_time else None
         if end_day:
             if all_day:
-                candidate = local_midnight(end_day) if end_day > start_day else None
+                if end_day < start_day:
+                    reasons.append("end_before_start")
+                    candidate = None
+                else:
+                    candidate = local_midnight(end_day) if end_day > start_day else None
             elif end_time is not None:
                 candidate = combine_local(end_day, end_time)
             else:

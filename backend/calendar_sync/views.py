@@ -55,7 +55,7 @@ from .services.importer import (
 from .services.types import AnnouncementInput
 from .services.dates import combine_local, local_midnight, parse_date, parse_time
 from .services.types import ValidatedEvent
-from .services.validation import MAX_EVENTS_PER_ANNOUNCEMENT
+from .services.validation import MAX_EVENTS_PER_ANNOUNCEMENT, _clean
 
 logger = logging.getLogger("calendar_sync")
 MAX_EVENTS_PER_RANGE = 1000
@@ -67,12 +67,7 @@ def error(detail: str, code: str, http_status: int) -> Response:
 
 def _event_or_404(user, pk) -> CalendarEvent:
     # Own events (any status) + published university events. Everything else is a 404.
-    event = (
-        CalendarEvent.objects.select_related("announcement")
-        .filter(Q(owner=user) | Q(visibility=CalendarEvent.Visibility.UNIVERSITY, status=CalendarEvent.Status.CONFIRMED))
-        .filter(pk=pk)
-        .first()
-    )
+    event = visible_events(user).filter(pk=pk).first()
     if event is None:
         raise Http404
     return event
@@ -150,10 +145,19 @@ class EventDetailView(APIView):
             raise PermissionDenied("You cannot edit this event.")
         serializer = EventUpdateSerializer(data=request.data, partial=True, context={"event": event})
         serializer.is_valid(raise_exception=True)
+        if serializer.validated_data.get("visibility", event.visibility) != event.visibility and not request.user.is_staff:
+            raise PermissionDenied("Only admins can change who sees an event.")
         for field, value in serializer.validated_data.items():
             setattr(event, field, value)
         event.save()
         return Response(CalendarEventSerializer(event, context={"request": request}).data)
+
+    def delete(self, request, pk):
+        event = _event_or_404(request.user, pk)
+        if not can_edit_event(request.user, event):
+            raise PermissionDenied("You cannot delete this event.")
+        event.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class EventDecisionView(APIView):
@@ -324,7 +328,7 @@ class AnnouncementImportView(_AIView):
             event_number = index + 1
             if not isinstance(payload, dict):
                 return error(f"Event {event_number} is invalid.", "review_required", 400)
-            title = str(payload.get("title") or "").strip()
+            title = _clean(str(payload.get("title") or ""), 255)
             if not title:
                 return error(f"Event {event_number} needs a title.", "review_required", 400)
             start_day = parse_date(payload.get("start_date"))
@@ -367,11 +371,11 @@ class AnnouncementImportView(_AIView):
             items.append(ValidatedEvent(
                 title=title[:255],
                 category=payload.get("category") if payload.get("category") in EventCategory.values else EventCategory.OTHER,
-                description=str(payload.get("description") or "")[:5000],
+                description=_clean(str(payload.get("description") or ""), 5000),
                 start_at=start_at,
                 end_at=end_at,
                 all_day=all_day,
-                location=str(payload.get("location") or "")[:255],
+                location=_clean(str(payload.get("location") or ""), 255),
                 confidence=None,
                 needs_review=False,
                 review_reasons=[],

@@ -1,0 +1,169 @@
+.cim-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.cim-window {
+  background: #fff;
+  color: #1f2937;
+  width: min(1180px, 96vw);
+  max-height: 90vh;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cim-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.cim-close {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.cim-body {
+  padding: 20px;
+  overflow: auto;
+}
+
+.cim-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+}
+
+.cim-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: cim-spin 0.8s linear infinite;
+}
+
+@keyframes cim-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cim-error {
+  color: #b91c1c;
+}
+
+.cim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.cim-table th,
+.cim-table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.cim-row-off {
+  background: #fef3c7;
+}
+
+.cim-flag {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #b45309;
+}
+
+.cim-note {
+  color: #b45309;
+}
+
+.cim-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 14px 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.cim-save {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  cursor: pointer;
+}
+
+.cim-save:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cim-row-error {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+.cim-success {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.cim-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  color: #1f2937;
+}
+
+.cim-table {
+  table-layout: fixed;
+}
+
+.cim-table th:nth-child(1) {
+  width: 40px;
+}
+
+.cim-table th:nth-child(3),
+.cim-table th:nth-child(4) {
+  width: 135px;
+}
+
+.cim-table th:nth-child(5) {
+  width: 115px;
+}
+
+.cim-existing {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #374151;
+}

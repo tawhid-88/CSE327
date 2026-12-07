@@ -4,9 +4,10 @@ import {
 } from "./calendarApi";
 import { describeWhen, todayInCalendarZone } from "./dateUtils";
 import { CATEGORIES, getCategory } from "./categoryConfig";
+import { useIsAdmin } from "./useIsAdmin";
 
 const EMPTY = { subject: "", sender_email: "", sender_name: "", body: "", received: todayInCalendarZone(), university: false };
-const MAX_REVIEW_EVENTS = 20;
+const MAX_REVIEW_EVENTS = 60;
 const MAX_VISUAL_UPLOAD_BYTES = 10_000_000;
 const REVIEW_REASON_LABELS = {
   ambiguous_date: "date is ambiguous",
@@ -25,6 +26,7 @@ const REVIEW_REASON_LABELS = {
  */
 export default function ImportAnnouncementModal({ onClose, onImported }) {
   const [tab, setTab] = useState("paste");
+  const isAdmin = useIsAdmin();
   const [form, setForm] = useState(EMPTY);
   const [file, setFile] = useState(null);
   const [imageFile, setImageFile] = useState(null);
@@ -38,15 +40,17 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
   const [samples, setSamples] = useState([]);
   const firstField = useRef(null);
   const imagePreviewRef = useRef("");
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose; // always the latest function, without re-running the effect
 
   useEffect(() => {
     firstField.current?.focus();
     getSyncStatus().then(setSync).catch(() => {});
     getSampleEmails().then(setSamples).catch(() => setSamples([])); // 404 when demo mode is off: fine
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => e.key === "Escape" && onCloseRef.current();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, []);
 
   useEffect(() => () => {
     if (imagePreviewRef.current) URL.revokeObjectURL(imagePreviewRef.current);
@@ -212,21 +216,8 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">×</button>
         </header>
 
-        {sync && (
-          <p className="notice notice--info">
-            {sync.extraction_backend === "gemini"
-              ? "Text and email extraction: Gemini. "
-              : sync.extraction_backend === "demo-fixtures"
-                ? "Demo mode: only built-in sample emails can be extracted as text/email (no Gemini key configured). "
-                : "Gemini is not configured for text/email imports. "}
-            {sync.image_vision_backend && `Image uploads use ${sync.image_vision_backend}; PDFs use local text extraction and OCR, so they do not need an AI model. `}
-            Live mailbox sync is not available in this build: emails are imported manually.
-          </p>
-        )}
-
         <div className="segmented segmented--wide" role="tablist">
           <button type="button" role="tab" aria-selected={tab === "paste"} className={`segmented__btn${tab === "paste" ? " segmented__btn--active" : ""}`} onClick={() => setTab("paste")}>Paste text</button>
-          <button type="button" role="tab" aria-selected={tab === "eml"} className={`segmented__btn${tab === "eml" ? " segmented__btn--active" : ""}`} onClick={() => setTab("eml")}>Upload .eml</button>
           <button type="button" role="tab" aria-selected={tab === "image"} className={`segmented__btn${tab === "image" ? " segmented__btn--active" : ""}`} onClick={() => setTab("image")}>Upload PDF/image</button>
         </div>
 
@@ -273,10 +264,12 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
           </div>
         )}
 
-        <label className="check">
-          <input type="checkbox" checked={form.university} onChange={(e) => setForm((f) => ({ ...f, university: e.target.checked }))} />
-          Publish university-wide (staff only)
-        </label>
+        {isAdmin && (
+          <label className="check">
+            <input type="checkbox" checked={form.university} onChange={(e) => setForm((f) => ({ ...f, university: e.target.checked }))} />
+            Publish university-wide
+          </label>
+        )}
 
         {error && <p className="notice notice--error" role="alert">{error}</p>}
 

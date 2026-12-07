@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CATEGORIES } from "./categoryConfig";
 import { updateEvent } from "./calendarApi";
+import { useIsAdmin } from "./useIsAdmin";
 
 /** Edit form. Sends plain dates/times; the server (not the browser) works out the timezone. */
 export default function EventEditForm({ event, onSaved, onCancel }) {
@@ -15,6 +16,8 @@ export default function EventEditForm({ event, onSaved, onCancel }) {
     end_time: event.end_time || "",
   });
   const [saving, setSaving] = useState(false);
+  const isAdmin = useIsAdmin();
+  const [university, setUniversity] = useState(event.visibility === "university");
   const [error, setError] = useState("");
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -32,6 +35,7 @@ export default function EventEditForm({ event, onSaved, onCancel }) {
         start_time: form.start_time || null,
         end_date: form.end_date || null,
         end_time: form.end_time || null,
+        ...(isAdmin && university !== (event.visibility === "university") ? { visibility: university ? "university" : "private" } : {}),
       });
       onSaved(saved);
     } catch (err) {
@@ -59,6 +63,12 @@ export default function EventEditForm({ event, onSaved, onCancel }) {
       <p className="hint">Leave the start time empty for an all-day event.</p>
       <label>Location<input value={form.location} onChange={set("location")} maxLength={255} /></label>
       <label>Description<textarea rows={3} value={form.description} onChange={set("description")} /></label>
+      {isAdmin && (
+        <label className="check">
+          <input type="checkbox" checked={university} onChange={(e) => setUniversity(e.target.checked)} />
+          Publish university-wide
+        </label>
+      )}
       {error && <p className="notice notice--error" role="alert">{error}</p>}
       <div className="actions">
         <button type="submit" className="btn btn--primary" disabled={saving}>{saving ? "Saving…" : "Save changes"}</button>

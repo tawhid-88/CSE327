@@ -134,7 +134,7 @@ describe("event details and source", () => {
     render(<CalendarPage />);
     await userEvent.click(await screen.findByRole("button", { name: /Robotics Club Showcase, Club event/ }));
     const panel = screen.getByRole("region", { name: "Event details" });
-    expect(within(panel).getByText("Synced from email")).toBeInTheDocument();
+    expect(within(panel).getByText("Imported from announcement")).toBeInTheDocument();
     expect(within(panel).getByText("Demo sample", { selector: ".badge" })).toBeInTheDocument();
     expect(within(panel).getByText(/3:00 PM – 5:00 PM/)).toBeInTheDocument();
     expect(within(panel).getByText("Main Auditorium")).toBeInTheDocument();
@@ -317,7 +317,8 @@ describe("import dialog", () => {
     render(<CalendarPage />);
     await userEvent.click(screen.getByRole("button", { name: "Import announcement" }));
     const dialog = await screen.findByRole("dialog");
-    expect(await within(dialog).findByText(/Live mailbox sync is not available in this build/)).toBeInTheDocument();
+    await waitFor(() => expect(api.getSyncStatus).toHaveBeenCalled());
+    expect(within(dialog).queryByText(/Gemini|Ollama|Live mailbox/)).not.toBeInTheDocument();
     await userEvent.type(within(dialog).getByLabelText("Announcement text"), "anything");
     await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("built-in sample emails");

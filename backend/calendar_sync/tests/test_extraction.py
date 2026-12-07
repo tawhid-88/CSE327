@@ -169,6 +169,6 @@ def test_confidence_is_clamped_and_text_is_cleaned():
 
 
 def test_event_count_per_announcement_is_capped():
-    from calendar_sync.services.validation import validate_extraction
-    raw = RawExtraction(events=[RawEvent(**raw_event(title=f"E{i}", start_date="2026-10-20")) for i in range(50)], no_event_reason=None)
-    assert len(validate_extraction(raw, announcement()).events) == 20
+    from calendar_sync.services.validation import MAX_EVENTS_PER_ANNOUNCEMENT, validate_extraction
+    raw = RawExtraction(events=[RawEvent(**raw_event(title=f"E{i}", start_date="2026-10-20")) for i in range(MAX_EVENTS_PER_ANNOUNCEMENT + 10)], no_event_reason=None)
+    assert len(validate_extraction(raw, announcement()).events) == MAX_EVENTS_PER_ANNOUNCEMENT

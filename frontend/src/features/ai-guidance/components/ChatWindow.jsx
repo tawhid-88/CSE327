@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { getMessages, sendMessage, createChat, editMessage } from '../api'
 import MessageBubble from './MessageBubble'
 import PaperclipIcon from './PaperclipIcon'
+import CalendarImportWindow from './CalendarImportWindow'
 
 const MAX_FILE_MB = 5
 const MAX_FILES = 4
@@ -19,6 +20,7 @@ export default function ChatWindow({ chat, onChatUpdated }) {
   const fileRef = useRef(null)
   const inputRef = useRef(null)
   const [grown, setGrown] = useState(false)
+  const [calendarImportAttachmentId, setCalendarImportAttachmentId] = useState(null)
 
   useEffect(() => {
     if (startId === null) return
@@ -71,6 +73,12 @@ export default function ChatWindow({ chat, onChatUpdated }) {
     setFiles((prev) => prev.filter((_, i) => i !== index))
   }
 
+  function handleCalendarImportOpen(action) {
+    if (action && action.type === 'calendar_import') {
+      setCalendarImportAttachmentId(action.attachment_id)
+    }
+  }
+
   async function handleSend() {
     const text = input.trim()
     if ((!text && files.length === 0) || sending) return
@@ -103,6 +111,7 @@ export default function ChatWindow({ chat, onChatUpdated }) {
         data.reply,
       ])
       onChatUpdated(data.chat)
+      handleCalendarImportOpen(data.action)
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m.id !== tempId))
       setError(err.message)
@@ -124,6 +133,7 @@ export default function ChatWindow({ chat, onChatUpdated }) {
         if (index < 0) return prev
         return [...prev.slice(0, index), data.user_message, data.reply]
       })
+      handleCalendarImportOpen(data.action)
       setSending(false)
       return true
     } catch (err) {
@@ -231,6 +241,12 @@ export default function ChatWindow({ chat, onChatUpdated }) {
           />
         ))}
         {sending && <div className="aig-thinking">AI Guidance is thinking...</div>}
+      {calendarImportAttachmentId !== null && (
+        <CalendarImportWindow
+          attachmentId={calendarImportAttachmentId}
+          onClose={() => setCalendarImportAttachmentId(null)}
+        />
+      )}
         <div ref={bottomRef} />
       </div>
       {errorBox}
