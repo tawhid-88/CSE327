@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'calendar_sync',
     'pabx_directory',
     'community',
+    'notifications',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'

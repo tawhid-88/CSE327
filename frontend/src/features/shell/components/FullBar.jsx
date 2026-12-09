@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { AdminOnly, useAuth } from '../../accounts'
 import { SHELL_APPS } from '../apps'
 import ShellIcon from './ShellIcon'
+import { NotificationBell } from '../../notifications'
 
 export default function FullBar() {
   const { user, logout } = useAuth()
@@ -46,6 +47,8 @@ export default function FullBar() {
           </NavLink>
         </AdminOnly>
       </nav>
+
+      <NotificationBell variant="full" />
 
       <div className="shell-user-card">
         <Link to="/profile" className="shell-user-link" title="Your profile">

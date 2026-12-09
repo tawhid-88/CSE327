@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import IntegrityError
-from django.db.models import Q
+from django.db.models import ProtectedError, Q, RestrictedError
 from rest_framework import status
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
@@ -36,6 +36,7 @@ def adminUserRow(user):
         "student_id": user.student_id or "",
         "picture": profilePictureAddress(user),
         "is_admin": user.is_staff,
+        "is_active": user.is_active,
         "waiting_for_id": waitForIdNeeded(user),
         "pending_username": user.pending_username,
     }
@@ -71,7 +72,8 @@ class AdminUserListView(APIView):
 
 
 class AdminUserDetailView(APIView):
-    """PATCH /api/accounts/admin/users/<id>/ : an admin changes name, ID, username or email."""
+    """PATCH /api/accounts/admin/users/<id>/ : an admin changes name, ID, username, email or turns the account on or off.
+    DELETE /api/accounts/admin/users/<id>/ : an admin deletes another user (never an admin, never themselves)."""
 
     permission_classes = [IsAdminRole]
 
@@ -127,6 +129,19 @@ class AdminUserDetailView(APIView):
                     return adminUserError("This email is already used by another account.")
                 changes["email"] = email
 
+        if "is_active" in data:
+            wanted = data["is_active"]
+            if isinstance(wanted, str):
+                wanted = {"true": True, "false": False}.get(wanted.strip().lower())
+            if not isinstance(wanted, bool):
+                return adminUserError("is_active must be true or false.")
+            if wanted is False:
+                if target.pk == request.user.pk:
+                    return adminUserError("You cannot turn off your own account.", status.HTTP_403_FORBIDDEN)
+                if target.is_staff or target.is_superuser:
+                    return adminUserError("An admin account cannot be turned off here.", status.HTTP_403_FORBIDDEN)
+            changes["is_active"] = wanted
+
         for field, value in changes.items():
             setattr(target, field, value)
         try:
@@ -134,3 +149,17 @@ class AdminUserDetailView(APIView):
         except IntegrityError:
             return adminUserError("Could not save. Please try again.")
         return Response(adminUserRow(target))
+
+    def delete(self, request, pk):
+        target = User.objects.filter(pk=pk).first()
+        if target is None:
+            return adminUserError("User not found.", status.HTTP_404_NOT_FOUND)
+        if target.pk == request.user.pk:
+            return adminUserError("You cannot delete your own account.", status.HTTP_403_FORBIDDEN)
+        if target.is_staff or target.is_superuser:
+            return adminUserError("An admin account cannot be deleted.", status.HTTP_403_FORBIDDEN)
+        try:
+            target.delete()
+        except (ProtectedError, RestrictedError):
+            return adminUserError("This account still has data that blocks deletion.", status.HTTP_409_CONFLICT)
+        return Response(status=status.HTTP_204_NO_CONTENT)
