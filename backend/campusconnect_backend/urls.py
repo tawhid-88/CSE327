@@ -21,6 +21,7 @@ urlpatterns = [
     path('api/item-details/', include('item_details.urls')),
     path('api/pabx/', include('pabx_directory.urls')),
     path('api/community/', include('community.urls')),
+    path('api/notifications/', include('notifications.urls')),
 ]
 
 if settings.DEBUG:

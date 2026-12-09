@@ -3,7 +3,9 @@ import { Navigate } from 'react-router-dom'
 import { useAuth } from '../../accounts'
 import { AppShell } from '../../shell'
 import EditUserDialog from '../components/EditUserDialog'
-import { answerUsernameRequest, listUsers } from '../userAdminApi'
+import UserRowActions from '../components/UserRowActions'
+import UserIdentity from '../components/UserIdentity'
+import { answerUsernameRequest, deleteUser, listUsers, updateUser } from '../userAdminApi'
 import '../useradmin.css'
 
 const PAGE_SIZE = 15
@@ -77,6 +79,28 @@ export default function UserAdminPage() {
     }
   }
 
+  async function handleUserAdminActive(person, active) {
+    const who = person.name || person.username
+    try {
+      await updateUser(person.id, { is_active: active })
+      setBanner(active ? `${who} can log in again.` : `${who} is turned off and cannot log in.`)
+      setReloadKey((k) => k + 1)
+    } catch (err) {
+      setBanner(err.message)
+    }
+  }
+
+  async function handleUserAdminDelete(person) {
+    const who = person.name || person.username
+    try {
+      await deleteUser(person.id)
+      setBanner(`${who} was deleted.`)
+      setReloadKey((k) => k + 1)
+    } catch (err) {
+      setBanner(err.message)
+    }
+  }
+
   function handleUserAdminSaved(saved) {
     setEditing(null)
     setBanner(`Saved changes for ${saved.name || saved.username}.`)
@@ -88,7 +112,7 @@ export default function UserAdminPage() {
       <div className="useradmin-page">
         <h1 className="useradmin-title">Manage users</h1>
         <p className="useradmin-lead">
-          Find a student, add a missing ID, or fix a name, username or email. Only admins can open this page.
+          Find a student, add a missing ID, fix a name, username or email, turn an account off, or delete it. Only admins can open this page.
         </p>
 
         {banner && <p className="useradmin-banner" role="status">{banner}</p>}
@@ -121,7 +145,6 @@ export default function UserAdminPage() {
               <thead>
                 <tr>
                   <th>Name</th>
-                  <th>Email</th>
                   <th>Username</th>
                   <th>ID</th>
                   <th>Status</th>
@@ -131,12 +154,15 @@ export default function UserAdminPage() {
               <tbody>
                 {state.users.map((u) => (
                   <tr key={u.id}>
-                    <td>{u.name || '(no name)'}</td>
-                    <td>{u.email}</td>
+                    <td>
+                      <UserIdentity person={u} />
+                    </td>
                     <td>{u.username}</td>
                     <td>{u.student_id || '-'}</td>
                     <td>
                       {u.is_admin && <span className="useradmin-tag useradmin-tag-admin">Admin</span>}
+                      {u.is_active === false && <span className="useradmin-tag useradmin-tag-off">Turned off</span>}
+                      {u.is_active !== false && !u.is_admin && <span className="useradmin-tag useradmin-tag-on">Active</span>}
                       {u.waiting_for_id && <span className="useradmin-tag useradmin-tag-wait">Waiting for ID</span>}
                       {u.pending_username && (
                         <span className="useradmin-tag useradmin-tag-wait">Wants: {u.pending_username}</span>
@@ -146,6 +172,12 @@ export default function UserAdminPage() {
                       <button type="button" className="useradmin-btn useradmin-btn-small" onClick={() => setEditing(u)}>
                         Edit
                       </button>
+                      <UserRowActions
+                        person={u}
+                        currentUser={user}
+                        onSetActive={handleUserAdminActive}
+                        onDelete={handleUserAdminDelete}
+                      />
                       {u.pending_username && (
                         <>
                           <button

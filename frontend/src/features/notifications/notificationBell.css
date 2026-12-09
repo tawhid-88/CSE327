@@ -1,0 +1,245 @@
+.nbell {
+  position: relative;
+}
+.nbell-full {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.nbell-thin {
+  margin-bottom: 8px;
+}
+
+/* ---- the bell button ---- */
+.nbell-btn-thin,
+.nbell-btn-full {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #c9cef0;
+  font: inherit;
+}
+.nbell-btn-thin {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nbell-btn-full {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: left;
+}
+.nbell-btn-thin:hover,
+.nbell-btn-full:hover {
+  background: #1e2550;
+}
+.nbell-btn-thin:focus-visible,
+.nbell-btn-full:focus-visible,
+.nbell-item:focus-visible,
+.nbell-markall:focus-visible {
+  outline: 2px solid #8b93ff;
+  outline-offset: 2px;
+}
+.nbell-icon {
+  position: relative;
+  display: flex;
+}
+.nbell-label {
+  flex: 1;
+}
+.nbell-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #d92d20;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.nbell-icon .nbell-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+}
+
+/* ---- the panel ---- */
+.nbell-panel {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 20px);
+  width: 340px;
+  max-height: min(480px, 80vh);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #1a1f3d;
+  border: 1px solid #c9cde4;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(21, 27, 61, 0.18);
+  z-index: 60;
+  overflow: hidden;
+}
+.nbell-full .nbell-panel {
+  left: calc(100% + 24px);
+}
+.nbell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eceef7;
+}
+.nbell-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.nbell-markall {
+  border: none;
+  background: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  color: #2a3070;
+  cursor: pointer;
+}
+.nbell-markall:hover:not(:disabled) {
+  background: #f1f2f8;
+}
+.nbell-markall:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.nbell-list {
+  overflow-y: auto;
+}
+.nbell-note {
+  padding: 18px 14px;
+  font-size: 13px;
+  color: #5c6384;
+  text-align: center;
+}
+.nbell-error {
+  color: #d92d20;
+}
+.nbell-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid #f1f2f8;
+  background: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nbell-item:hover {
+  background: #f1f2f8;
+}
+.nbell-unread {
+  background: #f5f6ff;
+  box-shadow: inset 3px 0 0 #2a3070;
+}
+.nbell-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nbell-source {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5c6384;
+}
+.nbell-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: #8a90ad;
+}
+.nbell-item-title {
+  font-size: 14px;
+  color: #1a1f3d;
+}
+.nbell-unread .nbell-item-title {
+  font-weight: 600;
+}
+.nbell-item-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  color: #5c6384;
+}
+
+/* ---- clear all and its question ---- */
+.nbell-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nbell-clear {
+  border: none;
+  background: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  color: #d92d20;
+  cursor: pointer;
+}
+.nbell-clear:hover:not(:disabled) {
+  background: #fef3f2;
+}
+.nbell-clear:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.nbell-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nbell-confirm-text {
+  font-size: 13px;
+  color: #5c6384;
+}
+.nbell-confirm-yes,
+.nbell-confirm-keep {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.nbell-confirm-yes {
+  border: 1px solid #d92d20;
+  background: #d92d20;
+  color: #ffffff;
+}
+.nbell-confirm-keep {
+  border: 1px solid #c9cde4;
+  background: #ffffff;
+  color: #1a1f3d;
+}
+.nbell-clear:focus-visible,
+.nbell-confirm-yes:focus-visible,
+.nbell-confirm-keep:focus-visible {
+  outline: 2px solid #8b93ff;
+  outline-offset: 2px;
+}

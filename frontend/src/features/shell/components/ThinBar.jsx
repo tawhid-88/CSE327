@@ -3,6 +3,7 @@ import { AdminOnly } from '../../accounts'
 import { SHELL_APPS } from '../apps'
 import ShellIcon from './ShellIcon'
 import UserMenu from './UserMenu'
+import { NotificationBell } from '../../notifications'
 
 export default function ThinBar() {
   return (
@@ -40,6 +41,7 @@ export default function ThinBar() {
         </AdminOnly>
       </nav>
 
+      <NotificationBell variant="thin" />
       <UserMenu />
     </aside>
   )

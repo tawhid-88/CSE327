@@ -32,3 +32,10 @@ export async function answerUsernameRequest(id, action) {
   if (!res.ok) throw new Error(data.error || data.detail || 'Could not answer the request.')
   return data
 }
+
+export async function deleteUser(id) {
+  const res = await fetch(`${ADMIN_USERS}/${id}/`, { method: 'DELETE' })
+  if (res.status === 204) return true
+  const data = await res.json().catch(() => ({}))
+  throw new Error(data.error || data.detail || 'Could not delete the account.')
+}
