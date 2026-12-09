@@ -1,4 +1,5 @@
 import os
+import time
 
 from google import genai
 from google.genai import types
@@ -118,18 +119,45 @@ def reply_with_model(client, model, chat, config):
     return ""  # too many tool rounds counts as a failure, so the next model is tried
 
 
+# How long one Gemini call may take before we give up and try the next model
+REQUEST_TIMEOUT_SECONDS = 20
+# A model that just failed is skipped for a while, so new questions do not wait for it again
+COOLDOWN_QUOTA_SECONDS = 600  # limit reached (429)
+COOLDOWN_OTHER_SECONDS = 60   # timeout, overloaded, other errors
+model_cooldown_until = {}     # model name -> time.monotonic() when it may be tried again
+
+
+def cooldown_for(error):
+    text = str(error).lower()
+    if "429" in text or "resource_exhausted" in text or "quota" in text:
+        return COOLDOWN_QUOTA_SECONDS
+    return COOLDOWN_OTHER_SECONDS
+
+
+def models_to_try():
+    # models that are not in their skip time; if all are skipped, try all of them
+    now = time.monotonic()
+    ready = [m for m in MODELS if model_cooldown_until.get(m, 0) <= now]
+    return ready or list(MODELS)
+
+
 def generate_reply(chat):
-    """Send this chat's history (text + files) to Gemini, falling back across models."""
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    # Send this chat's history (text + files) to Gemini, falling back across models.
+    client = genai.Client(
+        api_key=os.environ["GEMINI_API_KEY"],
+        http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_SECONDS * 1000),
+    )
     config = build_config(chat)
 
-    for model in MODELS:
+    for model in models_to_try():
         try:
             text = reply_with_model(client, model, chat, config)
             if text:
                 return text
             print(f"[gemini] {model} returned an empty reply, trying next model")
         except Exception as e:
-            print(f"[gemini] {model} failed: {e}")
+            seconds = cooldown_for(e)
+            model_cooldown_until[model] = time.monotonic() + seconds
+            print(f"[gemini] {model} failed, skipped for {seconds} s: {e}")
 
     return BUSY_MESSAGE
