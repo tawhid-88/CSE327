@@ -160,4 +160,10 @@ def generate_reply(chat):
             model_cooldown_until[model] = time.monotonic() + seconds
             print(f"[gemini] {model} failed, skipped for {seconds} s: {e}")
 
+    # every Gemini model failed: try the backup assistant (Groq) before giving up
+    from .groq_fallback import groq_reply
+
+    reply = groq_reply(chat)
+    if reply:
+        return reply
     return BUSY_MESSAGE
