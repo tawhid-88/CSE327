@@ -4,6 +4,7 @@ import time
 from google import genai
 from google.genai import types
 
+from . import progress
 from .memory_tools import TOOLS, MEMORY_SYSTEM_NOTE, memory_enabled, run_tool
 from .calendar_tools import CALENDAR_DECLARATIONS, CALENDAR_TOOL_NAMES, calendar_system_note, run_calendar_tool
 from .pabx_tools import PABX_DECLARATIONS, PABX_SYSTEM_NOTE, PABX_TOOL_NAMES, run_pabx_tool
@@ -101,6 +102,7 @@ def reply_with_model(client, model, chat, config):
         contents.append(model_content)
         result_parts = []
         for call in calls:
+            progress.tool_started(chat, call.name)
             if call.name in COMMUNITY_TOOL_NAMES:
                 result = run_community_tool(chat.user, call.name, dict(call.args or {}))
             elif call.name in LOST_FOUND_TOOL_NAMES:
@@ -115,6 +117,7 @@ def reply_with_model(client, model, chat, config):
                 types.Part.from_function_response(name=call.name, response={"result": result})
             )
         contents.append(types.Content(role="user", parts=result_parts))
+        progress.writing(chat)
 
     return ""  # too many tool rounds counts as a failure, so the next model is tried
 

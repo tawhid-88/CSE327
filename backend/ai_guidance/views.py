@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from .file_checks import check_chat_files
 from .gemini import BUSY_MESSAGE, generate_reply
+from . import progress
 from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
 from .models import Attachment, Chat, Folder, MemorySetting, Message, UserMemory
@@ -82,7 +83,7 @@ class ChatSend(BaseAIView, APIView):
         reply = Message.objects.create(
             chat=chat,
             role="model",
-            text=generate_reply(chat),
+            text=progress.run_and_clear(chat, generate_reply),
         )
 
         return Response(
@@ -221,7 +222,7 @@ class MessageEdit(BaseAIView, APIView):
             message.text = text
             message.save()
             chat.messages.filter(id__gt=message.id).delete()
-            reply_text = generate_reply(chat)
+            reply_text = progress.run_and_clear(chat, generate_reply)
             if reply_text == BUSY_MESSAGE:
                 # the AI failed: undo the edit and the deletion, nothing is lost
                 transaction.set_rollback(True)
@@ -235,3 +236,11 @@ class MessageEdit(BaseAIView, APIView):
                 "action": getattr(chat, "pending_action", None),
             }
         )
+
+
+class ChatProgress(BaseAIView, APIView):
+    """What the AI is doing right now for this chat: a real step, or null."""
+
+    def get(self, request, chat_id):
+        get_object_or_404(Chat, id=chat_id, user=request.user)
+        return Response({"step": progress.get_step(chat_id)})

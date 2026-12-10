@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from . import gemini
+from . import progress
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 DEFAULT_MODEL = "openai/gpt-oss-120b"  # change with GROQ_MODEL in .env
@@ -260,7 +261,9 @@ def _run(chat, key):
             args, removed = drop_guessed_filters(args, student_text)
             if removed:
                 print("[groq] removed filters the student did not name: %s" % ", ".join(removed))
+            progress.tool_started(chat, name)
             result = run_one_tool(chat, name, args, declared)
+            progress.writing(chat)
             messages.append({
                 "role": "tool",
                 "tool_call_id": call.get("id"),
@@ -278,6 +281,7 @@ def groq_reply(chat):
     if time.monotonic() < groq_cooldown_until:
         print("[groq] skipped, waiting after an earlier failure")
         return ""
+    progress.set_step(chat, progress.SWITCH_LABEL)
     try:
         text = _run(chat, key)
         print("[groq] backup assistant answered" if text else "[groq] empty reply")
