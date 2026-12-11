@@ -1,0 +1,128 @@
+{
+  "source": "NSU ECE faculty office hours - PARTIAL data sheet (compiled 10 Dec 2026 from ece.northsouth.edu)",
+  "department": "Department of Electrical & Computer Engineering (ECE)",
+  "faculty": [
+    {
+      "name": "Dr. Nabil Bin Hannan",
+      "initial": "NLH",
+      "designation": "Assistant Professor & Lab Coordinator",
+      "room_number": "SAC 1192",
+      "email": "",
+      "phone_ext": "",
+      "is_available": true,
+      "notes": "Verified on profile/search text",
+      "office_hours": [
+        { "weekday": 4, "start_time": "11:20", "end_time": "12:50" },
+        { "weekday": 4, "start_time": "13:00", "end_time": "14:30" },
+        { "weekday": 6, "start_time": "11:20", "end_time": "12:50" }
+      ]
+    },
+    {
+      "name": "Dr. Md Mahmudur Rahman",
+      "initial": "MDRN",
+      "designation": "Professor (Adjunct)",
+      "room_number": "SAC 1046B",
+      "email": "mahmudur.rahman08@northsouth.edu",
+      "phone_ext": "",
+      "is_available": true,
+      "notes": "Verified on profile/search text",
+      "office_hours": [
+        { "weekday": 4, "start_time": "12:30", "end_time": "14:00" },
+        { "weekday": 6, "start_time": "12:30", "end_time": "14:00" }
+      ]
+    },
+    {
+      "name": "Dr. ASM Jahid Hasan",
+      "initial": "AJH",
+      "designation": "Assistant Professor",
+      "room_number": "SAC 1046A",
+      "email": "jahid.hasan12@northsouth.edu",
+      "phone_ext": "",
+      "is_available": true,
+      "notes": "Verified, labelled Spring 2026",
+      "office_hours": [
+        { "weekday": 0, "start_time": "13:00", "end_time": "14:30" },
+        { "weekday": 2, "start_time": "13:00", "end_time": "14:30" },
+        { "weekday": 2, "start_time": "16:20", "end_time": "17:00" }
+      ]
+    },
+    {
+      "name": "Dr. Hafiz Abdur Rahman",
+      "initial": "HzR",
+      "designation": "Professor",
+      "room_number": "SAC 916",
+      "email": "hafiz.rahman@northsouth.edu",
+      "phone_ext": "1535",
+      "is_available": true,
+      "notes": "No semester shown on retrieved profile page",
+      "office_hours": [
+        { "weekday": 1, "start_time": "13:30", "end_time": "14:30" },
+        { "weekday": 3, "start_time": "13:30", "end_time": "14:30" },
+        { "weekday": 4, "start_time": "09:00", "end_time": "16:00" }
+      ]
+    },
+    {
+      "name": "Dr. Mainul Hossain",
+      "initial": "MHo1",
+      "designation": "Associate Professor (Adjunct)",
+      "room_number": "SAC 11100",
+      "email": "mainul.hossain02@northsouth.edu",
+      "phone_ext": "",
+      "is_available": true,
+      "notes": "Matched by degree and office on profile",
+      "office_hours": [
+        { "weekday": 4, "start_time": "09:30", "end_time": "10:30" },
+        { "weekday": 6, "start_time": "09:30", "end_time": "10:30" }
+      ]
+    },
+    { "name": "Dr. Mohammad Rashedur Rahman", "initial": "RRn", "designation": "Professor & Graduate Coordinator", "room_number": "SAC 933", "email": "rashedur.rahman@northsouth.edu", "phone_ext": "1507", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Abdul Matin", "initial": "mtn", "designation": "Professor & Chair", "room_number": "SAC 915", "email": "mohammad.matin@northsouth.edu", "phone_ext": "1501, 1541", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. M. Rokonuzzaman", "initial": "RkZ", "designation": "Professor", "room_number": "SAC 948", "email": "m.rokonuzzaman@northsouth.edu", "phone_ext": "1510", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. K. M. A. Salam", "initial": "KAS", "designation": "Professor & Controller of Examinations", "room_number": "SAC 947", "email": "kazi.salam@northsouth.edu", "phone_ext": "1509", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Shazzad Hosain", "initial": "Szz", "designation": "Professor & Dean", "room_number": "SAC 1029", "email": "shazzad.hosain@northsouth.edu", "phone_ext": "1534", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Nova Ahmed", "initial": "NvA", "designation": "Professor", "room_number": "SAC 927", "email": "nova.ahmed@northsouth.edu", "phone_ext": "1524", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Rajesh Palit", "initial": "RjP", "designation": "Professor", "room_number": "SAC 934", "email": "rajesh.palit@northsouth.edu", "phone_ext": "6741", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Salekul Islam", "initial": "SLE", "designation": "Professor", "room_number": "SAC 932", "email": "salekul.islam@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Abul Lais M S Haque", "initial": "ALHQ", "designation": "Professor", "room_number": "SAC 946", "email": "abul.haque@northsouth.edu", "phone_ext": "6194", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Miftahur Rahman", "initial": "MFT", "designation": "", "room_number": "", "email": "miftahur.rahman@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Atiqur Rahman", "initial": "Aqu", "designation": "Professor", "room_number": "SAC 1030", "email": "atiqur.rahman@northsouth.edu", "phone_ext": "1517", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Lamia Iftekhar", "initial": "Lih", "designation": "Professor", "room_number": "SAC 925", "email": "lamia.iftekhar@northsouth.edu", "phone_ext": "6371", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Monirujjaman Khan", "initial": "KMM", "designation": "Professor", "room_number": "SAC 1027", "email": "monirujjaman.khan@northsouth.edu", "phone_ext": "1565", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mahdy Rahman Chowdhury", "initial": "Mdy", "designation": "Professor", "room_number": "SAC 919", "email": "mahdy.chowdhury@northsouth.edu", "phone_ext": "6190", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Sifat Momen", "initial": "SfM1", "designation": "Professor", "room_number": "SAC 918", "email": "sifat.momen@northsouth.edu", "phone_ext": "6181", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Md. Aynal Haque", "initial": "AYL", "designation": "Professor (Adjunct)", "room_number": "SAC 923", "email": "aynal.haque@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Atiqur Rahman", "initial": "AUQ", "designation": "Professor", "room_number": "SAC 931", "email": "atiqur.rahman07@northsouth.edu", "phone_ext": "6203", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Nabeel Mohammed", "initial": "NbM", "designation": "Professor", "room_number": "SAC 917", "email": "nabeel.mohammed@northsouth.edu", "phone_ext": "6202", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Nemai Chandra Karmakar", "initial": "NCK", "designation": "Professor", "room_number": "SAC 924", "email": "nemai.karmakar@northsouth.edu", "phone_ext": "6189", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Abu Sayed Mohammad Latiful Hoque", "initial": "SLf", "designation": "Professor", "room_number": "SAC 1044B", "email": "abu.hoque@northsouth.edu", "phone_ext": "6191", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Md Shahriar Karim", "initial": "MSK1", "designation": "Associate Professor", "room_number": "", "email": "", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Ahsanur Rahman", "initial": "ARa2", "designation": "Associate Professor", "room_number": "SAC 914", "email": "ahsanur.rahman@northsouth.edu", "phone_ext": "1566", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Shahnewaz Siddique", "initial": "SnS1", "designation": "Associate Professor", "room_number": "SAC 1019", "email": "shahnewaz.siddique@northsouth.edu", "phone_ext": "1515", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Ashrafuzzaman Khan", "initial": "AzK", "designation": "Associate Professor", "room_number": "SAC 1047", "email": "mohammad.khan02@northsouth.edu", "phone_ext": "6184", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Nafisa Noor", "initial": "NaNr", "designation": "Assistant Professor & Graduate Coordinator", "room_number": "SAC 926", "email": "nafisa.noor@northsouth.edu", "phone_ext": "6188", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Shafin Rahman", "initial": "SfR1", "designation": "Assistant Professor", "room_number": "SAC 921", "email": "shafin.rahman@northsouth.edu", "phone_ext": "6187", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Abdul Qayum", "initial": "MAQm", "designation": "Assistant Professor", "room_number": "SAC 1044A", "email": "mohammad.qayum@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Fariah Mahzabeen", "initial": "FMA", "designation": "Assistant Professor", "room_number": "SAC 11105", "email": "fariah.mahzabeen01@northsouth.edu", "phone_ext": "6192", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Shifat-E-Rabbi", "initial": "MSRb", "designation": "Assistant Professor & Undergraduate Coordinator (CSE)", "room_number": "SAC 1146", "email": "rabbi.mohammad@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Maktuba Mohid Binni", "initial": "MMBA", "designation": "Assistant Professor", "room_number": "SAC 1010B", "email": "maktuba.binni@northsouth.edu", "phone_ext": "6383", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohsin Sajjad", "initial": "MOJ", "designation": "Assistant Professor", "room_number": "SAC 1045B", "email": "mohsin.sajjad@northsouth.edu", "phone_ext": "6381", "is_available": true, "notes": "One page listed SAC 11104; verify", "office_hours": [] },
+    { "name": "Dr. M Maksud Alam", "initial": "MKL", "designation": "Assistant Professor & Undergraduate Coordinator (EEE/ETE)", "room_number": "SAC 912", "email": "maksud.alam@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Mahmudul Alam", "initial": "MLD", "designation": "Assistant Professor & Graduate Coordinator", "room_number": "SAC 924", "email": "mohammad.alam05@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Nusrat Jahan Lisa", "initial": "NJL", "designation": "Assistant Professor", "room_number": "SAC 1010C", "email": "nusrat.lisa@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Md Adnan Arefeen", "initial": "AFE", "designation": "Assistant Professor", "room_number": "SAC 1071", "email": "adnan.arefeen@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Sumaiya Tabassum Nimi", "initial": "STI", "designation": "Assistant Professor", "room_number": "SAC 1010B", "email": "sumaiya.nimi@northsouth.edu", "phone_ext": "6383", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Jilan Samiuddin", "initial": "JSA", "designation": "Assistant Professor", "room_number": "SAC 911", "email": "jilan.samiuddin@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Safat Siddiqui", "initial": "SSi", "designation": "Assistant Professor", "room_number": "SAC 1022", "email": "safat.siddiqui@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Faqrul Alam Chowdhury", "initial": "FQC", "designation": "Assistant Professor", "room_number": "SAC 1137", "email": "mohammad.chowdhury07@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Ashfia Habib", "initial": "", "designation": "", "room_number": "SAC 1192", "email": "ashfia.habib@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "Name inferred from email address", "office_hours": [] },
+    { "name": "Mr. Iqbalur Rahman Rokon", "initial": "IqR", "designation": "Senior Lecturer & Director, Office of Student Affairs", "room_number": "SAC 1049", "email": "iqbalur.rahman@northsouth.edu", "phone_ext": "1518", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mohammad Abdur Rouf", "initial": "MDAR", "designation": "Professor (Adjunct)", "room_number": "SAC 1071", "email": "mohammad.rouf@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Ahmedul Kabir", "initial": "ALK1", "designation": "Associate Professor (Adjunct)", "room_number": "SAC 1052", "email": "ahmedul.kabir@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Ahsan Habib", "initial": "AHBB", "designation": "Associate Professor (Adjunct)", "room_number": "", "email": "", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Md Shohidul Islam", "initial": "MSDL", "designation": "Associate Professor (Adjunct)", "room_number": "SAC 1019", "email": "shohidul.islam02@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Mujtaba Ahsan", "initial": "Mun", "designation": "Associate Professor (Adjunct)", "room_number": "SAC 910", "email": "mujtaba.ahsan@northsouth.edu", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Dr. Rashed Mazumder", "initial": "RMz1", "designation": "Associate Professor (Adjunct)", "room_number": "SAC 1188", "email": "", "phone_ext": "", "is_available": true, "notes": "", "office_hours": [] },
+    { "name": "Rishad Arfin", "initial": "", "designation": "Lecturer (On Leave)", "room_number": "", "email": "rishad.arfin@northsouth.edu", "phone_ext": "", "is_available": false, "notes": "On leave", "office_hours": [] },
+    { "name": "Ahnaf Rashik Hassan", "initial": "", "designation": "Lecturer (On Leave)", "room_number": "", "email": "ahnaf.hassan@northsouth.edu", "phone_ext": "", "is_available": false, "notes": "On leave", "office_hours": [] }
+  ]
+}

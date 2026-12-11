@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'pabx_directory',
     'community',
     'notifications',
+    'faculty_hours',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
