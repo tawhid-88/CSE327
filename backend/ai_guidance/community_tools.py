@@ -1,6 +1,7 @@
 from django.db.models import Count, IntegerField, OuterRef, Q, Subquery, Sum
 from django.db.models.functions import Coalesce
 from django.utils import timezone
+from zoneinfo import ZoneInfo
 from google.genai import types
 
 from community.models import Comment, Post, PostVote
@@ -72,7 +73,7 @@ def searchCommunityPosts(user, args):
                 "text": (p.body or "")[:POST_BODY_PREVIEW] or None,
                 "score": p.total_score,
                 "comments": p.total_comments,
-                "date": timezone.localtime(p.created_at).date().isoformat(),
+                "date": timezone.localtime(p.created_at, ZoneInfo("Asia/Dhaka")).date().isoformat(),
                 "author": getattr(p.author, "name", None) or p.author.username,
                 "pinned": p.is_pinned,
             }
@@ -160,14 +161,14 @@ def readCommunityPost(user, args):
         "category": POST_CATEGORY_LABELS.get(post.category, post.category),
         "text": (post.body or "")[:POST_FULL_PREVIEW] or None,
         "score": int(score),
-        "date": timezone.localtime(post.created_at).date().isoformat(),
+        "date": timezone.localtime(post.created_at, ZoneInfo("Asia/Dhaka")).date().isoformat(),
         "author": getattr(post.author, "name", None) or post.author.username,
         "comment_count": total,
         "comments": [
             {
                 "author": getattr(c.author, "name", None) or c.author.username,
                 "text": (c.body or "")[:COMMENT_PREVIEW],
-                "date": timezone.localtime(c.created_at).date().isoformat(),
+                "date": timezone.localtime(c.created_at, ZoneInfo("Asia/Dhaka")).date().isoformat(),
                 "is_reply": c.parent_id is not None,
             }
             for c in listed

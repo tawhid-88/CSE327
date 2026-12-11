@@ -400,3 +400,12 @@ def test_guard_reads_the_whole_chat(groq, monkeypatch):
     groq.queue.append(text("done"))
     assert gf.groq_reply(chat()) == "done"
     assert groq.ran == [("searchPabxDirectory", {"keyword": "x", "category": "Academic", "skip": 10})]
+
+
+def test_prompt_tells_a_finder_to_hand_the_item_in(groq):
+    groq.queue.append(text("ok"))
+    gf.groq_reply(chat())
+    system = groq.calls[0]["json"]["messages"][0]["content"]
+    assert "they are the finder" in system
+    assert "hand the item to Campus Security" in system
+    assert "never tell them to claim it" in system
