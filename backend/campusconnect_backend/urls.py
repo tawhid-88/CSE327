@@ -22,6 +22,7 @@ urlpatterns = [
     path('api/pabx/', include('pabx_directory.urls')),
     path('api/community/', include('community.urls')),
     path('api/notifications/', include('notifications.urls')),
+    path('api/faculty-hours/', include('faculty_hours.urls')),
 ]
 
 if settings.DEBUG:

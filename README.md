@@ -16,6 +16,7 @@ CSE327/
 │   ├── ai_guidance/                # Gemini-powered advising chat, memory & folders
 │   ├── calendar_sync/              # Academic calendar, notice extraction & Gmail sync
 │   ├── community/                  # Campus community posts and polls
+│   ├── faculty_hours/              # Faculty Office Hours & Contact Board
 │   ├── lost_found/                 # Lost & Found listings with perceptual image hashing
 │   ├── item_details/               # Item details & ownership verification hook
 │   ├── pabx_directory/             # University phone extension directory
@@ -30,6 +31,7 @@ CSE327/
 │   │   │   ├── ai-guidance/        # Interactive AI chat interface & memory settings
 │   │   │   ├── calendar/           # Month/Week view, event create & announcement import
 │   │   │   ├── community/          # Community feed and polls
+│   │   │   ├── faculty-hours/      # Searchable Faculty Office Hours & Contact Board
 │   │   │   ├── home/               # Portal dashboard & quick launch cards
 │   │   │   ├── lost-found/         # Item feed, report modals, similarity match desk
 │   │   │   ├── pabx/               # University phone extension directory
@@ -41,6 +43,7 @@ CSE327/
 │   └── package.json
 │
 ├── docs/                           # Project guides & feature documentation
+│   ├── FACULTY_OFFICE_HOURS.md     # Faculty Office Hours API, roles & testing guide
 │   └── calendar/                   # Torik's calendar API & testing documentation
 │
 └── README.md
@@ -108,6 +111,7 @@ python manage.py migrate
 # Seed demo accounts and sample data
 python manage.py seed_demo
 python manage.py seed_calendar_demo
+python manage.py seed_faculty_hours
 
 # Start Django backend on port 8001
 python manage.py runserver 127.0.0.1:8001
@@ -126,6 +130,7 @@ python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_demo
 python manage.py seed_calendar_demo
+python manage.py seed_faculty_hours
 python manage.py runserver 127.0.0.1:8001
 ```
 
