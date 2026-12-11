@@ -22,6 +22,7 @@ from calendar_sync.services.dates import day_range_bounds, local_time_str, parse
 
 from .calendar_tools import _flatten
 from .file_checks import MAX_FILE_BYTES, SUPPORTED_TEXT, sniff_mime_type
+from . import model_health
 from .gemini import MODELS
 
 MAX_IMPORT_ROWS = 150
@@ -134,7 +135,7 @@ def calendarImportRead(data, mimeType):
     )
 
     started = time.monotonic()
-    for model in MODELS:
+    for model in model_health.order(MODELS):
         if time.monotonic() - started > CALENDAR_IMPORT_TOTAL_SECONDS:
             print("[calendar import] total time limit reached")
             break
@@ -154,6 +155,7 @@ def calendarImportRead(data, mimeType):
             print(f"[calendar import] {model} gave no event list, trying next model")
         except Exception as e:
             print(f"[calendar import] {model} failed: {e}")
+            model_health.mark_failed(model, e)
     raise CalendarImportBusy("AI Guidance is very busy right now. Please try again in a few minutes.")
 
 

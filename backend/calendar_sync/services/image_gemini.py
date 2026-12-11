@@ -7,6 +7,7 @@ import time
 from django.conf import settings
 from google import genai
 from google.genai import types
+from ai_guidance import model_health
 
 from .dates import parse_date, to_local
 from .schemas import RawEvent, RawExtraction
@@ -154,7 +155,7 @@ def _read_rows(data: AnnouncementInput, client=None):
         config = types.GenerateContentConfig(thinking_config=types.ThinkingConfig(thinking_budget=THINKING_BUDGET), **args)
 
     started = time.monotonic()
-    for model in IMAGE_MODELS:
+    for model in model_health.order(IMAGE_MODELS):
         if time.monotonic() - started > TOTAL_SECONDS:
             break
         try:
@@ -171,6 +172,7 @@ def _read_rows(data: AnnouncementInput, client=None):
             logger.warning("image model %s gave no event list", model)
         except Exception as exc:
             logger.warning("image model %s failed: %s %s", model, type(exc).__name__, getattr(exc, "code", ""))
+            model_health.mark_failed(model, exc)
     raise ImageGeminiError("rate_limited", "The AI service is busy. Please retry in a minute.")
 
 

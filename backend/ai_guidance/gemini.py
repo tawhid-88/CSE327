@@ -4,6 +4,7 @@ import time
 from google import genai
 from google.genai import types
 
+from . import model_health
 from . import progress
 from .memory_tools import TOOLS, MEMORY_SYSTEM_NOTE, memory_enabled, run_tool
 from .calendar_tools import CALENDAR_DECLARATIONS, CALENDAR_TOOL_NAMES, calendar_system_note, run_calendar_tool
@@ -125,23 +126,14 @@ def reply_with_model(client, model, chat, config):
 # How long one Gemini call may take before we give up and try the next model
 REQUEST_TIMEOUT_SECONDS = 20
 # A model that just failed is skipped for a while, so new questions do not wait for it again
-COOLDOWN_QUOTA_SECONDS = 600  # limit reached (429)
-COOLDOWN_OTHER_SECONDS = 60   # timeout, overloaded, other errors
-model_cooldown_until = {}     # model name -> time.monotonic() when it may be tried again
-
-
-def cooldown_for(error):
-    text = str(error).lower()
-    if "429" in text or "resource_exhausted" in text or "quota" in text:
-        return COOLDOWN_QUOTA_SECONDS
-    return COOLDOWN_OTHER_SECONDS
+COOLDOWN_QUOTA_SECONDS = model_health.COOLDOWN_QUOTA_SECONDS  # limit reached (429)
+COOLDOWN_OTHER_SECONDS = model_health.COOLDOWN_OTHER_SECONDS  # timeout, overloaded, other errors
+model_cooldown_until = model_health.cooldown_until  # the same list the calendar import and picture reading use
+cooldown_for = model_health.cooldown_for
 
 
 def models_to_try():
-    # models that are not in their skip time; if all are skipped, try all of them
-    now = time.monotonic()
-    ready = [m for m in MODELS if model_cooldown_until.get(m, 0) <= now]
-    return ready or list(MODELS)
+    return model_health.order(MODELS)
 
 
 def generate_reply(chat):
