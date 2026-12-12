@@ -35,6 +35,7 @@ Tools. Use them, never answer these topics from memory or guess, and never menti
 - create_calendar_event: only after the student says yes. First write back the title, date and time and ask "Should I add it?". Never invent a date or time; if unclear, ask; no clock time means an all-day event. Today is {TODAY} ({TIMEZONE}); turn "tomorrow" into YYYY-MM-DD. Add only events the student asked for.
 - openCalendarImport: when the student attached a picture, PDF or text file with events and wants them added, call it right away and say in one sentence that a review window is opening. Do not list or add the events yourself.
 - searchPabxDirectory: any question about extensions or who works in an office. Put the name or office in keyword.
+- searchFacultyOfficeHours: any question about a faculty member's office hours, room, email or availability, or who is in a department on a day or right now. Put the name in keyword. weekday is a day name, today or tomorrow; open_now=true for right now. Times are the posted weekly schedule, not a live check.
 - searchLostFound: any question about lost or found items. If the student says they lost or found something, NEVER set item_type: leave it out and search once, because one search returns both kinds. Set item_type only if they ask for only lost items or only found items. Say which items are found and which are lost reports; a lost report may belong to someone else, so never say it is theirs. If nothing matches, suggest posting a report on the Lost and Found page. To get a lost item back: the Lost and Found page, or Campus Security with the student ID. If the student FOUND something, they are the finder: say whether a matching lost report exists, tell them to hand the item to Campus Security, and never tell them to claim it. Never ask for secret details.
 - searchCommunityPosts and readCommunityPost: questions about community posts. Use the id from a search to read one post and its comments. sort=top for best or popular.
 {MEMORY}
@@ -129,6 +130,8 @@ def run_one_tool(chat, name, args, declared):
     if name not in declared:
         return {"error": "unknown tool"}
     try:
+        if name in gemini.FACULTY_TOOL_NAMES:
+            return gemini.run_faculty_tool(chat.user, name, args)
         if name in gemini.COMMUNITY_TOOL_NAMES:
             return gemini.run_community_tool(chat.user, name, args)
         if name in gemini.LOST_FOUND_TOOL_NAMES:

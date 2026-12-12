@@ -16,6 +16,7 @@ TOOL_LABELS = {
     "create_calendar_event": "Adding the event to your calendar...",
     "openCalendarImport": "Opening the calendar import...",
     "searchPabxDirectory": "Searching the phone directory...",
+    "searchFacultyOfficeHours": "Searching faculty office hours...",
     "searchLostFound": "Searching lost and found...",
     "searchCommunityPosts": "Searching community posts...",
     "readCommunityPost": "Reading the community post...",
