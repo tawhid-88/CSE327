@@ -16,8 +16,12 @@ beforeEach(() => {
   vi.resetAllMocks()
   Element.prototype.scrollIntoView = vi.fn()
   api.createChat.mockResolvedValue({ id: 9 })
-  api.sendMessage.mockImplementation(
-    () => new Promise((resolve) => {
+  api.sendMessageStream.mockImplementation(
+    (chatId, text, files, handlers) => new Promise((resolve) => {
+      handlers?.onStart?.({
+        chat: { id: 9, title: 'registrar ext' },
+        user_message: { id: 1, role: 'user', text: 'registrar ext', attachments: [] },
+      })
       finishSend = () => resolve({
         chat: { id: 9, title: 'registrar ext' },
         user_message: { id: 1, role: 'user', text: 'registrar ext', attachments: [] },

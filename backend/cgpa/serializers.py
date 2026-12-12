@@ -139,13 +139,16 @@ class ProgramProfileSerializer(serializers.Serializer):
 
 
 class ProgramProfileWriteSerializer(serializers.Serializer):
-    program_code = serializers.SlugRelatedField(
-        slug_field="code",
-        queryset=DegreeProgram.objects.filter(is_active=True),
-        error_messages={
-            "does_not_exist": "No active degree program with that code.",
-        },
-    )
+    """``{program_code}`` — the code is matched the way it is stored (upper-case)."""
+
+    program_code = serializers.CharField(max_length=20, trim_whitespace=True)
+
+    def validate_program_code(self, value):
+        code = "".join((value or "").split()).upper()
+        program = DegreeProgram.objects.filter(code=code, is_active=True).first()
+        if program is None:
+            raise serializers.ValidationError("No active degree program with that code.")
+        return program
 
 
 class PlanEntryWriteSerializer(serializers.Serializer):

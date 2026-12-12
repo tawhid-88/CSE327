@@ -77,6 +77,80 @@ export async function sendMessage(chatId, text, files = []) {
   return res.json()
 }
 
+/**
+ * Send a message and show the answer while it is being written.
+ *
+ * The server sends one event per line group (`event: name`, `data: {...}`).
+ * `handlers.onStart(data)` runs once with the saved message and chat,
+ * `handlers.onDelta(text)` runs for every piece of the answer, and the
+ * promise resolves with the same data `sendMessage` returns once the answer
+ * is complete. Falls back to the plain endpoint if the browser cannot read
+ * a stream.
+ */
+export async function sendMessageStream(chatId, text, files = [], handlers = {}) {
+  const form = new FormData()
+  form.append('text', text)
+  for (const f of files) form.append('files', f)
+
+  if (typeof TextDecoder === 'undefined') {
+    return sendMessage(chatId, text, files)
+  }
+
+  const res = await fetch(`${BASE}/chats/${chatId}/send-stream/`, {
+    method: 'POST',
+    body: form,
+  })
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}))
+    throw new Error(data.error || data.detail || 'Could not send message')
+  }
+  if (!res.body || !res.body.getReader) return sendMessage(chatId, text, files)
+
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let result = null
+  let failure = null
+
+  function handleFrame(frame) {
+    let event = 'message'
+    const dataLines = []
+    for (const line of frame.split('\n')) {
+      if (line.startsWith('event:')) event = line.slice(6).trim()
+      else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim())
+    }
+    if (dataLines.length === 0) return
+    let data
+    try {
+      data = JSON.parse(dataLines.join('\n'))
+    } catch {
+      return
+    }
+    if (event === 'start') handlers.onStart?.(data)
+    else if (event === 'delta') handlers.onDelta?.(data.text || '')
+    else if (event === 'done') result = data
+    else if (event === 'error') failure = new Error(data.detail || 'The assistant could not answer')
+  }
+
+  for (;;) {
+    const { value, done } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    let cut = buffer.indexOf('\n\n')
+    while (cut !== -1) {
+      handleFrame(buffer.slice(0, cut))
+      buffer = buffer.slice(cut + 2)
+      cut = buffer.indexOf('\n\n')
+    }
+  }
+  buffer += decoder.decode()
+  if (buffer.trim()) handleFrame(buffer)
+
+  if (failure) throw failure
+  if (!result) throw new Error('The assistant could not answer. Please try again.')
+  return result
+}
+
 export async function getProgress(chatId) {
   try {
     const res = await fetch(`${BASE}/chats/${chatId}/progress/`)

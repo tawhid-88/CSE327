@@ -13,5 +13,7 @@ def clean_model_skip_list():
     from ai_guidance import model_health
 
     model_health.cooldown_until.clear()
+    model_health.reset_latency()
     yield
     model_health.cooldown_until.clear()
+    model_health.reset_latency()

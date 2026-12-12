@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from . import gemini
+from . import model_health
 from . import progress
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -285,8 +286,11 @@ def groq_reply(chat):
         print("[groq] skipped, waiting after an earlier failure")
         return ""
     progress.set_step(chat, progress.SWITCH_LABEL)
+    started = time.monotonic()
     try:
         text = _run(chat, key)
+        if text:
+            model_health.record("groq", time.monotonic() - started)
         print("[groq] backup assistant answered" if text else "[groq] empty reply")
         return text
     except Exception as e:
