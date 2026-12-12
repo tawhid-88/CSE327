@@ -162,7 +162,7 @@ Other settings read in `backend/campusconnect_backend/settings.py`: `AI_RATE_LIM
 - **Skip list.** A model that fails is skipped by the whole app for a while: 10 minutes after "limit reached" or "model not found", 60 seconds after other errors. A bad request never pauses a model. The list is kept in server memory, so a restart empties it.
 - **Backup.** If every Gemini model fails and `GROQ_API_KEY` is set, a backup assistant on Groq answers. It uses a shorter prompt and the same tools. It cannot read attached files. If it fails too, the student sees "AI Guidance is very busy right now."
 - **Progress.** While the AI works, the chat shows the real step, for example "Searching the phone directory...". The page asks `GET /api/ai/chats/<id>/progress/` once a second.
-- **Tools.** The chat can count calendar events, add an event after the student says yes, open the calendar import, search the phone directory, search lost and found, search and read community posts, and save, read or delete memory notes. Tools only read, except adding a calendar event and memory notes.
+- **Tools.** The chat can count calendar events, add an event after the student says yes, open the calendar import, search the phone directory, search faculty office hours, search lost and found, search and read community posts, and save, read or delete memory notes. Tools only read, except adding a calendar event and memory notes.
 - **Calendar import from the chat.** Attach a picture, PDF or text file with events and ask to add them. A review window opens, the student edits the events, and saves. Gemini reads the file, so this needs Gemini.
 
 ### 5.2 Calendar page: Import announcement
