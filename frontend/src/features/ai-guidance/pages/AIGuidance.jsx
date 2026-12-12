@@ -113,7 +113,8 @@ export default function AIGuidance() {
 
   return (
     <AppShell
-      sidebar={
+      sidebarToggleLabel="Chats"
+      sidebar={({ closeExtra }) => (
         <Sidebar
           chats={visibleChats}
           archivedChats={archivedChats}
@@ -123,12 +124,18 @@ export default function AIGuidance() {
           onFolderDelete={handleFolderDelete}
           onDeleteChats={handleChatsDeleteMany}
           activeId={activeId}
-          onSelect={handleSelect}
-          onNewChat={handleNewChat}
+          onSelect={(id) => {
+            handleSelect(id)
+            closeExtra()
+          }}
+          onNewChat={() => {
+            handleNewChat()
+            closeExtra()
+          }}
           onChatChange={handleChatChange}
           onDeleteChat={handleDeleteChat}
         />
-      }
+      )}
     >
       <div className="aig-main">
         <ChatWindow key={windowKey} chat={activeChat} onChatUpdated={handleChatUpdated} />

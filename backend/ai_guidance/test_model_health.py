@@ -93,3 +93,46 @@ def test_calendar_import_bad_request_does_not_pause_a_model(monkeypatch):
     assert calendar_import.calendarImportRead(b"Exam on 20 Dec", "text/plain") == []
     assert client.models.called == [gemini.MODELS[0], gemini.MODELS[0], gemini.MODELS[1]]
     assert gemini.MODELS[0] not in model_health.cooldown_until
+
+
+def test_record_keeps_a_weighted_average():
+    model_health.record("m", 10)
+    assert model_health.average_seconds("m") == 10
+    model_health.record("m", 20)
+    expected = model_health._LATENCY_WEIGHT * 20 + (1 - model_health._LATENCY_WEIGHT) * 10
+    assert abs(model_health.average_seconds("m") - expected) < 1e-9
+
+
+def test_record_ignores_values_that_are_not_seconds():
+    model_health.record("m", "not a number")
+    model_health.record("m", None)
+    assert model_health.average_seconds("m") is None
+
+
+def test_order_puts_the_fastest_model_first():
+    model_health.record("slow", 8)
+    model_health.record("quick", 1)
+    assert model_health.order(["slow", "quick"]) == ["quick", "slow"]
+
+
+def test_an_unmeasured_model_is_treated_as_average():
+    model_health.record("fast", 1)
+    model_health.record("slow", 9)
+    # the average is 5, so the new model sits between the two
+    assert model_health.order(["slow", "new", "fast"]) == ["fast", "new", "slow"]
+
+
+def test_a_cooling_model_is_skipped_even_if_it_is_the_fastest():
+    model_health.record("fast", 1)
+    model_health.record("slow", 9)
+    model_health.cooldown_until["fast"] = time.monotonic() + 100
+    assert model_health.order(["fast", "slow"]) == ["slow"]
+
+
+def test_generate_reply_remembers_how_long_a_model_took(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setattr(gemini.genai, "Client", lambda **kw: object())
+    monkeypatch.setattr(gemini, "build_config", lambda chat: None)
+    monkeypatch.setattr(gemini, "reply_with_model", lambda *a: "hello")
+    assert gemini.generate_reply(type("Chat", (), {})()) == "hello"
+    assert model_health.average_seconds(gemini.MODELS[0]) is not None

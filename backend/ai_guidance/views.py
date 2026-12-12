@@ -1,15 +1,15 @@
-from django.shortcuts import get_object_or_404
+import json
+
 from django.db import transaction
 from django.db.models import Q
+from django.http import StreamingHttpResponse
+from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
-from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from .file_checks import check_chat_files
-from .gemini import BUSY_MESSAGE, generate_reply
+from .gemini import BUSY_MESSAGE, generate_reply, generate_reply_stream
 from . import progress
-from django.shortcuts import get_object_or_404
-from rest_framework.response import Response
 from .models import Attachment, Chat, Folder, MemorySetting, Message, UserMemory
 from .serializers import ChatSerializer, FolderSerializer, MessageSerializer, UserMemorySerializer
 from rest_framework.views import APIView
@@ -95,6 +95,86 @@ class ChatSend(BaseAIView, APIView):
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+def _sse(event, data):
+    """One server-sent event: `event: <name>` and a JSON line."""
+    return "event: %s\ndata: %s\n\n" % (event, json.dumps(data, ensure_ascii=False, default=str))
+
+
+class ChatSendStream(BaseAIView, APIView):
+    """Send a message and receive the answer as it is written (text/event-stream).
+
+    Events, in order:
+      start  {user_message, chat}   the student's message is saved
+      delta  {text}                 one piece of the answer
+      done   {reply, chat, action}  the answer is saved; the page can use these
+      error  {detail}               nothing was saved for the answer
+    The plain JSON endpoint (ChatSend) is kept for anything that cannot stream.
+    """
+
+    def post(self, request, chat_id):
+        chat = get_object_or_404(Chat, id=chat_id, user=request.user)
+        text = (request.data.get("text") or "").strip()
+        uploads = request.FILES.getlist("files")
+
+        if not text and not uploads:
+            return Response(
+                {"detail": "Send some text or a file.", "error": "Send some text or a file."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        checked_files, file_error = check_chat_files(uploads)
+        if file_error:
+            return Response({"detail": file_error, "error": file_error}, status=status.HTTP_400_BAD_REQUEST)
+
+        is_first = not chat.messages.exists()
+
+        user_msg = Message.objects.create(chat=chat, role="user", text=text)
+        for upload, data, mime_type in checked_files:
+            Attachment.objects.create(
+                chat=chat,
+                message=user_msg,
+                filename=upload.name[:255],
+                mime_type=mime_type,
+                file_data=data,
+            )
+
+        if is_first and chat.title == "New chat":
+            chat.title = (text or uploads[0].name)[:50]
+            chat.save()
+
+        def events():
+            yield _sse("start", {
+                "user_message": MessageSerializer(user_msg).data,
+                "chat": ChatSerializer(chat).data,
+            })
+            pieces = []
+            try:
+                for piece in generate_reply_stream(chat):
+                    if piece:
+                        pieces.append(piece)
+                        yield _sse("delta", {"text": piece})
+            except Exception as e:
+                progress.clear(chat.id)
+                print("[ai] the streaming answer failed: %s" % e)
+                yield _sse("error", {"detail": "The assistant could not answer. Please try again."})
+                return
+            finally:
+                progress.clear(chat.id)
+
+            reply = Message.objects.create(chat=chat, role="model", text="".join(pieces).strip())
+            yield _sse("done", {
+                "reply": MessageSerializer(reply).data,
+                "chat": ChatSerializer(chat).data,
+                "action": getattr(chat, "pending_action", None),
+            })
+
+        response = StreamingHttpResponse(events(), content_type="text/event-stream")
+        response["Cache-Control"] = "no-cache"
+        response["X-Accel-Buffering"] = "no"  # do not let a proxy hold the stream
+        return response
+
 
 class MemoryList(BaseAIView, APIView):
     def get(self, request):

@@ -315,6 +315,9 @@
 @media (max-width: 900px) {
   .shell-frame {
     flex-direction: column;
+    /* the phone's visible height, so the address bar cannot cut off the input */
+    height: 100vh;
+    height: 100dvh;
   }
   .shell-topbar {
     display: flex;
@@ -429,19 +432,44 @@
     flex: 1;
   }
 
-  /* a page's own panel (AI Guidance chat list) becomes a scrollable strip
-     under the top bar instead of squeezing the page */
+  /* a page's own panel (AI Guidance's chat list) becomes its own drawer,
+     opened from the top bar, so it never takes half the screen */
   .shell-extra {
     display: block;
-    flex-shrink: 0;
-    width: 100%;
-    max-height: 45vh;
-    overflow: auto;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 300px;
+    max-width: 88vw;
+    overflow-y: auto;
+    z-index: 80;
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+    box-shadow: -8px 0 32px rgba(14, 19, 52, 0.4);
+  }
+  .shell-extra-open .shell-extra {
+    transform: translateX(0);
   }
   .shell-frame .shell-extra > * {
     width: 100%;
     max-width: 100%;
+    height: 100%;
     box-sizing: border-box;
+  }
+
+  /* the button that opens it lives in the top bar, on the right */
+  .shell-extra-btn {
+    width: auto;
+    margin-left: auto;
+    padding: 0 12px;
+    gap: 6px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .shell-extra-btn-text {
+    white-space: nowrap;
   }
 
   /* popups open upward inside the drawer instead of off the right edge */
