@@ -16,10 +16,19 @@ beforeEach(() => {
 
 async function importText(result) {
   api.importAnnouncement.mockResolvedValue(result);
+  api.previewAnnouncement.mockResolvedValue({
+    already_imported: false,
+    no_event_reason: "",
+    events: [{
+      title: "Report deadline", category: "deadline", start_date: "2026-12-20", start_time: "17:00",
+      end_date: "2026-12-20", end_time: null, all_day: false, needs_review: false, review_reasons: [],
+    }],
+  });
   render(<CalendarPage />);
   await userEvent.click(await screen.findByRole("button", { name: "Import announcement" }));
   await userEvent.type(await screen.findByLabelText(/Announcement text/), "Some text");
-  await userEvent.click(screen.getByRole("button", { name: "Import" }));
+  await userEvent.click(screen.getByRole("button", { name: "Extract & Review" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Confirm / Add to Calendar" }));
   await userEvent.click(await screen.findByRole("button", { name: "Done" }));
 }
 

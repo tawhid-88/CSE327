@@ -49,7 +49,7 @@ describe("admin-only options and simpler import dialog", () => {
     const dialog = await openImport();
     await userEvent.type(within(dialog).getByLabelText(/Announcement text/), "Some text");
     await userEvent.click(within(dialog).getByLabelText(/Publish university-wide/));
-    await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
+    await userEvent.click(within(dialog).getByRole("button", { name: "Extract & Review" }));
     await waitFor(() => expect(api.previewAnnouncement).toHaveBeenCalledTimes(1));
     expect(api.previewAnnouncement.mock.calls[0][0].visibility).toBe("university");
   });

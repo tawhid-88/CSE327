@@ -440,7 +440,7 @@ class AnnouncementImportView(_AIView):
                 "confirmation_required",
                 status.HTTP_400_BAD_REQUEST,
             )
-        if data.image_bytes is not None:
+        if data.image_bytes is not None or (confirmed and request.data.get("extracted_events") is not None):
             payload_events = request.data.get("extracted_events")
             if isinstance(payload_events, str):
                 try:

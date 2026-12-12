@@ -77,6 +77,17 @@ export async function sendMessage(chatId, text, files = []) {
   return res.json()
 }
 
+export async function getProgress(chatId) {
+  try {
+    const res = await fetch(`${BASE}/chats/${chatId}/progress/`)
+    if (!res.ok) return null
+    const data = await res.json()
+    return typeof data.step === 'string' && data.step ? data.step : null
+  } catch {
+    return null
+  }
+}
+
 export async function getFolders() {
   const res = await fetch(`${BASE}/folders/`)
   if (!res.ok) return []

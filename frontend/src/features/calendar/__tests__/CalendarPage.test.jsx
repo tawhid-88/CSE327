@@ -208,13 +208,17 @@ describe("import dialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Import announcement" }));
     const dialog = await screen.findByRole("dialog");
     await userEvent.type(within(dialog).getByLabelText("Announcement text"), "Submit by the 20th, 5pm");
-    await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
+    await userEvent.click(within(dialog).getByRole("button", { name: "Extract & Review" }));
     expect(await within(dialog).findByText(/not saved yet/)).toBeInTheDocument();
     expect(within(dialog).getByText("Report deadline")).toBeInTheDocument();
     expect(api.importAnnouncement).not.toHaveBeenCalled();
 
-    await userEvent.click(within(dialog).getByRole("button", { name: "Import" }));
+    await userEvent.click(within(dialog).getByRole("button", { name: "Confirm / Add to Calendar" }));
     await userEvent.click(await within(dialog).findByRole("button", { name: "Done" }));
+    expect(api.previewAnnouncement).toHaveBeenCalledTimes(1);
+    const sent = api.importAnnouncement.mock.calls[0][0];
+    expect(sent.confirmed).toBe("true");
+    expect(JSON.parse(sent.extracted_events).map((event) => event.title)).toEqual(["Report deadline"]);
     expect(await screen.findByText("Imported 1 event(s).")).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(api.listSyncedEvents.mock.calls.length).toBeGreaterThan(1);
@@ -320,7 +324,7 @@ describe("import dialog", () => {
     await waitFor(() => expect(api.getSyncStatus).toHaveBeenCalled());
     expect(within(dialog).queryByText(/Gemini|Ollama|Live mailbox/)).not.toBeInTheDocument();
     await userEvent.type(within(dialog).getByLabelText("Announcement text"), "anything");
-    await userEvent.click(within(dialog).getByRole("button", { name: "Preview" }));
+    await userEvent.click(within(dialog).getByRole("button", { name: "Extract & Review" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("built-in sample emails");
   });
 });

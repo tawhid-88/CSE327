@@ -102,11 +102,13 @@ def build_prompt(data: AnnouncementInput) -> str:
 
 
 class GeminiExtractor:
-    def __init__(self, api_key: str, model: str, timeout_seconds: int = 30, client=None):
+    def __init__(self, api_key: str, model: str, timeout_seconds: int = 30, client=None, fallback_models=()):
         self.api_key = api_key
         self.model = model
         self.timeout_seconds = timeout_seconds
         self._client = client  # tests inject a fake client here
+        self.models = [model] + [m for m in fallback_models if m and m != model]
+        self.total_seconds = 100  # no new backup model is started after this many seconds
 
     def _get_client(self):
         if self._client is None:
@@ -125,6 +127,10 @@ class GeminiExtractor:
 
         from google.genai import errors, types
 
+        import time
+
+        from ai_guidance import model_health
+
         try:
             contents = build_prompt(data)
             if data.image_bytes is not None and data.image_mime_type:
@@ -132,33 +138,52 @@ class GeminiExtractor:
                     contents,
                     types.Part.from_bytes(data=data.image_bytes, mime_type=data.image_mime_type),
                 ]
-            response = self._get_client().models.generate_content(
-                model=self.model,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_INSTRUCTION,
-                    response_mime_type="application/json",
-                    response_schema=RawExtraction,
-                    temperature=0,
-                ),
+            config = types.GenerateContentConfig(
+                system_instruction=SYSTEM_INSTRUCTION,
+                response_mime_type="application/json",
+                response_schema=RawExtraction,
+                temperature=0,
             )
-        except errors.APIError as exc:
-            # Log only the numeric code: never the message (it could echo request content).
-            logger.warning("gemini api error code=%s", getattr(exc, "code", "?"))
-            code = getattr(exc, "code", None)
-            text = str(exc).lower()
-            if code == 429 and ("quota" in text or "billing" in text):
-                raise ExtractionError("quota_exhausted", "The AI quota is used up. Try again later.") from exc
-            if code == 429:
-                raise ExtractionError("rate_limited", "The AI service is busy. Please retry in a minute.") from exc
-            if code in (408, 504):
-                raise ExtractionError("timeout", "The AI service took too long to answer.") from exc
-            raise ExtractionError("service_error", "The AI service returned an error.") from exc
-        except Exception as exc:  # network errors, httpx timeouts, SDK bugs...
-            logger.warning("gemini call failed type=%s", type(exc).__name__)
-            if "timeout" in type(exc).__name__.lower():
-                raise ExtractionError("timeout", "The AI service took too long to answer.") from exc
+        except Exception as exc:
+            logger.warning("gemini request could not be built type=%s", type(exc).__name__)
             raise ExtractionError("service_error", "Could not reach the AI service.") from exc
+
+        # The configured model first, then the backups. A model that just failed is skipped for a
+        # while (shared list), and no new backup is started after self.total_seconds.
+        started = time.monotonic()
+        response = None
+        failure = None  # (the error to raise, the original error)
+        for model in model_health.order(self.models):
+            if failure is not None and time.monotonic() - started + self.timeout_seconds > self.total_seconds:
+                break
+            try:
+                response = self._get_client().models.generate_content(model=model, contents=contents, config=config)
+                break
+            except errors.APIError as exc:
+                # Log only the numeric code: never the message (it could echo request content).
+                logger.warning("gemini api error code=%s", getattr(exc, "code", "?"))
+                model_health.mark_failed(model, exc)
+                code = getattr(exc, "code", None)
+                text = str(exc).lower()
+                if code == 429 and ("quota" in text or "billing" in text):
+                    error = ExtractionError("quota_exhausted", "The AI quota is used up. Try again later.")
+                elif code == 429:
+                    error = ExtractionError("rate_limited", "The AI service is busy. Please retry in a minute.")
+                elif code in (408, 504):
+                    error = ExtractionError("timeout", "The AI service took too long to answer.")
+                else:
+                    error = ExtractionError("service_error", "The AI service returned an error.")
+                failure = (error, exc)
+            except Exception as exc:  # network errors, httpx timeouts, SDK bugs...
+                logger.warning("gemini call failed type=%s", type(exc).__name__)
+                model_health.mark_failed(model, exc)
+                if "timeout" in type(exc).__name__.lower():
+                    error = ExtractionError("timeout", "The AI service took too long to answer.")
+                else:
+                    error = ExtractionError("service_error", "Could not reach the AI service.")
+                failure = (error, exc)
+        if response is None:
+            raise failure[0] from failure[1]
 
         text = getattr(response, "text", None)
         if not text:
@@ -192,9 +217,11 @@ class FixtureExtractor:
 
 def get_extractor():
     """Return an image-aware extractor with local image parsing and configured text extraction."""
+    from .image_gemini import IMAGE_MODELS
     if settings.GEMINI_API_KEY and settings.GEMINI_MODEL:
         structured_extractor = GeminiExtractor(
-            settings.GEMINI_API_KEY, settings.GEMINI_MODEL, settings.GEMINI_TIMEOUT_SECONDS
+            settings.GEMINI_API_KEY, settings.GEMINI_MODEL, settings.GEMINI_TIMEOUT_SECONDS,
+            fallback_models=IMAGE_MODELS,
         )
     elif settings.CALENDAR_DEMO_MODE:
         from .email_providers.sample import SampleProvider

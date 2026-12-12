@@ -22,7 +22,8 @@ const REVIEW_REASON_LABELS = {
 
 /**
  * Import dialog. Input paths: pasted text, an uploaded .eml file, or an image.
- * "Preview" shows extracted events WITHOUT saving; "Import" saves.
+ * "Extract & Review" reads the events once and saves nothing; the student edits them,
+ * then "Confirm" saves exactly that reviewed list (no second AI call). Same for text and pictures.
  */
 export default function ImportAnnouncementModal({ onClose, onImported }) {
   const [tab, setTab] = useState("paste");
@@ -56,7 +57,25 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
     if (imagePreviewRef.current) URL.revokeObjectURL(imagePreviewRef.current);
   }, []);
 
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  function clearReview() {
+    setPreview(null);
+    setReviewEvents([]);
+    setResult(null);
+  }
+
+  // changing the pasted text makes an earlier extraction out of date, so it is cleared
+  const set = (key) => (e) => {
+    const value = e.target.value;
+    setForm((f) => ({ ...f, [key]: value }));
+    if (preview || reviewEvents.length > 0) clearReview();
+  };
+
+  function switchTab(next) {
+    if (next === tab) return;
+    setTab(next);
+    setError("");
+    clearReview();
+  }
 
   function buildPayload(kind) {
     const visibility = form.university ? "university" : "private";
@@ -80,11 +99,17 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
       return data;
     }
     if (!form.body.trim()) throw new Error("Paste the announcement text first.");
-    return {
+    const textPayload = {
       subject: form.subject, sender_name: form.sender_name, sender_email: form.sender_email, body: form.body,
       received_at: form.received ? `${form.received}T12:00` : null, // naive: the server reads it as Asia/Dhaka
       visibility,
     };
+    if (kind === "import") {
+      // save exactly the events the student reviewed: no second AI call
+      textPayload.confirmed = "true";
+      textPayload.extracted_events = JSON.stringify(reviewEvents);
+    }
+    return textPayload;
   }
 
   async function run(kind) {
@@ -97,7 +122,7 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
       if (kind === "preview") {
         const next = await previewAnnouncement(payload);
         setPreview(next);
-        if (tab === "image") {
+        if (tab === "image" || tab === "paste") {
           setReviewEvents((next.events || []).map((event) => {
             const reviewReasons = event.review_reasons || [];
             const timeAmbiguous = reviewReasons.includes("ambiguous_time");
@@ -143,6 +168,7 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
     if (!sample) return;
     setTab("paste");
     setPreview(null);
+    setReviewEvents([]);
     setResult(null);
     setForm((f) => ({ ...f, subject: sample.subject, sender_name: sample.sender_name, sender_email: sample.sender_email, body: sample.body }));
   }
@@ -208,6 +234,8 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
     await run("import");
   }
 
+  const reviewTab = tab === "image" || tab === "paste";
+
   return (
     <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="import-title">
@@ -217,8 +245,8 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
         </header>
 
         <div className="segmented segmented--wide" role="tablist">
-          <button type="button" role="tab" aria-selected={tab === "paste"} className={`segmented__btn${tab === "paste" ? " segmented__btn--active" : ""}`} onClick={() => setTab("paste")}>Paste text</button>
-          <button type="button" role="tab" aria-selected={tab === "image"} className={`segmented__btn${tab === "image" ? " segmented__btn--active" : ""}`} onClick={() => setTab("image")}>Upload PDF/image</button>
+          <button type="button" role="tab" aria-selected={tab === "paste"} className={`segmented__btn${tab === "paste" ? " segmented__btn--active" : ""}`} onClick={() => switchTab("paste")}>Paste text</button>
+          <button type="button" role="tab" aria-selected={tab === "image"} className={`segmented__btn${tab === "image" ? " segmented__btn--active" : ""}`} onClick={() => switchTab("image")}>Upload PDF/image</button>
         </div>
 
         {tab === "paste" ? (
@@ -319,7 +347,7 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
           </div>
         )}
 
-        {tab === "image" && reviewEvents.length > 0 && (
+        {reviewTab && reviewEvents.length > 0 && (
           <div className="form" aria-label="Review extracted events">
             {reviewEvents.map((event, index) => (
               <fieldset key={index}>
@@ -381,7 +409,7 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
             </button>
           )}
           <span className="spacer" />
-          {tab === "image" ? (
+          {reviewTab ? (
             reviewEvents.length > 0 ? (
               <>
                 <button type="button" className="btn" onClick={() => run("preview")} disabled={!!busy}>
@@ -396,7 +424,7 @@ export default function ImportAnnouncementModal({ onClose, onImported }) {
                 type="button"
                 className="btn btn--primary"
                 onClick={() => run("preview")}
-                disabled={!!busy || !imageFile || !!preview?.already_imported}
+                disabled={!!busy || (tab === "image" && !imageFile) || !!preview?.already_imported}
               >
                 {busy === "preview" ? "Extracting…" : preview ? "Retry extraction" : "Extract & Review"}
               </button>

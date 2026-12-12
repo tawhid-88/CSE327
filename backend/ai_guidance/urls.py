@@ -8,6 +8,7 @@ urlpatterns = [
     path("chats/<int:pk>/", views.ChatDetail.as_view()),
     path("chats/<int:chat_id>/messages/", views.ChatMessages.as_view()),
     path("chats/<int:chat_id>/send/", views.ChatSend.as_view()),
+    path("chats/<int:chat_id>/progress/", views.ChatProgress.as_view()),
     path("chats/<int:chat_id>/messages/<int:message_id>/edit/", views.MessageEdit.as_view()),
     path("folders/", views.FolderListCreate.as_view()),
     path("folders/<int:pk>/", views.FolderDetail.as_view()),

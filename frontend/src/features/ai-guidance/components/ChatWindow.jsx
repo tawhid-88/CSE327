@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { getMessages, sendMessage, createChat, editMessage } from '../api'
+import { getMessages, sendMessage, createChat, editMessage, getProgress } from '../api'
 import MessageBubble from './MessageBubble'
 import PaperclipIcon from './PaperclipIcon'
 import CalendarImportWindow from './CalendarImportWindow'
@@ -15,6 +15,7 @@ export default function ChatWindow({ chat, onChatUpdated }) {
   const [input, setInput] = useState('')
   const [files, setFiles] = useState([])
   const [sending, setSending] = useState(false)
+  const [step, setStep] = useState('')
   const [error, setError] = useState('')
   const bottomRef = useRef(null)
   const fileRef = useRef(null)
@@ -39,6 +40,21 @@ export default function ChatWindow({ chat, onChatUpdated }) {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, sending])
+
+  // while the AI works, ask the server once a second which real step it is on
+  useEffect(() => {
+    if (!sending || chatId === null) return
+    let cancelled = false
+    const timer = setInterval(async () => {
+      const label = await getProgress(chatId)
+      if (!cancelled) setStep(label || '')
+    }, 1000)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+      setStep('')
+    }
+  }, [sending, chatId])
 
   const isEmpty = loaded && messages.length === 0
 
@@ -240,7 +256,7 @@ export default function ChatWindow({ chat, onChatUpdated }) {
             editDisabled={sending}
           />
         ))}
-        {sending && <div className="aig-thinking">AI Guidance is thinking...</div>}
+        {sending && <div className="aig-thinking">{step || 'AI Guidance is thinking...'}</div>}
       {calendarImportAttachmentId !== null && (
         <CalendarImportWindow
           attachmentId={calendarImportAttachmentId}
