@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'community',
     'notifications',
     'faculty_hours',
+    'cgpa',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
