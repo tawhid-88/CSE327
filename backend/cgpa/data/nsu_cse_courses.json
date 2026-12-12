@@ -1,0 +1,43 @@
+{
+  "source": "Representative North South University CSE/BSCSE catalog for the CampusConnect course guide. Credit values and prerequisite links are illustrative and editable in Django admin.",
+  "grade_scale": [
+    { "grade": "A",  "grade_point": 4.00, "is_passing": true,  "sort_order": 1 },
+    { "grade": "A-", "grade_point": 3.70, "is_passing": true,  "sort_order": 2 },
+    { "grade": "B+", "grade_point": 3.30, "is_passing": true,  "sort_order": 3 },
+    { "grade": "B",  "grade_point": 3.00, "is_passing": true,  "sort_order": 4 },
+    { "grade": "B-", "grade_point": 2.70, "is_passing": true,  "sort_order": 5 },
+    { "grade": "C+", "grade_point": 2.30, "is_passing": true,  "sort_order": 6 },
+    { "grade": "C",  "grade_point": 2.00, "is_passing": true,  "sort_order": 7 },
+    { "grade": "C-", "grade_point": 1.70, "is_passing": true,  "sort_order": 8 },
+    { "grade": "D+", "grade_point": 1.30, "is_passing": true,  "sort_order": 9 },
+    { "grade": "D",  "grade_point": 1.00, "is_passing": true,  "sort_order": 10 },
+    { "grade": "F",  "grade_point": 0.00, "is_passing": false, "sort_order": 11 }
+  ],
+  "courses": [
+    { "code": "CSE115", "title": "Programming Language I", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": [] },
+    { "code": "CSE173", "title": "Discrete Mathematics", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": [] },
+    { "code": "CSE215", "title": "Programming Language II", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE115"] },
+    { "code": "CSE225", "title": "Data Structures and Algorithms", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE215"] },
+    { "code": "CSE231", "title": "Digital Logic Design", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE115"] },
+    { "code": "CSE311", "title": "Database Management Systems", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE225"] },
+    { "code": "CSE323", "title": "Operating Systems", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE225", "CSE231"] },
+    { "code": "CSE327", "title": "Software Engineering", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE225"] },
+    { "code": "CSE331", "title": "Computer Organization and Architecture", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE231"] },
+    { "code": "CSE332", "title": "Data Communications and Networking", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE231"] },
+    { "code": "CSE425", "title": "Advanced Database Systems", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE311"] },
+    { "code": "CSE438", "title": "Artificial Intelligence", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE225"] },
+    { "code": "CSE445", "title": "Machine Learning", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE438", "MAT350"] },
+    { "code": "CSE482", "title": "Internet and Web Technology", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE311"] },
+    { "code": "CSE499A", "title": "Capstone Project I", "credits": 2, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE327", "CSE311"] },
+    { "code": "CSE499B", "title": "Capstone Project II", "credits": 2, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["CSE499A"] },
+    { "code": "MAT120", "title": "Calculus and Analytical Geometry I", "credits": 3, "department": "Department of Mathematics & Physics", "prerequisites": [] },
+    { "code": "MAT130", "title": "Calculus and Analytical Geometry II", "credits": 3, "department": "Department of Mathematics & Physics", "prerequisites": ["MAT120"] },
+    { "code": "MAT250", "title": "Linear Algebra", "credits": 3, "department": "Department of Mathematics & Physics", "prerequisites": ["MAT130"] },
+    { "code": "MAT350", "title": "Probability and Statistics", "credits": 3, "department": "Department of Mathematics & Physics", "prerequisites": ["MAT130"] },
+    { "code": "PHY107", "title": "Physics I", "credits": 3, "department": "Department of Mathematics & Physics", "prerequisites": [] },
+    { "code": "EEE111", "title": "Electrical Circuits I", "credits": 3, "department": "Department of Electrical & Computer Engineering (ECE)", "prerequisites": ["PHY107"] },
+    { "code": "ENG102", "title": "English Composition I", "credits": 3, "department": "Department of English and Modern Languages", "prerequisites": [] },
+    { "code": "ENG103", "title": "English Composition II", "credits": 3, "department": "Department of English and Modern Languages", "prerequisites": ["ENG102"] },
+    { "code": "ECO101", "title": "Principles of Economics", "credits": 3, "department": "Department of Economics", "prerequisites": [] }
+  ]
+}

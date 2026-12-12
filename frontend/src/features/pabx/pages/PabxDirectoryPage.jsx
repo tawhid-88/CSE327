@@ -4,7 +4,7 @@ import PabxDirectory from '../PabxDirectory';
 
 export default function PabxDirectoryPage() {
   return (
-    <AppShell sidebar={<></>}>
+    <AppShell>
       <PabxDirectory />
     </AppShell>
   );

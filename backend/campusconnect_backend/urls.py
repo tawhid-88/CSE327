@@ -23,6 +23,7 @@ urlpatterns = [
     path('api/community/', include('community.urls')),
     path('api/notifications/', include('notifications.urls')),
     path('api/faculty-hours/', include('faculty_hours.urls')),
+    path('api/cgpa/', include('cgpa.urls')),
 ]
 
 if settings.DEBUG:

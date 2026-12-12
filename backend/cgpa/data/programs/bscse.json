@@ -1,0 +1,53 @@
+{
+  "source_url": "https://www.northsouth.edu/academic/ece/undergraduate/bscse/",
+  "verified": false,
+  "notes": "Representative BSCSE layout for development. Replace or extend with the official curriculum sheet before relying on it for advising.",
+  "program": {
+    "code": "BSCSE",
+    "name": "B.Sc. in Computer Science and Engineering",
+    "id_prefix": "42",
+    "degree_type": "bsc",
+    "department": "Department of Electrical & Computer Engineering (ECE)",
+    "total_credits": 130,
+    "catalog_year": "2024"
+  },
+  "requirements": [
+    { "name": "Core Courses", "kind": "core", "required_credits": 62, "sort_order": 1 },
+    { "name": "GED Courses", "kind": "ged", "required_credits": 30, "sort_order": 2 },
+    { "name": "Mathematics & Basic Science", "kind": "math_science", "required_credits": 16, "sort_order": 3 },
+    { "name": "Major Electives", "kind": "major_elective", "required_credits": 9, "sort_order": 4 },
+    { "name": "Capstone Project", "kind": "capstone", "required_credits": 4, "sort_order": 5 },
+    { "name": "Open Credit", "kind": "open_credit", "required_credits": 9, "sort_order": 6 }
+  ],
+  "courses": [
+    { "code": "CSE115", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE173", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE215", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE225", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE231", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE311", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE323", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE327", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE331", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE332", "requirement": "Core Courses", "is_required": true },
+    { "code": "CSE482", "requirement": "Core Courses", "is_required": true },
+    { "code": "EEE111", "requirement": "Core Courses", "is_required": true },
+
+    { "code": "ENG102", "requirement": "GED Courses", "is_required": true },
+    { "code": "ENG103", "requirement": "GED Courses", "is_required": true },
+    { "code": "ECO101", "requirement": "GED Courses", "is_required": true },
+
+    { "code": "MAT120", "requirement": "Mathematics & Basic Science", "is_required": true },
+    { "code": "MAT130", "requirement": "Mathematics & Basic Science", "is_required": true },
+    { "code": "MAT250", "requirement": "Mathematics & Basic Science", "is_required": true },
+    { "code": "MAT350", "requirement": "Mathematics & Basic Science", "is_required": true },
+    { "code": "PHY107", "requirement": "Mathematics & Basic Science", "is_required": true },
+
+    { "code": "CSE425", "requirement": "Major Electives", "is_required": false },
+    { "code": "CSE438", "requirement": "Major Electives", "is_required": false },
+    { "code": "CSE445", "requirement": "Major Electives", "is_required": false },
+
+    { "code": "CSE499A", "requirement": "Capstone Project", "is_required": true },
+    { "code": "CSE499B", "requirement": "Capstone Project", "is_required": true }
+  ]
+}

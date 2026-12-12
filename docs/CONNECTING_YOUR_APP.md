@@ -129,8 +129,11 @@ Backend
 
 Frontend
 5. Create frontend/src/features/<your-app>/ with pages/, your API file, your CSS file and index.js.
-6. Wrap your page in `<AppShell>` (full sidebar) or `<AppShell sidebar={<YourSidebar />}>`
-   (thin icon bar plus your own sidebar).
+6. Wrap your page in `<AppShell>`. The app bar is the same on every page: it can
+   be collapsed to a compact labeled rail on wide screens and becomes a drawer
+   on small screens. Pass `sidebar={<YourSidebar />}` only if your page needs a
+   second panel of its own (AI Guidance's chat list does); it renders beside the
+   app bar and starts the app bar collapsed to leave the page room.
 
 ```jsx
 import { AdminOnly, useAuth } from '../../accounts'   // file inside features/<your-app>/pages/
