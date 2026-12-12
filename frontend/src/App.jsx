@@ -17,6 +17,7 @@ import { LostFoundPage } from './features/lost-found';
 import { ProfilePage } from './features/profile';
 import { UserAdminPage } from './features/user-admin';
 import { PabxDirectoryPage } from './features/pabx';
+import { FacultyHoursPage } from './features/faculty-hours';
 import { AppShell } from './features/shell';
 
 export default function App() {
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/manage-users" element={<UserAdminPage />} />
         <Route path="/calendar" element={<AppShell><CalendarPage /></AppShell>} />
         <Route path="/pabx" element={<PabxDirectoryPage />} />
+        <Route path="/faculty-hours" element={<FacultyHoursPage />} />
 
         {/* Catch-all redirect to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -16,6 +16,7 @@ CampusConnect is a university portal. After signing in, students use one place f
 | AI Guidance | `ai_guidance` | `ai-guidance` | AI chat with memory and folders, tools for the other apps, calendar import from a file |
 | Calendar | `calendar_sync` | `calendar` | Month and week views, events, import from pasted text, PDF or picture, university-wide events (admins) |
 | Community | `community` | `community` | Posts, comments, votes and polls |
+| Faculty office hours | `faculty_hours` | `faculty-hours` | Searchable faculty office hours and contact board |
 | Lost and found | `lost_found`, `item_details` | `lost-found` | Lost and found listings with image matching and ownership checks |
 | Phone directory | `pabx_directory` | `pabx` | University phone extensions |
 | Notifications | `notifications` | `notifications` | Bell in the top bar |
@@ -34,6 +35,7 @@ CSE327/
 |   |-- ai_guidance/                # AI chat, memory, folders, tools, calendar import from a file
 |   |-- calendar_sync/              # Calendar, announcement import (text, PDF, picture)
 |   |-- community/                  # Posts, comments, votes, polls
+|   |-- faculty_hours/              # Faculty office hours and contact board
 |   |-- lost_found/                 # Lost and found with image matching
 |   |-- item_details/               # Item details and ownership verification
 |   |-- pabx_directory/             # Phone extension directory
@@ -91,6 +93,7 @@ python manage.py migrate
 python manage.py seed_demo
 python manage.py seed_calendar_accounts
 python manage.py seed_calendar_demo
+python manage.py seed_faculty_hours
 
 # Start the backend on port 8001
 python manage.py runserver 127.0.0.1:8001
@@ -108,6 +111,7 @@ python manage.py migrate
 python manage.py seed_demo
 python manage.py seed_calendar_accounts
 python manage.py seed_calendar_demo
+python manage.py seed_faculty_hours
 python manage.py runserver 127.0.0.1:8001
 ```
 
@@ -233,6 +237,7 @@ Guides in `docs/`:
 - `CONNECTING_YOUR_APP.md` - how a new app joins the portal (read this first)
 - `LEARNING_GUIDE.md` - what each part does
 - `LOST_FOUND_README.md` - the lost and found feature
+- `FACULTY_OFFICE_HOURS.md` - faculty office hours API, roles and testing
 - `REAL_USER_TESTING.md` - testing with the shared login
 
 ---

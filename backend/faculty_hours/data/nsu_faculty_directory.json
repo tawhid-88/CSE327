@@ -1,0 +1,139 @@
+{
+  "source": "NSU faculty directory contact data provided by the project owner",
+  "departments": [
+    {
+      "department": "Department of Management",
+      "faculty": [
+        {"name": "Dr. Abdul Hannan Chowdhury", "initial": "AHw", "email": "hannan.chowdhury@northsouth.edu", "room_number": "NAC 988", "office_hours": []},
+        {"name": "Dr. Mohammad Khasro Miah", "initial": "KsM", "email": "mkhasro.miah@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mahmud A. Shareef", "initial": "MDS", "email": "md.shareef@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Jashim Uddin Ahmed", "initial": "JnA", "email": "jashim.ahmed@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Nazlee Siddiqui", "initial": "NZQ", "email": "nazlee.siddiqui@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Farooq M. Shiekh", "initial": "FAS", "email": "farooq.shiekh@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Sheikh Mohammed Rafiul Huque", "initial": "RUE", "email": "rafikul.huque@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Ziaul Haq Adnan", "initial": "ZIA", "email": "ziaul.adnan@northsouth.edu", "room_number": "NAC 841, 847", "office_hours": []},
+        {"name": "Dr. Muhammad Faisol Chowdhury", "initial": "MFC", "email": "faisol.chowdhury@northsouth.edu", "room_number": "NAC 634", "office_hours": []},
+        {"name": "Dr. Mehe Z. Rahman", "initial": "ZbR", "email": "mehe.rahman@northsouth.edu", "room_number": "NAC 951", "office_hours": []},
+        {"name": "Dr. Alima Aktar", "initial": "ALM", "email": "alima.aktar@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Gibran Mahmood", "initial": "GMA", "email": "gibran.mahmood@northsouth.edu", "room_number": "NAC 1152", "office_hours": []},
+        {"name": "Syed Imamuzzaman", "initial": "SYI", "email": "syed.imamuzzaman@northsouth.edu", "room_number": "NAC 835", "office_hours": []},
+        {"name": "Dr. S. S. M. Sadrul Huda", "initial": "SSH2", "email": "sadrul.huda@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Ummaha Hazra", "initial": "UTH", "email": "ummaha.hazra@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Muslima Zahan", "initial": "ZMU", "email": "muslima.zahan@northsouth.edu", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of Architecture",
+      "faculty": [
+        {"name": "Dr. Mohammed Mahbubur Rahman", "initial": "MBRN", "email": "mahbubur.rahman@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Saiful Islam", "initial": "SIU", "email": "saiful.islam@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Sharif Shams Imon", "initial": "SSIM", "email": "sharif.imon@northsouth.edu", "office_hours": []},
+        {"name": "Ar. Mujtaba Ahsan", "initial": "MUN", "email": "mujtaba.ahsan@northsouth.edu", "office_hours": []},
+        {"name": "Ar. Shaila Joarder", "initial": "SJD", "email": "shaila.joarder@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Nandini Awal", "initial": "NAW", "email": "nandini.awal@northsouth.edu", "room_number": "SAC 6452", "office_hours": []},
+        {"name": "Dr. Nabanita Islam", "initial": "NTL", "email": "nabanita.islam@northsouth.edu", "office_hours": []},
+        {"name": "Shahriar Iqbal Raj", "initial": "SQR", "email": "shahriar.raj@northsouth.edu", "room_number": "SAC 909", "office_hours": []},
+        {"name": "Ar. Ismat Hossain", "initial": "IsH", "email": "ismat.hossain@northsouth.edu", "office_hours": []},
+        {"name": "Ar. Sujaul Islam Khan", "initial": "SIK3", "email": "sujaul.khan@northsouth.edu", "office_hours": []},
+        {"name": "Ms. Shanjida Fatema Shamma", "initial": "SNF", "email": "shanjida.shamma@northsouth.edu", "office_hours": []},
+        {"name": "Amity Kundu", "initial": "AKd1", "email": "amity.kundu@northsouth.edu", "office_hours": []},
+        {"name": "Mehnaj Tabassum", "initial": "MTM2", "email": "mehnaj.tabassum@northsouth.edu", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of Civil & Environmental Engineering (DCEE)",
+      "faculty": [
+        {"name": "Dr. Md. Sirajul Islam", "initial": "SMI", "email": "sirajul.islam@northsouth.edu", "room_number": "SAC 2053", "office_hours": []},
+        {"name": "Dr. Mohammad Nazmul Islam", "initial": "MNl", "email": "mohammad.nazmul@northsouth.edu", "room_number": "SAC 6233", "office_hours": []},
+        {"name": "Dr. Md. Shoaib Chowdhury", "initial": "SMC", "email": "shoaib.chowdhury@northsouth.edu", "office_hours": []},
+        {"name": "Dr. S. M. Ashfaqul Hoq", "initial": "SMAH", "email": "ashfaqul.hoq@northsouth.edu", "room_number": "SAC 729", "office_hours": []},
+        {"name": "Dr. Nehreen Majed", "initial": "NM", "email": "nehreen.majed@northsouth.edu", "room_number": "SAC 727", "office_hours": []},
+        {"name": "Dr. Minhaz Mohammad Shahriar", "initial": "MMS", "email": "minhaz.shahriar@northsouth.edu", "room_number": "SAC 731", "office_hours": []},
+        {"name": "Dr. Tanvir Mustafy", "initial": "TM", "email": "tanvir.mustafy@northsouth.edu", "room_number": "SAC 722C", "office_hours": []},
+        {"name": "Dr. Nur Mohammad Shuman", "initial": "NMS", "email": "nur.shuman@northsouth.edu", "room_number": "SAC 730", "office_hours": []},
+        {"name": "Dr. Asef Mohammad Redwan", "initial": "AMR", "email": "asef.redwan@northsouth.edu", "room_number": "SAC 722/B", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of Economics",
+      "faculty": [
+        {"name": "Dr. A. K. M. Atiqur Rahman", "initial": "AtR", "email": "atiqur.rahman@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Gour Gobinda Goswami", "initial": "GrG", "email": "gour.goswami@northsouth.edu", "office_hours": []},
+        {"name": "Dr. A. F. M. Ataur Rahman", "initial": "AAR", "email": "ataur.rahman@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Gazi M. Hassan", "initial": "GHA", "email": "gazi.hassan@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Sakib Bin Amin", "initial": "SBn", "email": "sakib.amin@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mamta B Chowdhury", "initial": "MBCY", "email": "mamta.chowdhury@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Syed Mortuza Asif Ehsan", "initial": "SME", "email": "asif.ehsan@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Asad Karim Khan Priyo", "initial": "AKP", "email": "asad.priyo@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mainul Islam Chowdhury", "initial": "MCw", "email": "mainul.chowdhury@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Md. Syeed Uz Zaman Khan", "initial": "MUK", "email": "syeed.khan@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Tapas Kumar Paul", "initial": "TPA", "email": "tapas.paul@northsouth.edu", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of Pharmaceutical Sciences",
+      "faculty": [
+        {"name": "Dr. Hasan Mahmud Reza", "initial": "HRz", "email": "hasan.reza@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Preeti Jain", "initial": "PJa", "email": "preeti.jain@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mohammad Hossain Shariare", "initial": "Mna", "email": "hossain.shariare@northsouth.edu", "office_hours": []},
+        {"name": "Dr. G. M. Sayedur Rahman", "initial": "GMR", "email": "sayedur.rahman@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Asim Kumar Bepari", "initial": "ABP", "email": "asim.bepari@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Md. Ashraful Alam", "initial": "mfl", "email": "ashraful.alam@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Md. Mahbubur Rahman", "initial": "HHM", "office_hours": []},
+        {"name": "Dr. Murad Hossain", "initial": "HnM", "email": "murad.hossain@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Nusrat Subhan", "initial": "NUS", "email": "nusrat.subhan@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Manik Chandra Shill", "initial": "MCS", "email": "manik.shill@northsouth.edu", "room_number": "SAC 1005", "office_hours": []},
+        {"name": "Dr. Shazid Md. Sharker", "initial": "SMS3", "email": "shazid.sharker@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Md. Hasanuzzaman Shohag", "initial": "MHS3", "email": "hasanuzzaman.shohag@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Abdullah-Al Masum", "initial": "AAs", "email": "abdullah.masum01@northsouth.edu", "room_number": "SAC 1067", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of Mathematics & Physics",
+      "faculty": [
+        {"name": "Dr. Md. Sahadet Hossain", "initial": "SMH", "email": "sahadet.hossain@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mamun Molla", "initial": "MM", "email": "mamun.molla@northsouth.edu", "room_number": "SAC 1519", "office_hours": []},
+        {"name": "Dr. Mohammad Miftahur Rahman", "initial": "MFT", "email": "miftahur.rahman@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Atia Afroz", "initial": "AtA", "email": "atia.afroz@northsouth.edu", "room_number": "SAC 1064A", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of Political Science & Sociology (PSS)",
+      "faculty": [
+        {"name": "Dr. SK. Tawfique M. Haque", "initial": "TMH", "email": "tawfique.haque@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mohammad Siddiqi", "initial": "MSQ", "email": "mohammad.siddiqi@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Harisur Rahman", "initial": "HR", "email": "harisur.rahman@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mahfuzur Rahman", "initial": "MRH", "email": "mahfuz354@gmail.com", "office_hours": []},
+        {"name": "Dr. Benjamin Hasan", "initial": "BH", "email": "benjamin.hasan@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Ishrat Sultana", "initial": "IS", "email": "ishrat.sultana@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Jalal Sikder", "initial": "JS", "email": "jalal.sikder@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mohammed Nuruzzaman", "initial": "MNZ", "email": "mohammed.nuruzzaman01@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mizanur Rahman", "initial": "MRM", "email": "mizanur.rahman08@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mohammed Abdul Baten", "initial": "MTE", "email": "mohammed.baten@northsouth.edu", "room_number": "NAC 909", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of History & Philosophy",
+      "faculty": [
+        {"name": "Dr. M. Emdadul Haque", "initial": "MEH", "email": "emdad.haque@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Norman Kenneth Swazo", "initial": "NKS", "email": "norman.swazo@northsouth.edu", "office_hours": []}
+      ]
+    },
+    {
+      "department": "Department of Public Health",
+      "faculty": [
+        {"name": "Dr. Dipak Kumar Mitra", "initial": "DKM", "email": "dipak.mitra@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mohammad Delwer Hossain Hawlader", "initial": "DHH", "email": "delwer.hawlader@northsouth.edu", "office_hours": []},
+        {"name": "Prof. S M Saidur Rahman Mashreky", "initial": "SMSR", "email": "saidur.mashreky@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Azaz Bin Sharif", "initial": "AzB", "email": "azaz.sharif@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mohammad Zahirul Islam", "initial": "MZIm", "email": "mohammad.zahirul@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Nadira Sultana Kakoly", "initial": "NSK", "email": "nadira.kakoly@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Mohammad Hayatun Nabi", "initial": "HtN", "email": "hayatun.nabi@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Barnali Chakraborty", "initial": "BC", "email": "barnali.chakraborty@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Sabrina Ahmed", "initial": "SBAH", "email": "sabrina.ahmed@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Rishad Choudhury Robin", "initial": "RCR", "email": "rishad.robin@northsouth.edu", "office_hours": []},
+        {"name": "Dr. Shaouki Munir", "initial": "SoM", "email": "shaouki.munir@northsouth.edu", "office_hours": []}
+      ]
+    }
+  ]
+}
