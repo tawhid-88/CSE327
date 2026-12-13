@@ -19,6 +19,7 @@ import { UserAdminPage } from './features/user-admin';
 import { PabxDirectoryPage } from './features/pabx';
 import { FacultyHoursPage } from './features/faculty-hours';
 import { CgpaPage } from './features/cgpa';
+import { CoverPageGeneratorPage } from './features/cover-page';
 import { AppShell } from './features/shell';
 
 export default function App() {
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/pabx" element={<PabxDirectoryPage />} />
         <Route path="/faculty-hours" element={<FacultyHoursPage />} />
         <Route path="/cgpa" element={<CgpaPage />} />
+        <Route path="/cover-page" element={<CoverPageGeneratorPage />} />
 
         {/* Catch-all redirect to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
