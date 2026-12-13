@@ -41,6 +41,15 @@ const TABS = [
   { id: 'guide', label: 'Course Guide' },
 ];
 
+// Administrators do not study a degree, so the student Overview and Degree
+// Plan tabs (with the degree picker and CGPA tools) are replaced by the
+// curriculum console, which is where an admin lands.
+const ADMIN_TABS = [
+  { id: 'admin', label: 'Curriculum Admin' },
+  { id: 'records', label: 'My Courses' },
+  { id: 'guide', label: 'Course Guide' },
+];
+
 export default function CgpaPage() {
   const { isAdmin } = useAuth();
   const [activeTab, setActiveTab] = useState('overview');
@@ -250,6 +259,13 @@ export default function CgpaPage() {
 
   const openPicker = !declaredProgram || changingProgram;
 
+  // Admins never see the student tabs (or the degree picker). The fallback keeps
+  // a valid tab selected if the role is only known after the first render.
+  const tabs = isAdmin ? ADMIN_TABS : TABS;
+  // `isAdmin` can become true only after the auth check finishes, so fall back
+  // to the first tab that this account is allowed to see.
+  const currentTab = tabs.some((tab) => tab.id === activeTab) ? activeTab : tabs[0].id;
+
   return (
     <AppShell>
       <div className="cga-page">
@@ -258,7 +274,9 @@ export default function CgpaPage() {
             <div>
               <h1 className="cga-title">Target CGPA &amp; Course Guide</h1>
               <p className="cga-subtitle">
-                Plan your CGPA and see which courses you are eligible to take next semester.
+                {isAdmin
+                  ? 'Manage degree programs and their curricula. Students see changes immediately.'
+                  : 'Plan your CGPA and see which courses you are eligible to take next semester.'}
               </p>
             </div>
             <button
@@ -304,12 +322,12 @@ export default function CgpaPage() {
           )}
 
           <nav className="cga-tabs" aria-label="CGPA sections">
-            {TABS.map((tab) => (
+            {tabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                className={`cga-tab ${activeTab === tab.id ? 'cga-tab-active' : ''}`}
-                aria-pressed={activeTab === tab.id}
+                className={`cga-tab ${currentTab === tab.id ? 'cga-tab-active' : ''}`}
+                aria-pressed={currentTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
               >
                 {tab.label}
@@ -326,9 +344,9 @@ export default function CgpaPage() {
             </div>
           ) : (
             <>
-              {activeTab === 'overview' && (
+              {currentTab === 'overview' && (
                 <div className="cga-stack">
-                  {!declaredProgram && (
+                  {!isAdmin && !declaredProgram && (
                     <div className="cga-banner cga-banner-info" role="status">
                       <div className="cga-banner-body">
                         <GraduationCap size={17} aria-hidden="true" />
@@ -346,7 +364,7 @@ export default function CgpaPage() {
                       </button>
                     </div>
                   )}
-                  {programIsInferred && (
+                  {!isAdmin && programIsInferred && (
                     <div className="cga-banner cga-banner-info" role="status">
                       <div className="cga-banner-body">
                         <GraduationCap size={17} aria-hidden="true" />
@@ -377,7 +395,11 @@ export default function CgpaPage() {
                 </div>
               )}
 
-              {activeTab === 'degree' && (
+              {currentTab === 'admin' && (
+                <CurriculumAdminPanel onImported={handleCurriculumImported} />
+              )}
+
+              {currentTab === 'degree' && (
                 <div className="cga-stack">
                   {openPicker ? (
                     <>
@@ -430,11 +452,10 @@ export default function CgpaPage() {
                       </div>
                     </>
                   )}
-                  {isAdmin && <CurriculumAdminPanel onImported={handleCurriculumImported} />}
                 </div>
               )}
 
-              {activeTab === 'records' && (
+              {currentTab === 'records' && (
                 <section className="cga-card" aria-labelledby="cga-records-title">
                   <header className="cga-card-head">
                     <div>
@@ -520,7 +541,7 @@ export default function CgpaPage() {
                 </section>
               )}
 
-              {activeTab === 'guide' && (
+              {currentTab === 'guide' && (
                 <div className="cga-stack">
                   <section className="cga-card" aria-labelledby="cga-guide-title">
                     <header className="cga-card-head">
@@ -556,7 +577,7 @@ export default function CgpaPage() {
                       )}
                     </div>
 
-                    {declaredProgram && (
+                    {!isAdmin && declaredProgram && (
                       <label className="cga-filter-toggle">
                         <input
                           type="checkbox"

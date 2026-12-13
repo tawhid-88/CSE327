@@ -571,10 +571,44 @@ describe('CgpaPage', () => {
     expect(screen.queryByText('Curriculum admin')).not.toBeInTheDocument();
   });
 
+  it('gives admins the curriculum console instead of a degree plan', async () => {
+    accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
+    renderPage();
+
+    // No degree plan tab, no picker and no "choose your degree" prompt. The
+    // console is the landing tab, so the curriculum form is already open.
+    expect(await screen.findByRole('button', { name: 'Curriculum Admin' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Degree Plan' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Choose your degree/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Curriculum requirements')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Overview' })).not.toBeInTheDocument();
+    // The console is the landing tab, so its card is already on screen.
+    expect(await screen.findByRole('heading', { name: /Curriculum admin/ })).toBeInTheDocument();
+  });
+
+  it('lets an admin change the department code of a program', async () => {
+    accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
+    renderPage();
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+
+    const input = await screen.findByLabelText('Department code for BSCSE');
+    await userEvent.clear(input);
+    await userEvent.type(input, '41');
+    await userEvent.click(within(input.closest('li')).getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(api.updateProgram).toHaveBeenCalledWith('BSCSE', { id_prefix: '41' });
+    });
+    expect(
+      await screen.findByText('Students whose NSU ID ends in 41 now get BSCSE.')
+    ).toBeInTheDocument();
+  });
+
   it('lets an admin build a curriculum in the guided form and save it', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
 
     expect(await screen.findByText('Curriculum admin')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
@@ -626,7 +660,7 @@ describe('CgpaPage', () => {
   it('loads an existing program into the guided form', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
 
     await waitFor(() => expect(api.fetchPrograms).toHaveBeenCalled());
@@ -653,7 +687,7 @@ describe('CgpaPage', () => {
       },
     });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
 
     await userEvent.type(screen.getByLabelText('Program code'), 'BSCSE');
@@ -673,7 +707,7 @@ describe('CgpaPage', () => {
   it('lets an admin paste JSON instead of using the form', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
 
     expect(await screen.findByText('Curriculum admin')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
@@ -703,7 +737,7 @@ describe('CgpaPage', () => {
   it('records the official link as the curriculum source', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
 
     await userEvent.type(screen.getByLabelText('Program code'), 'BSCSE');
@@ -740,7 +774,7 @@ describe('CgpaPage', () => {
       },
     });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
     await userEvent.click(screen.getByRole('button', { name: 'Paste text' }));
 
@@ -781,7 +815,7 @@ describe('CgpaPage', () => {
   it('flags pasted text that is not JSON', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Open' }));
 
     await userEvent.click(screen.getByRole('button', { name: 'Paste JSON' }));
@@ -792,11 +826,14 @@ describe('CgpaPage', () => {
   it('lists existing programs with edit and delete actions', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Open' }));
 
-    expect(await screen.findByText('Existing programs')).toBeInTheDocument();
-    expect(screen.getByText('BSCSE')).toBeInTheDocument();
+    const heading = await screen.findByText('Existing programs');
+    // The code also appears in the department-code editor above, so scope the
+    // assertions to the existing-programs list.
+    const existing = within(heading.closest('.cga-admin-programs'));
+    expect(existing.getByText('BSCSE')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Edit/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Deactivate' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Delete/ })).toBeInTheDocument();
@@ -805,7 +842,7 @@ describe('CgpaPage', () => {
   it('loads a program into the form when Edit is clicked', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Open' }));
     await userEvent.click(await screen.findByRole('button', { name: /Edit/ }));
 
@@ -818,7 +855,7 @@ describe('CgpaPage', () => {
   it('deactivates a program without deleting it', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Open' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Deactivate' }));
 
@@ -831,7 +868,7 @@ describe('CgpaPage', () => {
   it('asks for confirmation before deleting a program', async () => {
     accounts.useAuth.mockReturnValue({ isAdmin: true, checking: false, user: {}, logout: vi.fn() });
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Open' }));
     await userEvent.click(await screen.findByRole('button', { name: /^Delete$/ }));
     expect(api.deleteProgram).not.toHaveBeenCalled();
@@ -849,7 +886,7 @@ describe('CgpaPage', () => {
       new Error('1 student has declared BSCSE. Deactivate it instead so their progress is kept.')
     );
     renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Degree Plan' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Curriculum Admin' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Open' }));
     await userEvent.click(await screen.findByRole('button', { name: /^Delete$/ }));
     await userEvent.click(screen.getByRole('button', { name: /Delete permanently/ }));

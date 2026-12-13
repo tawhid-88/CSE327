@@ -181,6 +181,47 @@
   flex-wrap: wrap;
 }
 
+.cga-admin-codes {
+  gap: 10px;
+}
+
+.cga-admin-code-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cga-admin-code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border: 1px solid #e3e8f1;
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+
+.cga-admin-code-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.cga-admin-code-input {
+  width: 72px;
+  flex: 0 0 auto;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 .cga-admin-notice {
   display: flex;
   align-items: center;

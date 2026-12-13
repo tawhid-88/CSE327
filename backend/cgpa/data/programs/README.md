@@ -53,7 +53,7 @@ need the catalog seeded first.
 | `program.department` | Optional `pabx_directory.Department` name; created if missing. |
 | `program.total_credits` | Optional; defaults to the sum of `requirements[].required_credits`. If given, it must equal that sum. |
 | `program.catalog_year` | Optional, e.g. `2024`. |
-| `program.id_prefix` | Optional; the last two digits of an NSU student ID that select this program (e.g. `42` for CSE). Digits only. Students whose `student_id` ends in this prefix get the program automatically; a declaration still overrides it. |
+| `program.id_prefix` | Optional **department code**: the last two digits of an NSU student ID that select this program (e.g. `42` for CSE). Exactly two digits when given, and unique among active programs — the import fails if another active program already uses it. Students whose `student_id` ends in this code get the program automatically; a declaration still overrides it. An administrator can change it later from the *Department codes* list in the Curriculum Admin tab. |
 | `requirements[].kind` | `core`, `ged`, `math_science`, `major_elective`, `capstone`, `open_credit`, `other`. |
 | `requirements[].required_credits` | 0 or more. |
 | `requirements[].sort_order` | Display order. |

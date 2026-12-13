@@ -165,6 +165,7 @@ class ChatSendStream(BaseAIView, APIView):
 
             reply = Message.objects.create(chat=chat, role="model", text="".join(pieces).strip())
             yield _sse("done", {
+                "user_message": MessageSerializer(user_msg).data,
                 "reply": MessageSerializer(reply).data,
                 "chat": ChatSerializer(chat).data,
                 "action": getattr(chat, "pending_action", None),
