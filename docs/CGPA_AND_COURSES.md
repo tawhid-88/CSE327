@@ -48,7 +48,7 @@ The four models are maintained through `manage.py seed_curriculum` (below) or Dj
 
 ### Selecting a program from the NSU ID
 
-The last two digits of an NSU student ID encode the program (`42` = CSE). `DegreeProgram.id_prefix` stores those digits (digits only, normalised in `save()`), and an administrator sets them in the curriculum admin panel or the seed file.
+The last two digits of an NSU student ID encode the program (`42` = CSE). `DegreeProgram.id_prefix` stores those digits — the **department code** — and an administrator sets them in the curriculum admin panel's *Department codes* list (or the seed file). A code must be exactly two digits and can belong to only one active program: the PATCH serializer and the curriculum import both reject a code another active program already uses, and a code held only by an inactive program is free to take. Clearing a code (an empty string) turns automatic assignment off for that program.
 
 `services.effective_program(user)` resolves a student's program in one place, returning `(program, declaration, source)`:
 
@@ -146,7 +146,7 @@ The modes do not mix: a baseline row makes `/progress/` return the summary paylo
 ## How Students Use It
 
 1. Open **CGPA & Courses** in the sidebar (`/cgpa`).
-2. **Your degree is picked for you.** The last two digits of the NSU student ID select the program (e.g. `42` → BSCSE) if an administrator has set that program's `id_prefix`; the page notes "Set automatically from your NSU student ID". When no program is inferred, the **Degree Plan** tab (and the prompt on **Overview**) shows a searchable list of active programs with their total credits and catalog year: select one and press **Save my degree**. Either way, every page then measures progress against that curriculum. **Change degree** re-opens the picker and writes an explicit declaration — course records are kept and progress is recalculated against the new curriculum. Administrators set the prefix per program in the curriculum admin panel (**NSU ID prefix**).
+2. **Your degree is picked for you.** The last two digits of the NSU student ID select the program (e.g. `42` → BSCSE) if an administrator has set that program's `id_prefix`; the page notes "Set automatically from your NSU student ID". When no program is inferred, the **Degree Plan** tab (and the prompt on **Overview**) shows a searchable list of active programs with their total credits and catalog year: select one and press **Save my degree**. Either way, every page then measures progress against that curriculum. **Change degree** re-opens the picker and writes an explicit declaration — course records are kept and progress is recalculated against the new curriculum. Administrators set the prefix per program in the **Curriculum Admin** tab's *Department codes* list.
 3. With a program declared, **Degree Plan** shows the overall progress bar (counted credits / required), counted / in-progress / planned / extra credits, and one row per requirement bucket with its own bar, status pill and collapsible course list. The **Open Credit** bucket reads "Open Credit — 6 of 9 used", and once the bucket is full an extra-credit warning explains that courses outside the curriculum no longer count toward graduation.
    - **Term planner** maps remaining courses onto future terms. Pick a course and a term and press **Add to plan**; each term shows its credit load against the 18-credit limit and turns red when it is over. Use the move menu to send a course to another term or the × to remove it. A prerequisite counts when it is completed, in progress, or scheduled in an *earlier* term; scheduling it in the same term raises a warning instead.
    - **What-if simulation** takes a set of courses (and optional expected grades) and shows the resulting CGPA, degree percentage, credits left and Open Credit usage before anything is recorded. Nothing is saved — add the courses to **My Courses** only when you are happy with the projection.
@@ -210,7 +210,9 @@ One JSON file per program. `backend/cgpa/data/programs/README.md` documents the 
 
 ### Admin curriculum import (web UI)
 
-Administrators do not need the CLI. The **Degree Plan** tab shows a **Curriculum admin** card to accounts with the admin role (`accounts.permissions.IsAdminRole` — the same check the rest of the admin UI uses). The card is hidden from students, but hiding it is not the protection: every endpoint below enforces the role and returns `403` for anyone else.
+Administrators do not need the CLI. Admin accounts see a **Curriculum Admin** tab in place of the student **Degree Plan** tab — they do not study a degree, so the degree picker, progress buckets and term planner are not shown to them at all. The tab renders the curriculum console for accounts with the admin role (`accounts.permissions.IsAdminRole` — the same check the rest of the admin UI uses). It is absent for students, but hiding it is not the protection: every endpoint below enforces the role and returns `403` for anyone else.
+
+**Department codes.** At the top of the console, *Department codes* lists every program with an editable **department code** — the last two digits of an NSU student ID that assign students to that program. Type the two digits and press **Save**; the panel calls `PATCH .../manage/` with `id_prefix`. A code must be exactly two digits and unique among active programs (a clash returns `400` and the panel shows the message), and clearing it turns automatic assignment off for that program. This is the same field the import payload sets as `program.id_prefix`.
 
 The flow is two-step so nothing is written until an admin has seen the report:
 

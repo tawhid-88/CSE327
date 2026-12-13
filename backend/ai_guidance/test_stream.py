@@ -87,6 +87,23 @@ def test_the_answer_is_streamed_in_order_and_saved_once(monkeypatch):
 
 
 @pytest.mark.django_db
+def test_done_carries_the_saved_user_message(monkeypatch):
+    """The page appends `user_message` from `done`, so it must be there.
+
+    Without it the chat rendered an undefined message and crashed to a blank
+    page right after the answer arrived.
+    """
+    owner = make_user("stream-done-user")
+    chat = Chat.objects.create(user=owner)
+    monkeypatch.setattr(views, "generate_reply_stream", lambda c: iter(["ok"]))
+
+    events = read_events(send(chat, client_for(owner), text="where is the library"))
+    done = dict(events)["done"]
+    assert done["user_message"]["text"] == "where is the library"
+    assert done["reply"]["text"] == "ok"
+
+
+@pytest.mark.django_db
 def test_the_first_message_names_the_chat(monkeypatch):
     owner = make_user("stream-title")
     chat = Chat.objects.create(user=owner)

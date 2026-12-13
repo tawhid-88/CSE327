@@ -945,6 +945,36 @@ class CurriculumImportApiTests(CgpaTestBase):
         self.assertEqual(res.status_code, 400)
         self.assertIn("invalid JSON", res.data["detail"])
 
+    def test_accepts_a_two_digit_department_code(self):
+        payload = self._payload()
+        payload["program"]["id_prefix"] = "42"
+        res = self._client(self.admin).post(
+            self.URL, {"curriculum": payload, "dry_run": False}, format="json"
+        )
+        self.assertEqual(res.status_code, 201)
+        self.assertEqual(DegreeProgram.objects.get(code="BIMPORT").id_prefix, "42")
+
+    def test_rejects_a_department_code_that_is_not_two_digits(self):
+        for value in ("4", "421"):
+            with self.subTest(value=value):
+                payload = self._payload()
+                payload["program"]["id_prefix"] = value
+                res = self._client(self.admin).post(
+                    self.URL, {"curriculum": payload}, format="json"
+                )
+                self.assertEqual(res.status_code, 400)
+                self.assertIn("two digits", " ".join(res.data["errors"]["curriculum"]))
+
+    def test_rejects_a_department_code_another_active_program_uses(self):
+        DegreeProgram.objects.create(
+            code="BTAKEN", name="Taken", total_credits=130, id_prefix="42"
+        )
+        payload = self._payload()
+        payload["program"]["id_prefix"] = "42"
+        res = self._client(self.admin).post(self.URL, {"curriculum": payload}, format="json")
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("BTAKEN", " ".join(res.data["errors"]["curriculum"]))
+
     def test_reports_validation_errors(self):
         broken = self._payload()
         broken["program"]["total_credits"] = 99
@@ -1179,6 +1209,55 @@ class ProgramManageApiTests(CgpaTestBase):
     def test_patch_allows_the_matching_total(self):
         res = self._client(self.admin).patch(self.url, {"total_credits": 12}, format="json")
         self.assertEqual(res.status_code, 200)
+
+    def test_patch_sets_the_department_code(self):
+        res = self._client(self.admin).patch(self.url, {"id_prefix": "42"}, format="json")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data["id_prefix"], "42")
+        self.program.refresh_from_db()
+        self.assertEqual(self.program.id_prefix, "42")
+
+    def test_patch_clears_the_department_code(self):
+        self.program.id_prefix = "42"
+        self.program.save(update_fields=["id_prefix"])
+        res = self._client(self.admin).patch(self.url, {"id_prefix": ""}, format="json")
+        self.assertEqual(res.status_code, 200)
+        self.program.refresh_from_db()
+        self.assertEqual(self.program.id_prefix, "")
+
+    def test_patch_rejects_a_department_code_that_is_not_digits(self):
+        res = self._client(self.admin).patch(self.url, {"id_prefix": "CSE"}, format="json")
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("id_prefix", res.data["errors"])
+
+    def test_patch_rejects_a_department_code_that_is_not_two_digits(self):
+        for value in ("4", "421"):
+            with self.subTest(value=value):
+                res = self._client(self.admin).patch(
+                    self.url, {"id_prefix": value}, format="json"
+                )
+                self.assertEqual(res.status_code, 400)
+                self.assertIn("id_prefix", res.data["errors"])
+
+    def test_patch_rejects_a_department_code_another_active_program_uses(self):
+        DegreeProgram.objects.create(
+            code="BTAKEN", name="Taken", total_credits=130, id_prefix="42"
+        )
+        res = self._client(self.admin).patch(self.url, {"id_prefix": "42"}, format="json")
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("BTAKEN", res.data["errors"]["id_prefix"][0])
+        self.program.refresh_from_db()
+        self.assertEqual(self.program.id_prefix, "")
+
+    def test_patch_allows_a_code_held_by_an_inactive_program(self):
+        DegreeProgram.objects.create(
+            code="BOLD", name="Old", total_credits=130,
+            id_prefix="42", is_active=False,
+        )
+        res = self._client(self.admin).patch(self.url, {"id_prefix": "42"}, format="json")
+        self.assertEqual(res.status_code, 200)
+        self.program.refresh_from_db()
+        self.assertEqual(self.program.id_prefix, "42")
 
     def test_patch_rejects_an_unknown_department(self):
         res = self._client(self.admin).patch(

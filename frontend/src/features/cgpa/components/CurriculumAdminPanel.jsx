@@ -149,6 +149,8 @@ export default function CurriculumAdminPanel({ onImported }) {
   const [loadedCode, setLoadedCode] = useState('');
   const [confirmDelete, setConfirmDelete] = useState('');
   const [listBusy, setListBusy] = useState('');
+  const [prefixDrafts, setPrefixDrafts] = useState({});
+  const [prefixBusy, setPrefixBusy] = useState('');
   const [notice, setNotice] = useState('');
 
   const loadPrograms = useCallback((signal) => {
@@ -335,6 +337,42 @@ export default function CurriculumAdminPanel({ onImported }) {
     }
   }
 
+  /** The department code (last two NSU ID digits) of one program. */
+  function codeFor(program) {
+    return prefixDrafts[program.code] ?? program.id_prefix ?? '';
+  }
+
+  function updateCode(program, value) {
+    setPrefixDrafts((current) => ({ ...current, [program.code]: value }));
+    setNotice('');
+  }
+
+  async function handleSaveCode(program) {
+    const value = String(codeFor(program) || '').trim();
+    setPrefixBusy(program.code);
+    setError('');
+    setNotice('');
+    try {
+      await updateProgram(program.code, { id_prefix: value });
+      setPrefixDrafts((current) => {
+        const next = { ...current };
+        delete next[program.code];
+        return next;
+      });
+      setNotice(
+        value
+          ? `Students whose NSU ID ends in ${value} now get ${program.code}.`
+          : `Automatic assignment turned off for ${program.code}.`
+      );
+      await loadPrograms();
+      onImported?.();
+    } catch (err) {
+      setError(err.message || 'Could not change that department code.');
+    } finally {
+      setPrefixBusy('');
+    }
+  }
+
   return (
     <section className="cga-card cga-admin" aria-labelledby="cga-admin-title">
       <header className="cga-card-head">
@@ -421,6 +459,57 @@ export default function CurriculumAdminPanel({ onImported }) {
               </select>
             </div>
           </div>
+
+          {programs.length > 0 && (
+            <div className="cga-admin-programs cga-admin-codes">
+              <div className="cga-admin-buckets-head">
+                <h3 className="cga-admin-buckets-title">Department codes</h3>
+                <span className="cga-muted">Last two digits of the NSU student ID</span>
+              </div>
+              <p className="cga-label-hint">
+                A student whose ID ends in one of these codes is assigned that program and its
+                department automatically. Change a code here to point those students at a different
+                department. Each code can belong to only one program.
+              </p>
+              <ul className="cga-admin-code-list">
+                {programs.map((program) => (
+                  <li className="cga-admin-code-row" key={`code-${program.id}`}>
+                    <div className="cga-admin-code-main">
+                      <span className="cga-admin-program-code">{program.code}</span>
+                      <span className="cga-admin-program-name">
+                        {program.department_name || program.name}
+                      </span>
+                      {!program.is_active && (
+                        <span className="cga-admin-program-meta">inactive</span>
+                      )}
+                    </div>
+                    <input
+                      className="cga-input cga-admin-code-input"
+                      aria-label={`Department code for ${program.code}`}
+                      inputMode="numeric"
+                      maxLength={2}
+                      value={codeFor(program)}
+                      onChange={(event) => updateCode(program, event.target.value)}
+                      placeholder="—"
+                      disabled={busy || Boolean(prefixBusy)}
+                    />
+                    <button
+                      type="button"
+                      className="cga-btn cga-btn-secondary cga-btn-sm"
+                      onClick={() => handleSaveCode(program)}
+                      disabled={
+                        busy ||
+                        Boolean(prefixBusy) ||
+                        codeFor(program).trim() === (program.id_prefix || '')
+                      }
+                    >
+                      {prefixBusy === program.code ? 'Saving…' : 'Save'}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {programs.length > 0 && (
             <div className="cga-admin-programs">
@@ -524,20 +613,22 @@ export default function CurriculumAdminPanel({ onImported }) {
                 </div>
                 <div className="cga-field">
                   <label className="cga-label" htmlFor="cga-admin-id-prefix">
-                    NSU ID prefix
+                    Department code
                   </label>
                   <input
                     id="cga-admin-id-prefix"
                     className="cga-input"
                     inputMode="numeric"
+                    maxLength={2}
                     value={form.id_prefix}
                     onChange={(event) => updateForm({ id_prefix: event.target.value })}
                     placeholder="42"
                     disabled={busy}
                   />
                   <span className="cga-label-hint">
-                    Last two digits of the student ID that select this program, e.g. 42 selects
-                    BSCSE automatically.
+                    The last two digits of an NSU student ID. Students whose ID ends in these
+                    digits are assigned this program and department automatically, e.g. 42 selects
+                    BSCSE. Leave blank to turn the automatic assignment off.
                   </span>
                 </div>
                 <div className="cga-field">

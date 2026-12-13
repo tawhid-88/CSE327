@@ -60,6 +60,32 @@ describe('ChatWindow progress line', () => {
     expect(api.getProgress.mock.calls.length).toBe(callsAfterAnswer)
   })
 
+  it('renders the answer even when the done event has no user_message', async () => {
+    // Regression: the page used to append `data.user_message` unconditionally,
+    // so a `done` payload without it put an undefined message into state and
+    // blanked the whole page.
+    api.getProgress.mockResolvedValue(null)
+    api.sendMessageStream.mockImplementation(
+      (chatId, text, files, handlers) => new Promise((resolve) => {
+        handlers?.onStart?.({
+          chat: { id: 9, title: 'registrar ext' },
+          user_message: { id: 1, role: 'user', text: 'registrar ext', attachments: [] },
+        })
+        finishSend = () => resolve({
+          chat: { id: 9, title: 'registrar ext' },
+          reply: { id: 2, role: 'model', text: 'Ext 1161', attachments: [] },
+          action: null,
+        })
+      }),
+    )
+    await sendQuestion()
+    finishSend()
+    expect(await screen.findByText('Ext 1161')).toBeTruthy()
+    // the saved question is still on screen, exactly once
+    expect(screen.getAllByText('registrar ext')).toHaveLength(1)
+    expect(screen.getByPlaceholderText('Ask AI Guidance anything...')).toBeTruthy()
+  })
+
   it('keeps the normal thinking line when the server has no step', async () => {
     api.getProgress.mockResolvedValue(null)
     await sendQuestion()
