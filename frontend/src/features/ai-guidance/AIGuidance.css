@@ -240,6 +240,7 @@
 
 .aig-messages {
   flex: 1;
+  min-height: 0; /* lets this list scroll inside the fixed-height window */
   overflow-y: auto;
   padding: 24px 10%;
   display: flex;
@@ -1850,4 +1851,85 @@
 .aig-message-user .aig-bubble {
   max-width: 100%;
   box-sizing: border-box;
+}
+/* ---------- phones and small tablets ----------
+   The chat list is a drawer (see shell.css), so the conversation gets the whole
+   screen. The window is measured against the visible height, the message list is
+   the only thing that scrolls, and the input stays at the bottom. */
+@media (max-width: 900px) {
+  .aig-app,
+  .aig-main,
+  .aig-chat-window {
+    height: 100%;
+    min-height: 0;
+  }
+  .aig-chat-window {
+    flex: 1;
+  }
+  .aig-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 16px;
+    gap: 18px;
+  }
+  .aig-message {
+    gap: 10px;
+  }
+  .aig-reply {
+    max-width: 100%;
+  }
+  .aig-message-user .aig-bubble {
+    max-width: 88%;
+  }
+  .aig-reply .aig-bubble,
+  .aig-step-body,
+  .aig-step-detail {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* the input bar stays visible above the phone keyboard */
+  .aig-input-bar {
+    flex-shrink: 0;
+    max-width: none;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #ffffff;
+    border-top: 1px solid #e3e6ef;
+  }
+  .aig-input-pill {
+    padding: 6px 6px 6px 14px;
+  }
+  /* 16px stops iOS from zooming the page when the box is focused */
+  .aig-input {
+    font-size: 16px;
+  }
+  .aig-send {
+    padding: 10px 16px;
+  }
+  .aig-attach {
+    width: 40px;
+    height: 40px;
+  }
+
+  .aig-empty-state {
+    padding: 0 16px 8vh;
+  }
+  .aig-empty-state h2 {
+    font-size: 22px;
+    text-align: center;
+  }
+  .aig-chat-error {
+    padding: 8px 16px;
+  }
+}
+
+/* the copy / edit buttons were 28px; a finger needs about 44px */
+@media (max-width: 900px), (hover: none) {
+  .aig-copy {
+    width: 40px;
+    height: 40px;
+  }
+  .aig-actions {
+    gap: 4px;
+  }
 }

@@ -1,5 +1,6 @@
 /* Every class starts with "shell-" so it can never clash with teammates' CSS.
    No rules on body, html or *. */
+
 .shell-frame {
   display: flex;
   height: 100vh;
@@ -13,156 +14,229 @@
   color: #1a1f3d;
 }
 
+/* ---------- the navigation panel ---------- */
 .shell-bar {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  background: #151b3d;
-  color: #c9cef0;
-}
-.shell-bar-full {
   width: 260px;
-  padding: 20px 14px;
+  padding: 16px 12px;
+  background: #0e1334;
+  color: #c9cef0;
+  box-sizing: border-box;
+  transition: width 0.18s ease;
+}
+
+/* the compact rail: still shows a label under every icon */
+.shell-bar-collapsed {
+  width: 88px;
+  padding: 16px 8px;
 }
 
 .shell-brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 8px 20px;
+  padding: 4px 6px 18px;
 }
 .shell-logo {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #f5d98b 0%, #d9a032 50%, #8f5f12 100%);
-  color: #151b3d;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 55%, #4338ca 100%);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
+}
+.shell-brand-text {
+  min-width: 0;
 }
 .shell-brand-name {
   color: #ffffff;
   font-weight: 700;
   font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .shell-brand-sub {
-  color: #9aa2d0;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  color: #8f97c4;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.shell-bar-collapsed .shell-brand {
+  justify-content: center;
+  padding: 4px 0 18px;
+}
+.shell-bar-collapsed .shell-brand-text {
+  display: none;
 }
 
+/* collapse / expand control (large screens only) */
+.shell-collapse {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  margin-bottom: 12px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #a9b0dc;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.shell-collapse:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+.shell-collapse:focus-visible {
+  outline: 2px solid #8b93ff;
+  outline-offset: 2px;
+}
+.shell-bar-collapsed .shell-collapse {
+  justify-content: center;
+  padding: 0;
+}
+
+/* nav rows */
 .shell-nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 .shell-nav-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 44px;
+  min-height: 42px;
   padding: 0 12px;
   border-radius: 10px;
   color: #c9cef0;
   text-decoration: none;
   font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.shell-nav-item svg {
+  flex-shrink: 0;
 }
 .shell-nav-item:hover {
-  background: #1e2550;
-}
-.shell-nav-item.shell-active {
-  background: #2a3070;
+  background: rgba(255, 255, 255, 0.07);
   color: #ffffff;
 }
+.shell-nav-item:focus-visible {
+  outline: 2px solid #8b93ff;
+  outline-offset: 2px;
+}
+.shell-nav-item.shell-active {
+  background: #4f46e5;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
 
-.shell-user-card {
+.shell-bar-collapsed .shell-nav {
+  gap: 6px;
+}
+.shell-bar-collapsed .shell-nav-item {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 6px 2px;
+  font-size: 10px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* footer: notifications + account */
+.shell-bar-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.shell-bar-collapsed .shell-bar-foot {
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- avatar / account menu ---------- */
+.shell-usermenu {
+  position: relative;
+  flex-shrink: 0;
+}
+.shell-usermenu-wide {
+  flex: 1;
+  min-width: 0;
+}
+.shell-avatar-btn {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 8px 0;
-  border-top: 1px solid #2a3070;
+  width: 100%;
+  min-width: 0;
+  padding: 4px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.shell-avatar-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.shell-avatar-btn:focus-visible {
+  outline: 2px solid #8b93ff;
+  outline-offset: 2px;
 }
 .shell-avatar {
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   border-radius: 50%;
-  background: #3f45c9;
+  background: #4f46e5;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
   object-fit: cover;
-  flex-shrink: 0;
+}
+.shell-avatar-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
 }
 .shell-user-name {
-  flex: 1;
-  min-width: 0;
+  max-width: 100%;
   color: #ffffff;
   font-size: 14px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.shell-logout {
-  background: none;
-  border: none;
-  color: #9aa2d0;
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 8px;
-  display: flex;
-}
-.shell-logout:hover {
-  background: #1e2550;
-  color: #ffffff;
-}
-/* ---- thin bar ---- */
-.shell-bar-thin {
-  width: 64px;
-  align-items: center;
-  padding: 20px 0;
-}
-.shell-bar-thin .shell-logo {
-  margin-bottom: 20px;
-}
-.shell-thin-nav {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  flex: 1;
-}
-.shell-thin-item {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  color: #c9cef0;
-  display: flex;
-  align-items: center;
+.shell-bar-collapsed .shell-usermenu,
+.shell-bar-collapsed .shell-avatar-btn {
   justify-content: center;
-}
-.shell-thin-item:hover {
-  background: #1e2550;
-}
-.shell-thin-item.shell-active {
-  background: #2a3070;
-  color: #ffffff;
-}
-
-/* ---- avatar menu ---- */
-.shell-usermenu {
-  position: relative;
-}
-.shell-avatar-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
 }
 .shell-menu {
   position: absolute;
@@ -207,17 +281,7 @@
   color: #d92d20;
 }
 
-/* ---- admin badge ---- */
-.shell-user-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.shell-user-info .shell-user-name {
-  flex: none;
-}
+/* ---------- admin badge ---------- */
 .shell-admin-badge {
   display: inline-flex;
   align-items: center;
@@ -235,19 +299,190 @@
   margin-left: 8px;
 }
 
-/* the name and avatar in the full bar open the profile */
-.shell-user-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1;
-  min-width: 0;
-  margin: -4px;
-  padding: 4px;
-  border-radius: 10px;
-  color: inherit;
-  text-decoration: none;
+/* a page's own extra panel (AI Guidance's chat list) renders beside the nav */
+.shell-extra {
+  display: contents;
 }
-.shell-user-link:hover {
-  background: #1e2550;
+
+/* ---------- mobile top bar + drawer ---------- */
+.shell-topbar {
+  display: none;
+}
+.shell-scrim {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .shell-frame {
+    flex-direction: column;
+    /* the phone's visible height, so the address bar cannot cut off the input */
+    height: 100vh;
+    height: 100dvh;
+  }
+  .shell-topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    height: 56px;
+    padding: 0 12px;
+    background: #0e1334;
+    color: #ffffff;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+    z-index: 70;
+  }
+  .shell-topbar-brand {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .shell-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .shell-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .shell-menu-btn:focus-visible {
+    outline: 2px solid #8b93ff;
+    outline-offset: 2px;
+  }
+
+  /* the bar becomes a drawer, always fully labeled */
+  .shell-bar,
+  .shell-bar-collapsed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 86vw;
+    padding: 18px 14px;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    z-index: 80;
+    box-shadow: 8px 0 32px rgba(14, 19, 52, 0.4);
+    overflow-y: auto;
+  }
+  .shell-drawer-open .shell-bar {
+    transform: translateX(0);
+  }
+  .shell-bar-collapsed .shell-brand {
+    justify-content: flex-start;
+    padding: 4px 6px 18px;
+  }
+  .shell-bar-collapsed .shell-brand-text {
+    display: block;
+  }
+  .shell-collapse {
+    display: none;
+  }
+  .shell-bar-collapsed .shell-nav-item,
+  .shell-nav-item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .shell-bar-collapsed .shell-bar-foot,
+  .shell-bar-foot {
+    align-items: stretch;
+  }
+  .shell-bar-collapsed .shell-usermenu {
+    flex: 1;
+    min-width: 0;
+  }
+  .shell-bar-collapsed .shell-avatar-btn {
+    justify-content: flex-start;
+  }
+  .shell-bar-collapsed .shell-avatar-text {
+    display: flex;
+  }
+
+  .shell-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    border: none;
+    padding: 0;
+    background: rgba(9, 12, 32, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .shell-drawer-open .shell-scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .shell-main {
+    height: auto;
+    flex: 1;
+  }
+
+  /* a page's own panel (AI Guidance's chat list) becomes its own drawer,
+     opened from the top bar, so it never takes half the screen */
+  .shell-extra {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 300px;
+    max-width: 88vw;
+    overflow-y: auto;
+    z-index: 80;
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+    box-shadow: -8px 0 32px rgba(14, 19, 52, 0.4);
+  }
+  .shell-extra-open .shell-extra {
+    transform: translateX(0);
+  }
+  .shell-frame .shell-extra > * {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  /* the button that opens it lives in the top bar, on the right */
+  .shell-extra-btn {
+    width: auto;
+    margin-left: auto;
+    padding: 0 12px;
+    gap: 6px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .shell-extra-btn-text {
+    white-space: nowrap;
+  }
+
+  /* popups open upward inside the drawer instead of off the right edge */
+  .shell-bar .shell-menu {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+  .shell-bar .nbell-panel {
+    left: 0;
+    right: auto;
+    bottom: calc(100% + 8px);
+    width: min(340px, 86vw);
+  }
 }

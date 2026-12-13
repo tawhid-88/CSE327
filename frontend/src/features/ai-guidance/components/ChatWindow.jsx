@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { getMessages, sendMessage, createChat, editMessage, getProgress } from '../api'
+import { getMessages, sendMessageStream, createChat, editMessage, getProgress } from '../api'
 import MessageBubble from './MessageBubble'
 import PaperclipIcon from './PaperclipIcon'
 import CalendarImportWindow from './CalendarImportWindow'
@@ -16,6 +16,8 @@ export default function ChatWindow({ chat, onChatUpdated }) {
   const [files, setFiles] = useState([])
   const [sending, setSending] = useState(false)
   const [step, setStep] = useState('')
+  // the answer as it is being written, before the server saves it
+  const [draftReply, setDraftReply] = useState('')
   const [error, setError] = useState('')
   const bottomRef = useRef(null)
   const fileRef = useRef(null)
@@ -113,6 +115,7 @@ export default function ChatWindow({ chat, onChatUpdated }) {
         attachments: sentFiles.map((f) => ({ filename: f.name })),
       },
     ])
+    let started = false
     try {
       let id = chatId
       if (id === null) {
@@ -120,7 +123,18 @@ export default function ChatWindow({ chat, onChatUpdated }) {
         id = created.id
         setChatId(id)
       }
-      const data = await sendMessage(id, text, sentFiles)
+      const data = await sendMessageStream(id, text, sentFiles, {
+        onStart: (start) => {
+          started = true
+          // the message is saved now, so show the real one instead of the placeholder
+          setMessages((prev) => [
+            ...prev.filter((m) => m.id !== tempId),
+            start.user_message,
+          ])
+          onChatUpdated(start.chat)
+        },
+        onDelta: (piece) => setDraftReply((prev) => prev + piece),
+      })
       setMessages((prev) => [
         ...prev.filter((m) => m.id !== tempId),
         data.user_message,
@@ -129,10 +143,17 @@ export default function ChatWindow({ chat, onChatUpdated }) {
       onChatUpdated(data.chat)
       handleCalendarImportOpen(data.action)
     } catch (err) {
-      setMessages((prev) => prev.filter((m) => m.id !== tempId))
-      setError(err.message)
-      setInput(text)
-      setFiles(sentFiles)
+      if (started) {
+        // the message reached the server, so it stays on screen; only the answer failed
+        setError(err.message)
+      } else {
+        setMessages((prev) => prev.filter((m) => m.id !== tempId))
+        setError(err.message)
+        setInput(text)
+        setFiles(sentFiles)
+      }
+    } finally {
+      setDraftReply('')
     }
     setSending(false)
   }
@@ -256,7 +277,12 @@ export default function ChatWindow({ chat, onChatUpdated }) {
             editDisabled={sending}
           />
         ))}
-        {sending && <div className="aig-thinking">{step || 'AI Guidance is thinking...'}</div>}
+        {sending && draftReply && (
+          <MessageBubble message={{ id: 'streaming', role: 'model', text: draftReply }} />
+        )}
+        {sending && !draftReply && (
+          <div className="aig-thinking">{step || 'AI Guidance is thinking...'}</div>
+        )}
       {calendarImportAttachmentId !== null && (
         <CalendarImportWindow
           attachmentId={calendarImportAttachmentId}

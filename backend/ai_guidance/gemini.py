@@ -12,6 +12,7 @@ from .pabx_tools import PABX_DECLARATIONS, PABX_SYSTEM_NOTE, PABX_TOOL_NAMES, ru
 from .faculty_tools import FACULTY_DECLARATIONS, FACULTY_SYSTEM_NOTE, FACULTY_TOOL_NAMES, run_faculty_tool
 from .lost_found_tools import LOST_FOUND_DECLARATIONS, LOST_FOUND_SYSTEM_NOTE, LOST_FOUND_TOOL_NAMES, run_lost_found_tool
 from .community_tools import COMMUNITY_DECLARATIONS, COMMUNITY_SYSTEM_NOTE, COMMUNITY_TOOL_NAMES, run_community_tool
+from .cgpa_tools import CGPA_DECLARATIONS, CGPA_SYSTEM_NOTE, CGPA_TOOL_NAMES, run_cgpa_tool
 
 # Tried in this order. If one fails for any reason (quota, overloaded, error),
 # the next one is used. Limits are per model, so each has its own allowance.
@@ -64,8 +65,8 @@ def build_contents(chat):
 def build_config(chat):
     # The calendar tool is always on. The memory tools only when memory is on.
     memory_on = not getattr(chat, "memory_off", False) and memory_enabled(chat.user)
-    notes = [SYSTEM_PROMPT, calendar_system_note(), PABX_SYSTEM_NOTE, FACULTY_SYSTEM_NOTE, LOST_FOUND_SYSTEM_NOTE, COMMUNITY_SYSTEM_NOTE]
-    declarations = list(CALENDAR_DECLARATIONS) + list(PABX_DECLARATIONS) + list(LOST_FOUND_DECLARATIONS) + list(COMMUNITY_DECLARATIONS) + list(FACULTY_DECLARATIONS)
+    notes = [SYSTEM_PROMPT, calendar_system_note(), PABX_SYSTEM_NOTE, FACULTY_SYSTEM_NOTE, LOST_FOUND_SYSTEM_NOTE, COMMUNITY_SYSTEM_NOTE, CGPA_SYSTEM_NOTE]
+    declarations = list(CALENDAR_DECLARATIONS) + list(PABX_DECLARATIONS) + list(LOST_FOUND_DECLARATIONS) + list(COMMUNITY_DECLARATIONS) + list(FACULTY_DECLARATIONS) + list(CGPA_DECLARATIONS)
     if memory_on:
         notes.append(MEMORY_SYSTEM_NOTE)
         declarations += TOOLS[0].function_declarations
@@ -77,6 +78,23 @@ def build_config(chat):
         # we run the tools ourselves, so the SDK must not do it automatically
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
     )
+
+
+def run_one_call(chat, name, args):
+    """Run one tool the model asked for and return its result."""
+    if name in COMMUNITY_TOOL_NAMES:
+        return run_community_tool(chat.user, name, args)
+    if name in LOST_FOUND_TOOL_NAMES:
+        return run_lost_found_tool(chat.user, name, args)
+    if name in FACULTY_TOOL_NAMES:
+        return run_faculty_tool(chat.user, name, args)
+    if name in PABX_TOOL_NAMES:
+        return run_pabx_tool(chat.user, name, args)
+    if name in CALENDAR_TOOL_NAMES:
+        return run_calendar_tool(chat.user, name, args, chat)
+    if name in CGPA_TOOL_NAMES:
+        return run_cgpa_tool(chat.user, name, args)
+    return run_tool(chat.user, name, args)
 
 
 def reply_with_model(client, model, chat, config):
@@ -105,18 +123,7 @@ def reply_with_model(client, model, chat, config):
         result_parts = []
         for call in calls:
             progress.tool_started(chat, call.name)
-            if call.name in COMMUNITY_TOOL_NAMES:
-                result = run_community_tool(chat.user, call.name, dict(call.args or {}))
-            elif call.name in LOST_FOUND_TOOL_NAMES:
-                result = run_lost_found_tool(chat.user, call.name, dict(call.args or {}))
-            elif call.name in FACULTY_TOOL_NAMES:
-                result = run_faculty_tool(chat.user, call.name, dict(call.args or {}))
-            elif call.name in PABX_TOOL_NAMES:
-                result = run_pabx_tool(chat.user, call.name, dict(call.args or {}))
-            elif call.name in CALENDAR_TOOL_NAMES:
-                result = run_calendar_tool(chat.user, call.name, dict(call.args or {}), chat)
-            else:
-                result = run_tool(chat.user, call.name, dict(call.args or {}))
+            result = run_one_call(chat, call.name, dict(call.args or {}))
             result_parts.append(
                 types.Part.from_function_response(name=call.name, response={"result": result})
             )
@@ -126,8 +133,51 @@ def reply_with_model(client, model, chat, config):
     return ""  # too many tool rounds counts as a failure, so the next model is tried
 
 
-# How long one Gemini call may take before we give up and try the next model
-REQUEST_TIMEOUT_SECONDS = 20
+def stream_reply_with_model(client, model, chat, config):
+    """Yield the answer piece by piece as the model writes it.
+
+    Tool calls are handled exactly like the normal path: the tool runs, then the
+    model is asked again and its next answer is streamed.
+    """
+    contents = build_contents(chat)
+    chat.pending_action = None
+
+    for _ in range(MAX_TOOL_ROUNDS + 1):
+        calls = []
+        model_parts = []
+        for chunk in client.models.generate_content_stream(
+            model=model, contents=contents, config=config
+        ):
+            candidates = chunk.candidates or []
+            if not candidates or not candidates[0].content:
+                continue
+            for part in candidates[0].content.parts or []:
+                model_parts.append(part)
+                if part.function_call:
+                    calls.append(part.function_call)
+                elif part.text:
+                    yield part.text
+
+        if not calls:
+            return  # the answer is finished
+
+        # Gemini wants tools: keep its request, run each tool, send the results back
+        contents.append(types.Content(role="model", parts=model_parts))
+        result_parts = []
+        for call in calls:
+            progress.tool_started(chat, call.name)
+            result = run_one_call(chat, call.name, dict(call.args or {}))
+            result_parts.append(
+                types.Part.from_function_response(name=call.name, response={"result": result})
+            )
+        contents.append(types.Content(role="user", parts=result_parts))
+        progress.writing(chat)
+
+
+# How long one Gemini call may take before we give up and try the next model.
+# A flash model that has not answered in 10 s is almost never going to give a
+# useful answer, and waiting longer only delays the next model or the backup.
+REQUEST_TIMEOUT_SECONDS = 10
 # A model that just failed is skipped for a while, so new questions do not wait for it again
 COOLDOWN_QUOTA_SECONDS = model_health.COOLDOWN_QUOTA_SECONDS  # limit reached (429)
 COOLDOWN_OTHER_SECONDS = model_health.COOLDOWN_OTHER_SECONDS  # timeout, overloaded, other errors
@@ -139,18 +189,28 @@ def models_to_try():
     return model_health.order(MODELS)
 
 
-def generate_reply(chat):
-    # Send this chat's history (text + files) to Gemini, falling back across models.
-    client = genai.Client(
+def _client():
+    return genai.Client(
         api_key=os.environ["GEMINI_API_KEY"],
         http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_SECONDS * 1000),
     )
+
+
+def _remember_timing(model, started):
+    model_health.record(model, time.monotonic() - started)
+
+
+def generate_reply(chat):
+    # Send this chat's history (text + files) to Gemini, falling back across models.
+    client = _client()
     config = build_config(chat)
 
     for model in models_to_try():
+        started = time.monotonic()
         try:
             text = reply_with_model(client, model, chat, config)
             if text:
+                _remember_timing(model, started)
                 return text
             print(f"[gemini] {model} returned an empty reply, trying next model")
         except Exception as e:
@@ -165,3 +225,41 @@ def generate_reply(chat):
     if reply:
         return reply
     return BUSY_MESSAGE
+
+
+def generate_reply_stream(chat):
+    """Yield the answer in pieces, so the page can show text while it is written.
+
+    If a model fails before it says anything, the next model is tried, exactly
+    like generate_reply. A model that fails after it has started answering ends
+    the stream (the text the student already has stays on screen).
+    """
+    client = _client()
+    config = build_config(chat)
+
+    for model in models_to_try():
+        started = time.monotonic()
+        wrote = False
+        try:
+            for piece in stream_reply_with_model(client, model, chat, config):
+                wrote = True
+                yield piece
+            if wrote:
+                _remember_timing(model, started)
+                return
+            print(f"[gemini] {model} returned an empty reply, trying next model")
+        except Exception as e:
+            seconds = cooldown_for(e)
+            model_cooldown_until[model] = time.monotonic() + seconds
+            print(f"[gemini] {model} failed, skipped for {seconds} s: {e}")
+            if wrote:
+                return  # some text is already on the student's screen
+
+    from .groq_fallback import groq_reply
+
+    progress.set_step(chat, progress.SWITCH_LABEL)
+    reply = groq_reply(chat)
+    if reply:
+        yield reply
+        return
+    yield BUSY_MESSAGE

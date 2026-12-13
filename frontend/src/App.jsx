@@ -18,6 +18,7 @@ import { ProfilePage } from './features/profile';
 import { UserAdminPage } from './features/user-admin';
 import { PabxDirectoryPage } from './features/pabx';
 import { FacultyHoursPage } from './features/faculty-hours';
+import { CgpaPage } from './features/cgpa';
 import { AppShell } from './features/shell';
 
 export default function App() {
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="/calendar" element={<AppShell><CalendarPage /></AppShell>} />
         <Route path="/pabx" element={<PabxDirectoryPage />} />
         <Route path="/faculty-hours" element={<FacultyHoursPage />} />
+        <Route path="/cgpa" element={<CgpaPage />} />
 
         {/* Catch-all redirect to Home */}
         <Route path="*" element={<Navigate to="/" replace />} />
