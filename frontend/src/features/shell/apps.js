@@ -10,4 +10,5 @@ export const SHELL_APPS = [
   { name: 'Calendar & Events', path: '/calendar', icon: 'calendar' },
   { name: 'CGPA & Courses', path: '/cgpa', icon: 'chart' },
   { name: 'Faculty Office Hours', path: '/faculty-hours', icon: 'users' },
+  { name: 'Cover Page', path: '/cover-page', icon: 'shield' },
 ]

@@ -116,6 +116,9 @@ export default function ChatWindow({ chat, onChatUpdated }) {
       },
     ])
     let started = false
+    // the saved user message from the stream's `start` event, kept so a `done`
+    // payload without one still renders the real message instead of nothing
+    let savedUserMessage = null
     try {
       let id = chatId
       if (id === null) {
@@ -126,20 +129,27 @@ export default function ChatWindow({ chat, onChatUpdated }) {
       const data = await sendMessageStream(id, text, sentFiles, {
         onStart: (start) => {
           started = true
+          savedUserMessage = start.user_message || null
           // the message is saved now, so show the real one instead of the placeholder
           setMessages((prev) => [
             ...prev.filter((m) => m.id !== tempId),
-            start.user_message,
-          ])
+            savedUserMessage,
+          ].filter(Boolean))
           onChatUpdated(start.chat)
         },
         onDelta: (piece) => setDraftReply((prev) => prev + piece),
       })
+      // Never put an undefined message into state: MessageBubble reads
+      // message.role, so one missing entry blanks the whole page. The `start`
+      // event already showed the saved question, so drop it before appending
+      // the final pair to avoid showing it twice.
+      const finalUserMessage = data.user_message || savedUserMessage
+      const finalUserId = finalUserMessage?.id
       setMessages((prev) => [
-        ...prev.filter((m) => m.id !== tempId),
-        data.user_message,
+        ...prev.filter((m) => m.id !== tempId && m.id !== finalUserId),
+        finalUserMessage,
         data.reply,
-      ])
+      ].filter(Boolean))
       onChatUpdated(data.chat)
       handleCalendarImportOpen(data.action)
     } catch (err) {

@@ -92,9 +92,25 @@ class DegreeProgramWriteSerializer(serializers.Serializer):
 
     def validate_id_prefix(self, value):
         prefix = "".join((value or "").split())
-        if prefix and not prefix.isdigit():
+        if not prefix:
+            return ""
+        if not prefix.isdigit():
             raise serializers.ValidationError(
                 "Use digits only — the last two digits of an NSU student ID."
+            )
+        if len(prefix) != 2:
+            raise serializers.ValidationError(
+                "Use exactly two digits — the last two digits of an NSU student ID, e.g. 42."
+            )
+        # One code can only select one program, otherwise the ID match is
+        # ambiguous. Inactive programs are ignored so a code can be moved.
+        clash = DegreeProgram.objects.filter(id_prefix=prefix, is_active=True)
+        if self.instance is not None:
+            clash = clash.exclude(pk=self.instance.pk)
+        other = clash.first()
+        if other is not None:
+            raise serializers.ValidationError(
+                f"Code {prefix} already selects {other.code}. Clear it there first."
             )
         return prefix
 

@@ -134,10 +134,21 @@ def validate_curriculum(payload, label="curriculum"):
         raise CurriculumImportError(
             f"{label}: 'program.id_prefix' must be digits only."
         )
-    if len(id_prefix) > 10:
+    if id_prefix and len(id_prefix) != 2:
         raise CurriculumImportError(
-            f"{label}: 'program.id_prefix' must be at most 10 digits."
+            f"{label}: 'program.id_prefix' must be exactly two digits — the last "
+            "two digits of the NSU student ID, e.g. \"42\"."
         )
+    if id_prefix:
+        # One code selects one program, otherwise the ID match is ambiguous.
+        clash = DegreeProgram.objects.filter(id_prefix=id_prefix, is_active=True)
+        clash = clash.exclude(code__iexact=code)
+        other = clash.first()
+        if other is not None:
+            raise CurriculumImportError(
+                f"{label}: department code {id_prefix} already selects {other.code}. "
+                "Clear it there first."
+            )
 
     degree_type = str(program.get("degree_type") or "other").strip().lower()
     if degree_type not in VALID_DEGREE_TYPES:

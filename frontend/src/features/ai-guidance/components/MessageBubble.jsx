@@ -3,7 +3,8 @@ import StepCards from './StepCards'
 import CopyButton from './CopyButton'
 import PaperclipIcon from './PaperclipIcon'
 
-function renderBold(text) {
+function renderBold(value) {
+  const text = typeof value === 'string' ? value : ''
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
       <strong key={i}>{part.slice(2, -2)}</strong>
@@ -13,7 +14,8 @@ function renderBold(text) {
   )
 }
 
-function parseReply(text) {
+function parseReply(value) {
+  const text = typeof value === 'string' ? value : ''
   const intro = []
   const steps = []
 
@@ -45,10 +47,10 @@ export default function MessageBubble({ message, hasLater = false, onEdit, editD
   const [saving, setSaving] = useState(false)
   const editRef = useRef(null)
 
-  const isUser = message.role === 'user'
-  const files = message.attachments || []
+  const isUser = message?.role === 'user'
+  const files = message?.attachments || []
   // a message that is still being sent has a temporary id (text), so it cannot be edited yet
-  const canEdit = isUser && typeof onEdit === 'function' && typeof message.id === 'number'
+  const canEdit = isUser && typeof onEdit === 'function' && typeof message?.id === 'number'
 
   // the edit box grows with the text (up to 240px)
   useEffect(() => {
@@ -95,6 +97,10 @@ export default function MessageBubble({ message, hasLater = false, onEdit, editD
       handleEditCancel()
     }
   }
+
+  // A missing message must never crash the chat: rendering nothing is safe,
+  // while reading message.text on undefined used to blank the whole page.
+  if (!message || typeof message !== 'object') return null
 
   if (isUser) {
     return (
