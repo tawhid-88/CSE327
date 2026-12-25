@@ -1,0 +1,1 @@
+web: gunicorn campusconnect_backend.wsgi --log-file -
